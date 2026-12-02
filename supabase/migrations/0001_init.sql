@@ -146,12 +146,8 @@ $$;
 drop trigger if exists profiles_updated_at on public.profiles;
 create trigger profiles_updated_at before update on public.profiles
   for each row execute function public.set_updated_at();
-drop trigger if exists showrooms_updated_at on public.showrooms;
-create trigger showrooms_updated_at before update on public.showrooms
-  for each row execute function public.set_updated_at();
-drop trigger if exists vehicles_updated_at on public.vehicles;
-create trigger vehicles_updated_at before update on public.vehicles
-  for each row execute function public.set_updated_at();
+-- (showrooms / vehicles updated_at triggers live right after their
+-- tables are created below — a trigger needs its table to exist.)
 
 -- ---------------------------------------------------------------------------
 -- showrooms (+ members + documents)
@@ -180,6 +176,9 @@ create table if not exists public.showrooms (
 );
 create index if not exists showrooms_sector_idx on public.showrooms (sector);
 create index if not exists showrooms_status_idx on public.showrooms (status);
+drop trigger if exists showrooms_updated_at on public.showrooms;
+create trigger showrooms_updated_at before update on public.showrooms
+  for each row execute function public.set_updated_at();
 
 create table if not exists public.showroom_members (
   id uuid primary key default gen_random_uuid(),
@@ -244,6 +243,9 @@ create table if not exists public.vehicles (
 create index if not exists vehicles_status_idx on public.vehicles (status);
 create index if not exists vehicles_showroom_idx on public.vehicles (showroom_id);
 create index if not exists vehicles_slug_idx on public.vehicles (slug);
+drop trigger if exists vehicles_updated_at on public.vehicles;
+create trigger vehicles_updated_at before update on public.vehicles
+  for each row execute function public.set_updated_at();
 
 create table if not exists public.vehicle_images (
   id uuid primary key default gen_random_uuid(),
