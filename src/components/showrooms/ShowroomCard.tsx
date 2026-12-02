@@ -21,10 +21,11 @@ export function showroomInitials(name: string): string {
 
 /**
  * Showroom directory card (design skill §3G, adapted to the real data).
- * No photos or logos exist for any showroom, so the visual is a
- * name-initial monogram — never a fake image. No verified badge exists
- * (no verification data), and no showroom has any listed vehicle, so the
- * inventory line is the honest zero state.
+ * When a showroom has a photo (from the sheet's Image column) it is shown
+ * as the card banner; otherwise the visual is a name-initial monogram —
+ * never a fake image. No verified badge exists (no verification data),
+ * and no showroom has any listed vehicle, so the inventory line is the
+ * honest zero state.
  */
 export function ShowroomCard({ showroom }: { showroom: Showroom }) {
   const initials = showroomInitials(showroom.name);
@@ -32,14 +33,31 @@ export function ShowroomCard({ showroom }: { showroom: Showroom }) {
 
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-subtle bg-surface transition hover:border-crimson/60">
-      {/* Monogram header block with circular avatar badge */}
-      <div className="bg-tech-grid relative flex h-28 items-center bg-canvas px-5">
-        <span
-          aria-hidden="true"
-          className="text-4xl font-extrabold tracking-tight text-primary/90"
-        >
-          {initials}
-        </span>
+      {/* Banner: real photo when the sheet provides one, monogram header otherwise */}
+      <div className="relative h-28 bg-canvas">
+        {showroom.image ? (
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src={showroom.image}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+            />
+          </div>
+        ) : (
+          <div className="bg-tech-grid flex h-full items-center px-5">
+            <span
+              aria-hidden="true"
+              className="text-4xl font-extrabold tracking-tight text-primary/90"
+            >
+              {initials}
+            </span>
+          </div>
+        )}
         <span
           aria-hidden="true"
           className="absolute -bottom-7 right-5 flex h-14 w-14 items-center justify-center rounded-full bg-elevated text-lg font-extrabold text-white ring-2 ring-crimson"
