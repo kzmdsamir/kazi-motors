@@ -11,16 +11,46 @@ import { useSyncExternalStore } from "react";
 const STORAGE_KEY = "km-watchlist";
 const EVENT_NAME = "km-watchlist";
 
+/**
+ * Cached snapshot for useSyncExternalStore. React requires getSnapshot to
+ * return the SAME reference while the underlying data is unchanged — a
+ * fresh array on every call makes React re-render forever (error #185,
+ * "Maximum update depth exceeded"). The cache is keyed on the raw
+ * localStorage string, so any write invalidates it exactly once.
+ * EMPTY is also the server snapshot, so hydration matches by reference
+ * for a fresh visitor with nothing stored.
+ */
+const EMPTY: string[] = [];
+let cachedRaw: string | null | undefined;
+let cachedIds: string[] = EMPTY;
+
 function readIds(): string[] {
-  if (typeof window === "undefined") return [];
+  if (typeof window === "undefined") return EMPTY;
+  let raw: string | null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is string => typeof item === "string");
+    raw = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    return [];
+    return EMPTY;
+  }
+  if (raw === cachedRaw) return cachedIds;
+  cachedRaw = raw;
+  if (!raw) {
+    cachedIds = EMPTY;
+    return cachedIds;
+  }
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      cachedIds = EMPTY;
+      return cachedIds;
+    }
+    cachedIds = parsed.filter(
+      (item): item is string => typeof item === "string",
+    );
+    return cachedIds;
+  } catch {
+    cachedIds = EMPTY;
+    return cachedIds;
   }
 }
 
@@ -60,7 +90,11 @@ function subscribe(onChange: () => void): () => void {
 }
 
 export function useWatchlistIds(): string[] {
-  return useSyncExternalStore(subscribe, readIds, () => []);
+  return useSyncExternalStore(subscribe, readIds, getServerSnapshot);
+}
+
+function getServerSnapshot(): string[] {
+  return EMPTY;
 }
 
 export function useWatchlistCount(): number {
