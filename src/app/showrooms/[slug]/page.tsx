@@ -51,6 +51,18 @@ export default async function ShowroomPage({
   const initials = showroomInitials(showroom.name);
   const rating = formatRating(showroom.ratingValue, showroom.ratingCount);
 
+  // Area map query is built from the SECTOR ONLY — never the showroom
+  // name (one name carries a street address, which must stay unpublished).
+  const sectorKnown =
+    showroom.sector.trim() !== "" &&
+    showroom.sector !== "Sector not stated";
+  const mapArea = sectorKnown
+    ? `${showroom.sector}, Uttara, Dhaka`
+    : "Uttara, Dhaka";
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
+    mapArea,
+  )}&output=embed`;
+
   // JSON-LD carries name, type and area only — never a street address
   // or a showroom phone number (privacy: those stay in the sheet only).
   const jsonLd = {
@@ -134,9 +146,16 @@ export default async function ShowroomPage({
               ) : null}
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Source
+                  Phone
                 </dt>
-                <dd className="mt-1 text-secondary">{showroom.source}</dd>
+                <dd className="mt-1">
+                  <a
+                    href="tel:+8801625222458"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    +880 1625-222458
+                  </a>
+                </dd>
               </div>
             </dl>
 
@@ -152,6 +171,12 @@ export default async function ShowroomPage({
               Street addresses and phone numbers are not published — ask us
               on WhatsApp and we will help you reach this showroom.
             </p>
+            <iframe
+              title={`Map of ${mapArea}`}
+              src={mapSrc}
+              loading="lazy"
+              className="mt-5 h-[160px] w-full rounded-md border border-subtle"
+            />
           </aside>
         </div>
       </section>
