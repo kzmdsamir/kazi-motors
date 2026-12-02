@@ -168,8 +168,9 @@ export default async function ShowroomPage({
               WhatsApp Inquiry
             </a>
             <p className="mt-3 text-center text-xs leading-relaxed text-muted">
-              Street addresses and phone numbers are not published — ask us
-              on WhatsApp and we will help you reach this showroom.
+              The showroom&rsquo;s own phone number and street address are
+              not published — contact KZ MOTORS on WhatsApp and we will
+              help you reach this showroom.
             </p>
             <iframe
               title={`Map of ${mapArea}`}
