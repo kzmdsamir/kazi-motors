@@ -1,23 +1,47 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
+import { WHATSAPP_LINK } from "@/lib/config/contact";
 import "./globals.css";
 
+/**
+ * Display/body font. Loaded via next/font/google; the CSS font stack in
+ * globals.css falls back to system fonts if the webfont cannot be fetched.
+ */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+/** Telemetry font for prices, timers and KPIs (tabular-nums). */
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["500", "700"],
+  display: "swap",
+});
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://kazi-motors-app.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Kazi Motors — Genuine Japanese Reconditioned Car Parts | Dhaka, Bangladesh",
+  title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
   description:
-    "Kazi Motors supplies genuine Japanese reconditioned car parts in Dhaka, Bangladesh — engines, gearboxes, suspension, brakes, electrical, AC, body parts, lights, and hybrid parts for Axio, Premio, Allion, Corolla, Noah, and Hiace. Prices confirmed on enquiry.",
+    "KZ MOTORS is Dhaka's car marketplace: buy genuine reconditioned cars, browse 140 Uttara showrooms, follow live auctions, and order genuine Japanese reconditioned car parts — all with honest papers and WhatsApp support.",
   keywords: [
-    "Kazi Motors",
+    "KZ MOTORS",
+    "buy cars Bangladesh",
+    "reconditioned cars Dhaka",
+    "Uttara car showrooms",
+    "car marketplace Bangladesh",
+    "Toyota Succeed",
+    "Toyota Probox",
+    "live car auctions Bangladesh",
     "reconditioned car parts Bangladesh",
     "Japanese car parts Dhaka",
     "Dholaikhal parts",
-    "Toyota parts Bangladesh",
-    "Axio parts",
-    "Premio parts",
-    "Allion parts",
-    "Corolla parts",
-    "Noah parts",
-    "Hiace parts",
   ],
   icons: {
     icon: "/favicon.svg",
@@ -25,25 +49,30 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    title: "Kazi Motors — Genuine Japanese Reconditioned Car Parts",
+    title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
     description:
-      "Genuine used parts from Japan matched to your Toyota by model or chassis number. Save your enquiry list and confirm pricing directly.",
-    siteName: "Kazi Motors",
+      "Dhaka's car marketplace: genuine reconditioned cars, 140 Uttara showrooms, live auctions, and genuine Japanese car parts — with honest papers and WhatsApp support.",
+    siteName: "KZ MOTORS",
     locale: "en_BD",
   },
 };
 
 /**
- * Runs before React hydrates: applies the saved light/dark theme so the
- * page never flashes the wrong theme on first paint.
+ * Runs before React hydrates: applies the theme so the page never flashes
+ * the wrong theme on first paint. Garage HUD dark is the default; only an
+ * explicit saved 'light' preference opts out.
  */
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('km-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('km-theme');if(t!=='light'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetBrainsMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
@@ -58,6 +87,25 @@ export default function RootLayout({
               areaServed: "Dhaka, Bangladesh",
               currenciesAccepted: "BDT",
               paymentAccepted: "Cash",
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "KZ MOTORS",
+              url: SITE_URL,
+              description:
+                "Car marketplace in Dhaka, Bangladesh — genuine reconditioned cars, Uttara showrooms, live auctions, and genuine Japanese car parts.",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Dhaka",
+                addressCountry: "BD",
+              },
+              sameAs: [WHATSAPP_LINK],
             }),
           }}
         />

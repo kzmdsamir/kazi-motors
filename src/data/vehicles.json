@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SUC-001",
+    "slug": "2003-toyota-succeed",
+    "make": "Toyota",
+    "model": "Succeed",
+    "year": 2003,
+    "regYear": 2008,
+    "regNo": "Dhaka Metro-G 25-3843",
+    "colour": "White",
+    "askingPrice": 620000,
+    "floorPriceLabel": "৳ 6,10,000",
+    "mileageKm": null,
+    "engineCc": 1500,
+    "fuel": "CNG",
+    "fuelDetail": "60-litre CNG cylinder, expiry 2030",
+    "papers": "Tax token expired 1 Jun 2026 — renew before sale. Fitness valid to 10 Mar 2028.",
+    "taxTokenExpired": true,
+    "fitnessValidTo": "10 Mar 2028",
+    "condition": "Used",
+    "transmission": null,
+    "bodyType": "Wagon",
+    "location": "Uttara Sector 15, Dhaka",
+    "seller": "KZ Motors",
+    "status": "Available",
+    "listedDate": "2026-11-10",
+    "highlights": [
+      "Engine and AC fully cold"
+    ],
+    "clicks14d": 35
+  },
+  {
+    "id": "PRO-001",
+    "slug": "2004-toyota-probox",
+    "make": "Toyota",
+    "model": "Probox",
+    "year": 2004,
+    "regYear": 2008,
+    "regNo": "Dhaka Metro-G 31-1306",
+    "colour": "White",
+    "askingPrice": 655000,
+    "floorPriceLabel": "৳ 6,20,000–6,30,000",
+    "mileageKm": null,
+    "engineCc": 1500,
+    "fuel": "CNG",
+    "fuelDetail": "60-litre CNG cylinder, expiry 2030",
+    "papers": "All updated",
+    "taxTokenExpired": false,
+    "fitnessValidTo": null,
+    "condition": "Used",
+    "transmission": null,
+    "bodyType": "Wagon",
+    "location": "Uttara Sector 15, Dhaka",
+    "seller": "KZ Motors",
+    "status": "Available",
+    "listedDate": "2026-11-09",
+    "highlights": [
+      "Engine and AC fully cold"
+    ],
+    "clicks14d": 46
+  }
+]

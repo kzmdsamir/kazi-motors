@@ -1,71 +1,118 @@
-"use client";
+import Link from "next/link";
+import { SELL_YOUR_CAR_MESSAGE, WHATSAPP_LINK } from "@/lib/config/contact";
+import { waLink } from "@/lib/whatsapp";
 
-import { useLanguage } from "@/context/AppContext";
+const SELL_MESSAGE = SELL_YOUR_CAR_MESSAGE;
 
 export function Footer() {
-  const { t } = useLanguage();
+  const year = new Date().getFullYear();
   return (
-    <footer className="mt-12 border-t border-obsidian-border bg-obsidian text-slate-300">
+    <footer className="border-t border-obsidian-border bg-obsidian text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-lg">
             <div className="flex items-center gap-2.5">
               <span
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/40 bg-obsidian-soft text-sm font-black text-amber-400"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson text-xs font-black tracking-tight text-white"
                 aria-hidden="true"
               >
-                K
+                KZ
               </span>
               <p className="text-lg font-extrabold tracking-tight text-white">
-                Kazi <span className="text-amber-400">Motors</span>
+                KZ <span className="text-crimson">MOTORS</span>
               </p>
             </div>
-            <p className="mt-3 text-sm text-slate-300">{t.footerTag}</p>
-            <p className="mt-4 text-xs leading-relaxed text-slate-400">
-              {t.footerHonest}
+            <p className="mt-3 text-sm font-bold tracking-wide text-white">
+              DRIVE BETTER • GO FURTHER
             </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              Dhaka&apos;s car marketplace — genuine reconditioned cars,
+              Uttara showrooms, live auctions, and genuine Japanese car parts,
+              with honest papers and WhatsApp support.
+            </p>
+            <p className="mt-4 text-sm text-slate-300">
+              WhatsApp:{" "}
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-white transition hover:text-crimson"
+              >
+                +880 1625-222458
+              </a>
+            </p>
+            <p className="mt-1 text-sm text-slate-400">Dhaka, Bangladesh</p>
           </div>
 
-          <nav className="flex gap-14 text-sm" aria-label="Footer">
+          <nav className="flex flex-wrap gap-12 text-sm sm:gap-16" aria-label="Footer">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-white">
-                {t.footerCatalogue}
+                Marketplace
               </p>
               <ul className="mt-3 space-y-2 text-slate-400">
                 <li>
-                  <a href="#parts" className="transition hover:text-amber-400">
-                    {t.navParts}
-                  </a>
+                  <Link href="/cars" className="transition hover:text-white">
+                    Explore Cars
+                  </Link>
                 </li>
                 <li>
-                  <a href="#finder" className="transition hover:text-amber-400">
-                    {t.navFinder}
+                  <Link href="/auctions" className="transition hover:text-white">
+                    Live Auctions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/showrooms" className="transition hover:text-white">
+                    Showrooms
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/parts" className="transition hover:text-white">
+                    Parts
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-white">
+                Company
+              </p>
+              <ul className="mt-3 space-y-2 text-slate-400">
+                <li>
+                  <Link href="/#contact" className="transition hover:text-white">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#contact" className="transition hover:text-white">
+                    Contact
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href={waLink(SELL_MESSAGE)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-white"
+                  >
+                    Sell Your Car
                   </a>
                 </li>
               </ul>
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-white">
-                {t.footerHelp}
+                Legal
               </p>
               <ul className="mt-3 space-y-2 text-slate-400">
-                <li>
-                  <a href="#how" className="transition hover:text-amber-400">
-                    {t.navHow}
-                  </a>
-                </li>
-                <li>
-                  <a href="#why" className="transition hover:text-amber-400">
-                    {t.navWhy}
-                  </a>
-                </li>
+                <li>Privacy</li>
+                <li>Terms</li>
               </ul>
             </div>
           </nav>
         </div>
 
         <div className="mt-10 border-t border-obsidian-border pt-5 text-xs text-slate-400">
-          © {new Date().getFullYear()} Kazi Motors · {t.footerMade}
+          © {year} KZ MOTORS · Dhaka, Bangladesh
         </div>
       </div>
     </footer>

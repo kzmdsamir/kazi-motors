@@ -1,8 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CATEGORIES, PARTS } from "@/data/products";
-import { useCatalog, useCart, useLanguage, useTheme } from "@/context/AppContext";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCart, useLanguage, useTheme } from "@/context/AppContext";
+import { SELL_YOUR_CAR_MESSAGE } from "@/lib/config/contact";
+import { useWatchlistCount } from "@/lib/watchlist";
+import { waLink } from "@/lib/whatsapp";
 
 function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -19,6 +23,14 @@ function ListIcon() {
       <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
       <rect x="9" y="3" width="6" height="4" rx="1" />
       <path d="M9 12h6M9 16h4" />
+    </svg>
+  );
+}
+
+function StarIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-1L12 2.5z" />
     </svg>
   );
 }
@@ -40,11 +52,52 @@ function MoonIcon() {
   );
 }
 
+/** Circular tachometer monogram — no logo image exists, so the badge is SVG + text. */
+function TachometerBadge() {
+  return (
+    <span className="relative flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" aria-hidden="true">
+      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full">
+        <circle cx="20" cy="20" r="18.5" fill="var(--brand-crimson)" />
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+        {/* Tachometer ticks */}
+        <g stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M20 4.5v3" />
+          <path d="M20 4.5v3" transform="rotate(45 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(90 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(135 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(180 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(225 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(270 20 20)" />
+          <path d="M20 4.5v3" transform="rotate(315 20 20)" />
+        </g>
+        {/* Needle */}
+        <path d="M20 20 L28 11" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <span className="relative text-[11px] font-black tracking-tight text-white sm:text-xs">
+        KZ
+      </span>
+    </span>
+  );
+}
+
+const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/cars", label: "Explore Cars" },
+  { href: "/auctions", label: "Live Auctions" },
+  { href: "/showrooms", label: "Showrooms" },
+  { href: "/parts", label: "Parts" },
+  { href: "/#contact", label: "Contact" },
+] as const;
+
+const SELL_MESSAGE = SELL_YOUR_CAR_MESSAGE;
+
 export function Header({ onOpenCart }: { onOpenCart: () => void }) {
-  const { t, lang, setLang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const { count } = useCart();
-  const { query, setQuery } = useCatalog();
+  const watchlistCount = useWatchlistCount();
+  const router = useRouter();
+  const [search, setSearch] = useState("");
   const [swinging, setSwinging] = useState(false);
 
   const handleTheme = () => {
@@ -53,64 +106,55 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
     window.setTimeout(() => setSwinging(false), 1450);
   };
 
-  const jumpToParts = () => {
-    document.getElementById("parts")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
-    jumpToParts();
+    const q = search.trim();
+    router.push(q ? `/cars?q=${encodeURIComponent(q)}` : "/cars");
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-obsidian-border/80 bg-obsidian/95 text-slate-100 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-subtle bg-canvas/95 text-primary backdrop-blur-md">
       {/* Main header bar */}
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-2.5 px-3.5 py-2.5 sm:gap-x-4 sm:px-6 sm:py-3">
         {/* Brand */}
-        <a href="#top" className="group flex items-center gap-2 shrink-0" aria-label={t.brandName}>
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-500/40 bg-obsidian-soft text-sm font-black tracking-tight text-amber-400 transition group-hover:border-amber-400 sm:h-9 sm:w-9 sm:text-base"
-            aria-hidden="true"
-          >
-            K
-          </span>
+        <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="KZ MOTORS — home">
+          <TachometerBadge />
           <span className="leading-tight">
-            <span className="block text-[15px] font-extrabold tracking-tight text-white sm:text-[17px]">
-              Kazi <span className="text-amber-400">Motors</span>
+            <span className="block text-[15px] font-extrabold tracking-tight text-primary sm:text-[17px]">
+              KZ <span className="text-crimson">MOTORS</span>
             </span>
-            <span className="hidden text-[11px] font-medium text-slate-400 sm:block">
-              {t.brandLocation}
+            <span className="hidden text-[11px] font-medium text-muted sm:block">
+              Dhaka, Bangladesh
             </span>
           </span>
-        </a>
+        </Link>
 
-        {/* Search — front and centre */}
+        {/* Search — centre-right */}
         <form
           onSubmit={handleSearchSubmit}
           className="relative order-3 min-w-0 flex-1 basis-full md:order-2 md:basis-auto md:max-w-xl"
           role="search"
         >
           <label htmlFor="header-search" className="sr-only">
-            {t.searchLabel}
+            Search cars, showrooms and places
           </label>
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
             <SearchIcon />
           </span>
           <input
             id="header-search"
             type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onFocus={jumpToParts}
-            placeholder={t.searchPlaceholder}
-            className="w-full rounded-lg border border-obsidian-border bg-obsidian-soft py-2 pl-10 pr-9 text-sm text-slate-100 placeholder:text-slate-400 transition focus:border-amber-400 focus:bg-[#192231] focus:outline-none"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search Toyota Succeed, Probox, Uttara..."
+            className="w-full rounded-lg border border-subtle bg-surface py-2 pl-10 pr-9 text-sm text-primary placeholder:text-muted transition focus:border-crimson focus:outline-none"
           />
-          {query && (
+          {search && (
             <button
               type="button"
-              onClick={() => setQuery("")}
-              aria-label={t.searchClear}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-xs text-slate-400 hover:text-white"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-xs text-muted hover:text-primary"
             >
               ✕
             </button>
@@ -121,9 +165,9 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
         <div className="order-2 ml-auto flex items-center gap-1.5 sm:gap-2 md:order-3">
           {/* Language toggle */}
           <div
-            className="flex items-center rounded-lg border border-obsidian-border bg-obsidian-soft p-0.5"
+            className="flex items-center rounded-lg border border-subtle bg-surface p-0.5"
             role="group"
-            aria-label={t.langLabel}
+            aria-label="Language"
           >
             <button
               type="button"
@@ -131,8 +175,8 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
               aria-pressed={lang === "en"}
               className={`rounded-md px-2 py-1 text-[11px] font-bold transition sm:px-2.5 sm:text-xs ${
                 lang === "en"
-                  ? "bg-amber-500 text-slate-950 shadow-sm"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-crimson text-white shadow-sm"
+                  : "text-secondary hover:text-primary"
               }`}
             >
               EN
@@ -143,8 +187,8 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
               aria-pressed={lang === "bn"}
               className={`rounded-md px-2 py-1 text-[11px] font-bold transition sm:px-2.5 sm:text-xs ${
                 lang === "bn"
-                  ? "bg-amber-500 text-slate-950 shadow-sm"
-                  : "text-slate-300 hover:text-white"
+                  ? "bg-crimson text-white shadow-sm"
+                  : "text-secondary hover:text-primary"
               }`}
             >
               বাংলা
@@ -155,31 +199,40 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
           <button
             type="button"
             onClick={handleTheme}
-            aria-label={theme === "dark" ? t.themeLight : t.themeDark}
-            title={theme === "dark" ? t.themeLight : t.themeDark}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-obsidian-border bg-obsidian-soft text-slate-300 transition hover:border-slate-500 hover:text-white sm:h-9 sm:w-9"
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-subtle bg-surface text-secondary transition hover:text-primary sm:h-9 sm:w-9"
           >
             <span className={`block origin-top ${swinging ? "animate-swing" : ""}`}>
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </span>
           </button>
 
-          {/* Enquiry list button */}
+          {/* Watchlist */}
+          <Link
+            href="/cars"
+            aria-label={`Watchlist (${watchlistCount} cars)`}
+            title="Watchlist"
+            className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-subtle bg-surface text-secondary transition hover:text-primary sm:h-9 sm:w-9"
+          >
+            <StarIcon />
+            {watchlistCount > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-crimson px-1 text-[11px] font-extrabold tabular-nums text-white">
+                {watchlistCount}
+              </span>
+            )}
+          </Link>
+
+          {/* Enquiry list (parts) */}
           <button
             type="button"
             onClick={onOpenCart}
-            className="relative flex items-center gap-1.5 rounded-lg bg-amber-500 px-2.5 py-1.5 text-xs font-extrabold tracking-wide text-slate-950 shadow-sm transition hover:bg-amber-400 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm"
-            aria-label={`${t.cartButton} (${count})`}
+            className="relative flex items-center gap-1.5 rounded-lg bg-crimson px-2.5 py-1.5 text-xs font-extrabold tracking-wide text-white shadow-sm transition hover:bg-crimson-hover sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm"
+            aria-label={`Enquiry list (${count})`}
           >
             <ListIcon />
-            <span className="hidden sm:inline">{t.cartButton}</span>
-            <span
-              className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold ${
-                count > 0
-                  ? "bg-slate-950 text-amber-400"
-                  : "bg-slate-950/15 text-slate-950"
-              }`}
-            >
+            <span className="hidden sm:inline">Enquiry</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black/25 px-1.5 text-[11px] font-extrabold tabular-nums text-white">
               {count}
             </span>
           </button>
@@ -187,28 +240,27 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
       </div>
 
       {/* Navigation bar */}
-      <nav className="border-t border-obsidian-border/60 bg-obsidian-soft/70" aria-label="Sections">
+      <nav className="border-t border-subtle bg-surface/70" aria-label="Sections">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-            {[
-              { href: "#parts", label: t.navParts },
-              { href: "#finder", label: t.navFinder },
-              { href: "#how", label: t.navHow },
-              { href: "#why", label: t.navWhy },
-            ].map((link) => (
-              <a
+            {NAV_LINKS.map((link) => (
+              <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-xs font-semibold tracking-wide text-slate-300 transition hover:border-amber-400 hover:text-white sm:text-[13px]"
+                className="whitespace-nowrap border-b-2 border-transparent px-3 py-2.5 text-xs font-semibold tracking-wide text-secondary transition hover:border-crimson hover:text-primary sm:text-[13px]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
-          <p className="hidden shrink-0 font-mono text-[11px] text-slate-400 lg:block">
-            {PARTS.length} {lang === "bn" ? "পার্টস" : "PARTS"} · {CATEGORIES.length}{" "}
-            {lang === "bn" ? "ক্যাটাগরি" : "CATEGORIES"}
-          </p>
+          <a
+            href={waLink(SELL_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="my-1.5 shrink-0 rounded-full bg-crimson px-4 py-1.5 text-xs font-extrabold tracking-wide text-white shadow-sm transition hover:bg-crimson-hover sm:text-[13px]"
+          >
+            Sell Your Car
+          </a>
         </div>
       </nav>
     </header>

@@ -3,16 +3,75 @@
 /* Class-based dark mode (toggled by AppContext). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* Precision Automotive Palette: Deep Obsidian Slate + Industrial Amber */
-  --color-brand: #d97706;
-  --color-brand-dark: #b45309;
-  --color-brand-light: #f59e0b;
-  --color-brand-soft: #fef3c7;
+/*
+ * Garage HUD design tokens (KZ MOTORS design system).
+ * Theme-aware values live in :root (light) / .dark and are wired into
+ * Tailwind utilities via `@theme inline`, so classes like bg-canvas,
+ * bg-surface, bg-elevated, border-subtle, bg-crimson, text-primary,
+ * text-secondary and text-muted follow the active theme.
+ */
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f4f5f7;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e5e7eb;
+  --brand-crimson: #d91622;
+  --brand-crimson-hover: #b9121c;
+  --status-live: #059669;
+  --status-urgent: #d97706;
+  --badge-no-reserve: #1d4ed8;
+  --badge-spec-cc: #c2410c;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --hud-overlay: rgba(17, 24, 39, 0.88);
+}
 
-  --color-obsidian: #0e131b;
-  --color-obsidian-soft: #151d29;
-  --color-obsidian-border: #243044;
+.dark {
+  --bg-canvas: #0b0d10;
+  --bg-surface: #13161b;
+  --bg-elevated: #1c2028;
+  --border-subtle: #262b35;
+  --brand-crimson: #e61e2a;
+  --brand-crimson-hover: #ff2e3b;
+  --status-live: #10b981;
+  --status-urgent: #f59e0b;
+  --badge-no-reserve: #2563eb;
+  --badge-spec-cc: #ea580c;
+  --text-primary: #f8fafc;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --hud-overlay: rgba(11, 13, 16, 0.85);
+}
+
+@theme inline {
+  /* Theme-aware Garage HUD tokens (dark-first). */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--border-subtle);
+  --color-crimson: var(--brand-crimson);
+  --color-crimson-hover: var(--brand-crimson-hover);
+  --color-live: var(--status-live);
+  --color-urgent: var(--status-urgent);
+  --color-no-reserve: var(--badge-no-reserve);
+  --color-spec-cc: var(--badge-spec-cc);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-hud-overlay: var(--hud-overlay);
+
+  /* Legacy tokens kept so the existing parts experience (Hero, Catalog,
+     ChassisFinder, HowToOrder, InfoSections) keeps working unchanged.
+     Obsidian/brand now map onto the Garage HUD palette. */
+  --color-brand: #e61e2a;
+  --color-brand-dark: #b9121c;
+  --color-brand-light: #ff2e3b;
+  --color-brand-soft: #fdecec;
+
+  --color-obsidian: #0b0d10;
+  --color-obsidian-soft: #13161b;
+  --color-obsidian-border: #262b35;
 
   --color-ink: #0f172a;
   --color-ink-soft: #475569;
@@ -21,10 +80,10 @@
   --color-page: #f6f7f9;
   --color-card: #ffffff;
 
-  --font-sans: "Inter", "Noto Sans Bengali", "Hind Siliguri", system-ui,
-    -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  --font-sans: var(--font-inter), "Inter", "Noto Sans Bengali",
+    "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --animate-swing: swing 1.4s ease-in-out;
   --animate-pop: pop 0.18s ease-out;
@@ -58,11 +117,7 @@ html {
 }
 
 body {
-  @apply bg-page text-ink font-sans antialiased selection:bg-amber-200/70 selection:text-slate-950;
-}
-
-.dark body {
-  @apply bg-[#0b0f17] text-slate-100 selection:bg-amber-500/30 selection:text-amber-100;
+  @apply bg-canvas font-sans text-primary antialiased selection:bg-crimson/30 selection:text-primary;
 }
 
 /* Subtle architectural grid for dark hero & technical sections */
@@ -75,7 +130,7 @@ body {
 
 /* Accessible focus ring everywhere it matters. */
 :focus-visible {
-  outline: 2px solid var(--color-brand-light);
+  outline: 2px solid var(--brand-crimson);
   outline-offset: 2px;
 }
 

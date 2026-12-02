@@ -155,7 +155,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [category, setCategory] = useState<"all" | CategoryId>("all");
   const [model, setModel] = useState<"all" | Model>("all");
   const [sort, setSort] = useState<SortMode>("featured");
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hydrated = useRef(false);
