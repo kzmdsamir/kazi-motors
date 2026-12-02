@@ -56,7 +56,7 @@ export function SearchFilters({
     <div>
       <div className="relative max-w-xl">
         <label htmlFor="showroom-search" className="sr-only">
-          Search showrooms by name, address or area
+          Search showrooms by name, area or type
         </label>
         <span
           className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
@@ -79,7 +79,7 @@ export function SearchFilters({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search showroom name, road or sector…"
+          placeholder="Search showroom name or sector…"
           className="w-full rounded-lg border border-subtle bg-surface py-3 pl-11 pr-4 text-sm text-primary placeholder:text-muted transition focus:border-crimson focus:outline-none"
         />
       </div>

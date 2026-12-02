@@ -26,11 +26,12 @@ export function vehicleInquiryLink(v: Vehicle): string {
   );
 }
 
-/** Prefilled enquiry about a partner showroom. */
+/** Prefilled enquiry about a partner showroom. Sector only — never the
+ *  showroom's street address or phone number. */
 export function showroomInquiryLink(s: Showroom): string {
   const canonical = `${SITE_URL}/showrooms/${s.slug}`;
   return waLink(
-    `Hello KZ MOTORS, I am interested in ${s.name} (${s.sector}, ${s.address}) ` +
+    `Hello KZ MOTORS, I am interested in ${s.name} (${s.sector}, Uttara, Dhaka) ` +
       `listed on your website: ${canonical}. Please share more details.`,
   );
 }

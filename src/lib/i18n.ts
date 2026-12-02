@@ -380,7 +380,7 @@ export const STRINGS: Record<Lang, Strings> = {
       "Every listing states its fitness and tax token status. Expired papers are flagged on the listing before any deal — never hidden, never glossed over.",
     mpWhy3Title: "Uttara showrooms",
     mpWhy3Copy: (n: number) =>
-      `A directory of ${n} real Uttara showrooms with sector, address and phone number, so you can find a dealer near you and call ahead.`,
+      `A directory of ${n} real Uttara showrooms with sector, type, rating and opening hours, so you can find a dealer near you — message us on WhatsApp and we will help you reach them.`,
     mpWhy4Title: "WhatsApp support",
     mpWhy4Copy:
       "Every car, part and showroom enquiry goes straight to WhatsApp. Prices are confirmed on enquiry by a real person — no checkout pressure, no bots.",
@@ -399,7 +399,7 @@ export const STRINGS: Record<Lang, Strings> = {
       `Yes. The Parts catalogue lists ${n} genuine Japanese reconditioned parts for Toyota models such as Axio, Premio, Allion, Corolla, Noah and Hiace. Add parts to your enquiry list and confirm price and fitment on WhatsApp — prices are confirmed on enquiry, there is no online checkout.`,
     mpFaq5q: "Can I visit a showroom?",
     mpFaq5a: (n: number) =>
-      `The showroom directory lists ${n} Uttara showrooms with their sector, address and phone number where available. Call the showroom ahead to confirm opening hours before visiting.`,
+      `The showroom directory lists ${n} Uttara showrooms with their sector, type, rating and opening hours. We do not publish showroom phone numbers or street addresses — message KZ MOTORS on WhatsApp and we will help you reach the showroom.`,
     mpFaq6q: "Do you run live auctions yet?",
     mpFaq6a:
       "Not yet — the auction floor is being set up and no live auctions are running. Browse the cars for sale now, or message us on WhatsApp and we will let you know when auctions open.",
@@ -608,7 +608,7 @@ export const STRINGS: Record<Lang, Strings> = {
       "প্রতিটি লিস্টিংয়ে ফিটনেস ও ট্যাক্স টোকেনের অবস্থা দেওয়া থাকে। মেয়াদোত্তীর্ণ কাগজপত্র চুক্তির আগেই লিস্টিংয়ে জানানো হয় — কখনও লুকানো হয় না।",
     mpWhy3Title: "উত্তরার শোরুম",
     mpWhy3Copy: (n: number) =>
-      `${n}টি আসল উত্তরা শোরুমের ডিরেক্টরি — সেক্টর, ঠিকানা ও ফোন নম্বরসহ, যাতে কাছের ডিলার খুঁজে আগেই ফোন করতে পারেন।`,
+      `${n}টি আসল উত্তরা শোরুমের ডিরেক্টরি — সেক্টর, ধরন, রেটিং ও খোলার সময়সহ, যাতে কাছের ডিলার খুঁজে পান — WhatsApp-এ আমাদের জানান, আমরা শোরুমে পৌঁছাতে সাহায্য করব।`,
     mpWhy4Title: "WhatsApp সাপোর্ট",
     mpWhy4Copy:
       "গাড়ি, পার্টস বা শোরুমের প্রতিটি অনুসন্ধান সরাসরি WhatsApp-এ যায়। অনুসন্ধানে একজন মানুষ দাম জানিয়ে দেন — চেকআউটের চাপ নেই, বট নেই।",
@@ -627,7 +627,7 @@ export const STRINGS: Record<Lang, Strings> = {
       `হ্যাঁ। পার্টস ক্যাটালগে অ্যাক্সিও, প্রিমিও, অ্যালিয়ন, করোলা, নোয়া ও হাইএসের জন্য ${n}টি আসল জাপানি রিকন্ডিশন্ড পার্টস আছে। অনুসন্ধান তালিকায় পার্টস যোগ করে WhatsApp-এ দাম ও ফিটমেন্ট নিশ্চিত করুন — দাম অনুসন্ধানে জানানো হয়, কোনো অনলাইন চেকআউট নেই।`,
     mpFaq5q: "শোরুমে কি গিয়ে দেখা যায়?",
     mpFaq5a: (n: number) =>
-      `শোরুম ডিরেক্টরিতে ${n}টি উত্তরা শোরুমের সেক্টর, ঠিকানা ও ফোন নম্বর (যেখানে আছে) দেওয়া আছে। যাওয়ার আগে ফোন করে খোলার সময় জেনে নিন।`,
+      `শোরুম ডিরেক্টরিতে ${n}টি উত্তরা শোরুমের সেক্টর, ধরন, রেটিং ও খোলার সময় দেওয়া আছে। আমরা শোরুমের ফোন নম্বর বা রাস্তার ঠিকানা প্রকাশ করি না — KZ MOTORS-কে WhatsApp-এ জানান, আমরা শোরুমে পৌঁছাতে সাহায্য করব।`,
     mpFaq6q: "লাইভ নিলাম কি এখন চলে?",
     mpFaq6a:
       "এখনও না — নিলামের মঞ্চ তৈরি হচ্ছে, এখনও কোনো লাইভ নিলাম চলছে না। এখন বিক্রির গাড়িগুলো দেখুন, অথবা WhatsApp-এ জানান, নিলাম শুরু হলে আমরা জানিয়ে দেব।",

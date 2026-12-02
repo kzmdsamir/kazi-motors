@@ -8,7 +8,7 @@ import { WHATSAPP_LINK } from "@/lib/config/contact";
 export const metadata: Metadata = {
   title: "Showroom Dashboard | KZ MOTORS",
   description:
-    "Showroom owner portal for KZ MOTORS — UI preview. Owner sign-in and tenant isolation require a database, which is not connected yet.",
+    "Showroom owner portal for KZ MOTORS — signed-in-only. The live Supabase database is connected; owner features are still a preview.",
   robots: { index: false, follow: false },
 };
 
@@ -23,9 +23,9 @@ const NAV = [
 /** Fields an owner will be able to edit once accounts exist — read-only list, not a form. */
 const EDITABLE_LATER = [
   { field: "Showroom name", note: "As listed in the directory" },
-  { field: "Street address", note: "Full address shown to buyers" },
+  { field: "Street address", note: "Kept private (sheet/database only) — never shown to buyers" },
   { field: "Business hours", note: "Opening and closing times" },
-  { field: "Phone number", note: "Public business number" },
+  { field: "Phone number", note: "Kept private — buyer contact goes through KZ Motors WhatsApp" },
   { field: "Logo", note: "Circular logo shown on the storefront" },
 ];
 
@@ -54,12 +54,14 @@ export default async function ShowroomDashboardPage() {
         {/* Honest preview banner */}
         <div className="mt-6 rounded-lg border border-amber-500/40 bg-amber-500/10 px-5 py-4">
           <p className="text-sm font-bold text-amber-300">
-            UI preview — no sign-in yet
+            Preview — signed in, owner features coming
           </p>
           <p className="mt-1 text-sm leading-relaxed text-primary/90">
-            Owner sign-in and tenant isolation require a database (Supabase)
-            — this portal is a UI preview. No showroom&apos;s private data is
-            shown here, and nothing on this page can edit a real showroom.
+            This portal is signed-in-only and the live Supabase database
+            is connected. Owner features (tenant isolation, per-showroom
+            inventory and inbox) are still a preview — no showroom&apos;s
+            private data is shown here, and nothing on this page can edit
+            a real showroom.
           </p>
         </div>
 
@@ -231,10 +233,10 @@ export default async function ShowroomDashboardPage() {
                 Settings &amp; Profile
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-secondary">
-                Once owner sign-in is live (Supabase Auth + tenant
-                isolation), a showroom owner will be able to edit these
-                fields for their own showroom only. They are shown here as a
-                read-only list — nothing here saves anything.
+                Owner accounts with tenant isolation are still being built
+                — once they are live, a showroom owner will be able to edit
+                these fields for their own showroom only. They are shown
+                here as a read-only list — nothing here saves anything.
               </p>
               <dl className="mt-5 space-y-3">
                 {EDITABLE_LATER.map((item) => (

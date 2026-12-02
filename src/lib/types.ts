@@ -10,9 +10,15 @@ export interface Showroom {
   slug: string;
   name: string;
   sector: string;
-  address: string;
+  /**
+   * Street address and phone number are NOT carried in the public JSON
+   * (or in any public read of this type): they stay in the Google Sheet /
+   * database only. Kept as optional fields so older rows and the DB
+   * mapping still type-check; public code must never render them.
+   */
+  address?: string | null;
   type: string;
-  phone: string | null;
+  phone?: string | null;
   ratingValue: number | null;
   ratingCount: number | null;
   hours: string | null;

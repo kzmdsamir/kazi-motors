@@ -23,9 +23,18 @@ function LoginForm() {
   const [error, setError] = useState<string | null>(
     errorParam === "not-admin"
       ? "That account is signed in but does not have an admin role."
-      : null,
+      : errorParam === "reset-link"
+        ? "That reset link expired or was already used — request a fresh one below."
+        : null,
   );
   const [busy, setBusy] = useState(false);
+  const [showForgot, setShowForgot] = useState(
+    errorParam === "reset-link",
+  );
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotBusy, setForgotBusy] = useState(false);
+  const [forgotSent, setForgotSent] = useState(false);
+  const [forgotError, setForgotError] = useState<string | null>(null);
 
   if (!isSupabaseConfigured()) {
     return (
@@ -70,7 +79,32 @@ function LoginForm() {
     router.refresh();
   };
 
+  const handleForgot = async (e: FormEvent) => {
+    e.preventDefault();
+    setForgotError(null);
+    setForgotBusy(true);
+    const supabase = createClient();
+    if (!supabase) {
+      setForgotError("Sign-in is not configured on this deployment.");
+      setForgotBusy(false);
+      return;
+    }
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+      forgotEmail.trim(),
+      { redirectTo: `${window.location.origin}/auth/confirm` },
+    );
+    setForgotBusy(false);
+    if (resetError) {
+      setForgotError(
+        "Could not send the reset link — check the email and try again.",
+      );
+      return;
+    }
+    setForgotSent(true);
+  };
+
   return (
+    <>
     <form onSubmit={handleSubmit} className="rounded-lg border border-subtle bg-surface p-6">
       <label className="block">
         <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
@@ -117,6 +151,57 @@ function LoginForm() {
         by the KZ MOTORS team — there is no public sign-up.
       </p>
     </form>
+    <div className="mt-4 text-center">
+      {!showForgot ? (
+        <button
+          type="button"
+          onClick={() => setShowForgot(true)}
+          className="text-sm font-semibold text-secondary hover:text-primary hover:underline"
+        >
+          Forgot password?
+        </button>
+      ) : forgotSent ? (
+        <p className="rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-secondary">
+          Check your inbox — a reset link is on its way (valid 60 minutes).
+        </p>
+      ) : (
+        <form
+          onSubmit={handleForgot}
+          className="rounded-lg border border-subtle bg-surface p-4 text-left"
+        >
+          <label className="block">
+            <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
+              Email for the reset link
+            </span>
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={forgotEmail}
+              onChange={(e) => setForgotEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-crimson focus:outline-none"
+            />
+          </label>
+          {forgotError ? (
+            <p
+              role="alert"
+              className="mt-3 rounded-lg border border-crimson/40 bg-crimson/10 px-3 py-2 text-sm font-semibold text-crimson"
+            >
+              {forgotError}
+            </p>
+          ) : null}
+          <button
+            type="submit"
+            disabled={forgotBusy}
+            className="mt-3 w-full rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover disabled:opacity-60"
+          >
+            {forgotBusy ? "Sending…" : "Send reset link"}
+          </button>
+        </form>
+      )}
+    </div>
+    </>
   );
 }
 

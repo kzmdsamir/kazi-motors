@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Showroom } from "@/lib/types";
 import { formatRating } from "@/lib/format";
-import { telHref } from "@/lib/phone";
+import { showroomInquiryLink } from "@/lib/whatsapp";
 
 const FILLER_WORDS =
   /^(car|cars|motor|motors|auto|automobile|automobiles|showroom|trading|traders|enterprise|bd|dhaka|the)$/i;
@@ -29,8 +29,6 @@ export function showroomInitials(name: string): string {
 export function ShowroomCard({ showroom }: { showroom: Showroom }) {
   const initials = showroomInitials(showroom.name);
   const rating = formatRating(showroom.ratingValue, showroom.ratingCount);
-  // First valid number only; null -> plain text, no tel: link (S2).
-  const phoneHref = telHref(showroom.phone);
 
   return (
     <article className="flex flex-col overflow-hidden rounded-lg border border-subtle bg-surface transition hover:border-crimson/60">
@@ -63,9 +61,6 @@ export function ShowroomCard({ showroom }: { showroom: Showroom }) {
         <p className="mt-1 text-[13px] font-medium text-secondary">
           {showroom.sector}
         </p>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
-          {showroom.address}
-        </p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="rounded border border-subtle bg-elevated px-2 py-0.5 text-xs font-semibold text-secondary">
@@ -86,31 +81,25 @@ export function ShowroomCard({ showroom }: { showroom: Showroom }) {
           <p className="mt-3 text-xs text-muted">{showroom.hours}</p>
         ) : null}
 
-        {showroom.phone ? (
-          <p className="mt-2 text-sm">
-            {phoneHref ? (
-              <a
-                href={phoneHref}
-                className="font-semibold text-primary hover:text-crimson-hover hover:underline tabular-nums"
-              >
-                {showroom.phone}
-              </a>
-            ) : (
-              <span className="font-semibold text-primary tabular-nums">
-                {showroom.phone}
-              </span>
-            )}
-          </p>
-        ) : null}
-
         {/* Honest zero state: vehicleCount is 0 for every showroom. */}
         <p className="mt-3 border-t border-subtle pt-3 text-[13px] text-muted">
           No cars listed yet
         </p>
 
+        {/* Enquiries go through KZ MOTORS WhatsApp only — showroom phone
+            numbers and street addresses are never published. */}
+        <a
+          href={showroomInquiryLink(showroom)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center justify-center gap-2 rounded-md bg-live px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#059669]"
+        >
+          Enquire on WhatsApp
+        </a>
+
         <Link
           href={`/showrooms/${showroom.slug}`}
-          className="mt-4 inline-flex items-center justify-center rounded-md bg-crimson px-4 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
+          className="mt-2.5 inline-flex items-center justify-center rounded-md bg-crimson px-4 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
         >
           View showroom
         </Link>

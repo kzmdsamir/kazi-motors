@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
+import { AuthLanding } from "@/components/AuthLanding";
 import { WHATSAPP_LINK } from "@/lib/config/contact";
 import "./globals.css";
 
@@ -137,6 +138,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <AuthLanding />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

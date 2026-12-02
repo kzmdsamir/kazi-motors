@@ -152,9 +152,12 @@ function mapShowroomRow(r: DbShowroomRow): Showroom {
     slug: r.slug,
     name: r.name,
     sector: r.sector,
-    address: r.address,
+    // PRIVACY: the DB row's street address and phone number are NEVER
+    // copied into the public Showroom — they stay in the database only,
+    // exactly like the sheet columns never reach the public JSON.
+    address: undefined,
     type: r.type,
-    phone: r.phone,
+    phone: null,
     ratingValue: r.rating_value,
     ratingCount: r.rating_count,
     hours: r.hours,

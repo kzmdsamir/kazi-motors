@@ -28,6 +28,13 @@
  *   owner name "Sabbir". The vehicle mapping deliberately does NOT copy the
  *   sheet's Contact / Notes-Defects columns. A scrub check runs before every
  *   write and aborts the sync if a forbidden string is found.
+ *
+ * SHOWROOM PRIVACY — showroom phone numbers and street addresses stay in
+ *   the Google Sheet ONLY and never reach the public JSON: mapShowrooms
+ *   deliberately does NOT copy the sheet's Address / Phone columns into
+ *   the output (they are read only to be discarded). The public directory
+ *   shows names, sectors, types, ratings and hours; enquiries go through
+ *   KZ MOTORS on WhatsApp.
  */
 
 import { execFileSync } from "node:child_process";
@@ -172,13 +179,17 @@ function mapShowrooms(rows) {
     }
 
     const { value: ratingValue, count: ratingCount } = parseRating(rating);
+    // PRIVACY: the sheet's Address and Phone columns are deliberately
+    // NOT copied into the public JSON — they stay in the sheet only.
+    // `address` and `phone` are destructured above only so the column
+    // positions stay aligned; they are never written to the object.
+    void address;
+    void phone;
     const showroom = {
       slug: uniqueSlug(slugify(name), seenSlugs),
       name,
       sector,
-      address,
       type,
-      phone: nullIfNotListed(phone),
       ratingValue,
       ratingCount,
       hours: nullIfNotListed(hours),

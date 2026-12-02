@@ -9,7 +9,7 @@ import { SearchFilters } from "./SearchFilters";
 export const metadata: Metadata = {
   title: "Showrooms in Uttara | KZ MOTORS",
   description:
-    "Browse the real directory of 140 car showrooms across Uttara, Dhaka — names, street addresses, phone numbers and Google ratings, from Google Maps data (November 2026).",
+    "Browse the real directory of 140 car showrooms across Uttara, Dhaka — names, sectors, types, Google ratings and opening hours, from Google Maps data (November 2026). No phone numbers or street addresses are published; enquiries go through KZ MOTORS on WhatsApp.",
   alternates: { canonical: "/showrooms" },
 };
 
@@ -47,7 +47,6 @@ export default async function ShowroomsPage({
     if (!qLower) return true;
     return (
       s.name.toLowerCase().includes(qLower) ||
-      s.address.toLowerCase().includes(qLower) ||
       s.sector.toLowerCase().includes(qLower) ||
       s.type.toLowerCase().includes(qLower)
     );
@@ -69,8 +68,10 @@ export default async function ShowroomsPage({
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary">
             A real directory of {all.length} car showrooms across Uttara
             sectors, compiled from Google Maps data (November 2026). Names,
-            street addresses, phone numbers and Google ratings are shown
-            exactly as listed — no showroom here has cars listed with us yet.
+            sectors, types, Google ratings and opening hours are shown
+            exactly as listed — no showroom here has cars listed with us
+            yet. Phone numbers and street addresses are never published;
+            enquiries about any showroom go through KZ MOTORS on WhatsApp.
           </p>
           <div className="mt-7">
             <Suspense>
@@ -109,7 +110,7 @@ export default async function ShowroomsPage({
           <div className="mt-8 rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
             <p className="text-lg font-bold">No showrooms match your search</p>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
-              Try a different name, road or sector — or clear the filters to
+              Try a different name or sector — or clear the filters to
               see all {all.length} showrooms in the directory.
             </p>
             <Link

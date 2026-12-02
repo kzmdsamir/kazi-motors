@@ -48,10 +48,13 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-bold text-primary">Showroom directory data</h2>
           <p className="mt-2">
-            The showroom directory lists business names, addresses and phone
-            numbers compiled from public Google Maps listings (November
-            2026). If you run a showroom listed here and want a detail
-            corrected or removed, message us on WhatsApp and we will fix it.
+            The showroom directory lists business names, sectors, types,
+            Google ratings and opening hours compiled from public Google
+            Maps listings (November 2026). We do not publish showroom phone
+            numbers or street addresses — enquiries about any showroom go
+            through KZ MOTORS on WhatsApp. If you run a showroom listed here
+            and want a detail corrected or removed, message us on WhatsApp
+            and we will fix it.
           </p>
         </section>
         <section>

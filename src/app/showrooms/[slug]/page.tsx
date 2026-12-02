@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { getShowroomBySlugAsync, getShowroomsAsync } from "@/lib/data";
 import { showroomInquiryLink } from "@/lib/whatsapp";
 import { formatRating } from "@/lib/format";
-import { telHref } from "@/lib/phone";
 import { showroomInitials } from "@/components/showrooms/ShowroomCard";
 import { ShowroomTabs, type ShowroomTabId } from "./ShowroomTabs";
 
@@ -23,7 +22,7 @@ export async function generateMetadata({
   if (!showroom) return { title: "Showroom not found | KZ MOTORS" };
   return {
     title: `${showroom.name} | KZ MOTORS Showrooms`,
-    description: `${showroom.name} — ${showroom.type} in ${showroom.sector}, Uttara, Dhaka. ${showroom.address}.`,
+    description: `${showroom.name} — ${showroom.type} in ${showroom.sector}, Uttara, Dhaka. Enquiries through KZ MOTORS on WhatsApp.`,
     alternates: { canonical: `/showrooms/${showroom.slug}` },
   };
 }
@@ -51,23 +50,18 @@ export default async function ShowroomPage({
 
   const initials = showroomInitials(showroom.name);
   const rating = formatRating(showroom.ratingValue, showroom.ratingCount);
-  // First valid number only; null -> plain text, no tel: link (S2).
-  const phoneHref = telHref(showroom.phone);
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    showroom.address,
-  )}`;
 
+  // JSON-LD carries name, type and area only — never a street address
+  // or a showroom phone number (privacy: those stay in the sheet only).
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
     name: showroom.name,
     address: {
       "@type": "PostalAddress",
-      streetAddress: showroom.address,
-      addressLocality: "Uttara, Dhaka",
+      addressLocality: `${showroom.sector}, Uttara, Dhaka`,
       addressCountry: "BD",
     },
-    ...(showroom.phone ? { telephone: showroom.phone } : {}),
   };
 
   return (
@@ -124,10 +118,10 @@ export default async function ShowroomPage({
             <dl className="mt-6 space-y-3 border-t border-subtle pt-5 text-sm">
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Address
+                  Area
                 </dt>
                 <dd className="mt-1 leading-relaxed text-primary">
-                  {showroom.address}
+                  {showroom.sector} · Uttara, Dhaka
                 </dd>
               </div>
               {showroom.hours ? (
@@ -136,27 +130,6 @@ export default async function ShowroomPage({
                     Business hours
                   </dt>
                   <dd className="mt-1 text-primary">{showroom.hours}</dd>
-                </div>
-              ) : null}
-              {showroom.phone ? (
-                <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Phone
-                  </dt>
-                  <dd className="mt-1">
-                    {phoneHref ? (
-                      <a
-                        href={phoneHref}
-                        className="font-semibold text-primary hover:text-crimson-hover hover:underline tabular-nums"
-                      >
-                        {showroom.phone}
-                      </a>
-                    ) : (
-                      <span className="font-semibold text-primary tabular-nums">
-                        {showroom.phone}
-                      </span>
-                    )}
-                  </dd>
                 </div>
               ) : null}
               <div>
@@ -175,14 +148,10 @@ export default async function ShowroomPage({
             >
               WhatsApp Inquiry
             </a>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2.5 flex items-center justify-center rounded-md border border-subtle bg-elevated px-4 py-2.5 text-sm font-bold text-primary transition hover:border-crimson/60"
-            >
-              Open in Maps
-            </a>
+            <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+              Street addresses and phone numbers are not published — ask us
+              on WhatsApp and we will help you reach this showroom.
+            </p>
           </aside>
         </div>
       </section>
