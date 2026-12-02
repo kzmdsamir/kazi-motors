@@ -51,6 +51,13 @@ export default async function ShowroomPage({
   const initials = showroomInitials(showroom.name);
   const rating = formatRating(showroom.ratingValue, showroom.ratingCount);
 
+  // Hero photo resolved from the sheet's Image column (Showroom.image).
+  // Plain <img> (not next/image) on purpose: the image URL source is not
+  // known ahead of time, and next/image would need remotePatterns config
+  // for a remote URL. Empty/whitespace-only = no image.
+  const heroImage =
+    showroom.image && showroom.image.trim() !== "" ? showroom.image : null;
+
   // Area map query is built from the SECTOR ONLY — never the showroom
   // name (one name carries a street address, which must stay unpublished).
   const sectorKnown =
@@ -86,26 +93,52 @@ export default async function ShowroomPage({
       {/* Split 12-col hero: monogram banner (8) + info card (4) */}
       <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left — monogram banner tile. No fleet photo exists for any showroom. */}
-          <div className="bg-tech-grid relative flex min-h-[280px] items-end overflow-hidden rounded-lg border border-subtle bg-surface p-6 sm:min-h-[320px] lg:col-span-8">
-            <span
-              aria-hidden="true"
-              className="absolute right-6 top-6 text-[120px] font-extrabold leading-none tracking-tight text-primary/5 sm:text-[180px]"
-            >
-              {initials}
-            </span>
-            <div className="relative">
-              <span className="rounded border border-subtle bg-elevated px-2 py-1 text-xs font-semibold text-secondary">
-                {showroom.type}
-              </span>
-              <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                {showroom.name}
-              </h1>
-              <p className="mt-2 text-sm text-secondary">
-                {showroom.sector} · Uttara, Dhaka
-              </p>
+          {/* Left — hero banner: showroom photo when one exists, else the
+              monogram tile, unchanged. */}
+          {heroImage ? (
+            <div className="relative flex min-h-[280px] items-end overflow-hidden rounded-lg border border-subtle bg-surface sm:min-h-[320px] lg:col-span-8">
+              <img
+                src={heroImage}
+                alt={showroom.name}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/15"
+              />
+              <div className="relative p-6">
+                <span className="rounded border border-white/30 bg-black/50 px-2 py-1 text-xs font-semibold text-white">
+                  {showroom.type}
+                </span>
+                <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+                  {showroom.name}
+                </h1>
+                <p className="mt-2 text-sm text-white/85">
+                  {showroom.sector} · Uttara, Dhaka
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="bg-tech-grid relative flex min-h-[280px] items-end overflow-hidden rounded-lg border border-subtle bg-surface p-6 sm:min-h-[320px] lg:col-span-8">
+              <span
+                aria-hidden="true"
+                className="absolute right-6 top-6 text-[120px] font-extrabold leading-none tracking-tight text-primary/5 sm:text-[180px]"
+              >
+                {initials}
+              </span>
+              <div className="relative">
+                <span className="rounded border border-subtle bg-elevated px-2 py-1 text-xs font-semibold text-secondary">
+                  {showroom.type}
+                </span>
+                <h1 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+                  {showroom.name}
+                </h1>
+                <p className="mt-2 text-sm text-secondary">
+                  {showroom.sector} · Uttara, Dhaka
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Right — dark info card */}
           <aside className="rounded-lg border border-subtle bg-surface p-6 lg:col-span-4">
@@ -127,8 +160,8 @@ export default async function ShowroomPage({
               </p>
             </div>
 
-            <dl className="mt-6 space-y-3 border-t border-subtle pt-5 text-sm">
-              <div>
+            <dl className="mt-6 space-y-4 border-t border-subtle pt-5 text-sm">
+              <div className="text-center">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Area
                 </dt>
@@ -137,14 +170,14 @@ export default async function ShowroomPage({
                 </dd>
               </div>
               {showroom.hours ? (
-                <div>
+                <div className="text-center">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                     Business hours
                   </dt>
                   <dd className="mt-1 text-primary">{showroom.hours}</dd>
                 </div>
               ) : null}
-              <div>
+              <div className="text-center">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                   Phone
                 </dt>

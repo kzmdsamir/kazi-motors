@@ -102,6 +102,9 @@ type DbShowroomRow = {
   hours: string | null;
   source: string | null;
   notes: string | null;
+  // No `image` column exists in the showrooms table yet; images come
+  // from the local JSON (sheet Image column) via the fallback path.
+  image?: string | null;
 };
 
 type DbVehicleRow = {
@@ -163,6 +166,7 @@ function mapShowroomRow(r: DbShowroomRow): Showroom {
     hours: r.hours,
     source: r.source ?? "Google",
     notes: r.notes,
+    image: r.image ?? "",
     vehicleCount: 0,
     auctionCount: 0,
   };
@@ -256,7 +260,15 @@ export async function getVehiclesAsync(): Promise<Vehicle[]> {
 
 /** Supabase-first, local-JSON fallback. Never returns an empty list. */
 export async function getShowroomsAsync(): Promise<Showroom[]> {
-  return (await fetchShowroomsFromDb()) ?? getShowrooms();
+  const rows = (await fetchShowroomsFromDb()) ?? getShowrooms();
+  // Showroom photos come from the sheet-synced local JSON — the Supabase
+  // showrooms table has no `image` column yet, so DB rows carry "".
+  // Overlay the local image by slug so the detail hero can use it.
+  const localImages = new Map(getShowrooms().map((s) => [s.slug, s.image]));
+  return rows.map((s) => ({
+    ...s,
+    image: localImages.get(s.slug) ?? s.image ?? "",
+  }));
 }
 
 export async function getVehicleBySlugAsync(

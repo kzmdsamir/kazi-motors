@@ -9,6 +9,7 @@
     "hours": "10 AM-10 PM daily",
     "source": "Google",
     "notes": "Sector inferred from road/coordinates Live Maps: 2.0 (5); exa gave 2.3 (4).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -22,6 +23,7 @@
     "hours": "9 AM-5 PM daily",
     "source": "Google",
     "notes": "Same Plot 19 as Insaf / Uttara Car Centre — possibly one premises rebranded, or three units",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -35,6 +37,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -48,6 +51,7 @@
     "hours": "Mon-Tue, Thu-Sun 9 AM-7:30 PM",
     "source": "Vymaps / Google",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -61,6 +65,7 @@
     "hours": "10 AM-8 PM, Fri closed",
     "source": "akijarra.com (checked live 29 Nov 2026)",
     "notes": "No street address given on site",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -74,6 +79,7 @@
     "hours": null,
     "source": "Google",
     "notes": "LOW CONFIDENCE — coordinates fall east of Sector 15; no phone listed",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -87,6 +93,7 @@
     "hours": "9 AM-10:15 PM daily",
     "source": "Moumachi",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -100,6 +107,7 @@
     "hours": "Mon-Sun 9 AM-10 PM",
     "source": "amcoautomobile.com",
     "notes": "Same building as Diabari Cars, New Uttara Car Center Live Maps: 4.7 (72); exa gave 4.9 (57) — rating conflict.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -113,6 +121,7 @@
     "hours": "10 AM-10 PM daily",
     "source": "Google",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -126,6 +135,7 @@
     "hours": "24 hours Mon-Thu, Sat-Sun; Fri closed (as listed)",
     "source": "Google",
     "notes": "Sector inferred; phone truncated in source",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -139,6 +149,7 @@
     "hours": null,
     "source": "Autos1000",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -152,6 +163,7 @@
     "hours": "Mon-Sun 10 AM-10 PM",
     "source": "Moumachi / Google",
     "notes": "Phone conflict between Moumachi and Google",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -165,6 +177,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -178,6 +191,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -191,6 +205,7 @@
     "hours": "9 AM-9 PM daily (AlwaysDial: 10 AM-6 PM)",
     "source": "Google / AlwaysDial",
     "notes": "Same house as Snigdha Car Gallery Live Maps: 4.6 (7); exa gave 4.5 (6).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -204,6 +219,7 @@
     "hours": "Mon, Wed-Sun 9 AM-9 PM; Tue 9 AM-9:30 PM",
     "source": "Google",
     "notes": "Same Tazbih Plaza as S Islam Cars, Dhaida, Mama Bhagina Also listed on live Maps as 'Ayesha Automobiles', 3.7 (16), same phone 01750010098 — same business, two names/ratings.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -217,6 +233,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred — Rd 3B is Sector 15; no phone found Live Maps gave phone 01714377472; exa gave 4.2 (6).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -230,6 +247,7 @@
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-7:30 PM, Fri closed; Moumachi differs",
     "source": "Google / Moumachi",
     "notes": "Also listed as 'Bahadurpur Cars' on Moumachi — same business Live Maps: 4.4 (14); exa gave 4.2 (10).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -243,6 +261,7 @@
     "hours": "Conflicts on own site",
     "source": "bdcarpoint.uttarainfotech.com",
     "notes": "Three phones and three hours sets on its own site — call first",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -256,6 +275,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred — Road 22 is the Sector 14 road",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -269,6 +289,7 @@
     "hours": "9 AM-10:30 PM daily",
     "source": "Google / Autoyas",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -282,6 +303,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -295,6 +317,7 @@
     "hours": "Mon-Sun 10 AM-8 PM (Google); Moumachi: 10 AM-10 PM",
     "source": "byduttara.com (checked live 29 Nov 2026)",
     "notes": "Opened 2 Aug 2025, BYD's 2nd Dhaka showroom",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -308,6 +331,7 @@
     "hours": "Mon-Thu 10 AM-9:30 PM, Fri 2:30-9:30 PM, Sat-Sun 10 AM-9:30 PM",
     "source": "Google",
     "notes": "Not the same plot as Bahadurpur Plot-37 despite the '37'",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -321,6 +345,7 @@
     "hours": null,
     "source": "cargurubd.com / Google",
     "notes": "Sector inferred",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -334,6 +359,7 @@
     "hours": null,
     "source": "Kagoz / carhousebd.com",
     "notes": "Car House Ltd's main showrooms are Gulshan-1 and Kakrail; this Uttara address appears only in the Kagoz listing — verify before visiting",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -347,6 +373,7 @@
     "hours": null,
     "source": "Autos1000",
     "notes": "No house/plot/road given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -360,6 +387,7 @@
     "hours": "Mon-Thu, Sat-Sun 11:30 AM-9 PM; Fri 4-9 PM",
     "source": "carmodsbd.com / Google",
     "notes": "Live Maps: 4.9 (59); exa gave 4.9 (58).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -373,6 +401,7 @@
     "hours": null,
     "source": "Google",
     "notes": "NOT Car Planet BD (Baridhara) — different business sharing a name; same Plot-13 as M.B. International",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -386,6 +415,7 @@
     "hours": null,
     "source": "Autos1000 / Bikroy",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -399,6 +429,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -412,6 +443,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Coordinates in source are clearly wrong (23.62, 90.48) — verify before visiting",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -425,6 +457,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -438,6 +471,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Polwel Carnation is Sector 8",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -451,6 +485,7 @@
     "hours": "Google: Mon-Thu & Sat-Sun 9 AM-8 PM, Fri 8-11 AM",
     "source": "Autoyas / Google",
     "notes": "Google also categorises it as parts/repair",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -464,6 +499,7 @@
     "hours": "Mon-Sun 9 AM-8 PM",
     "source": "Autoyas / Google",
     "notes": "Same Tazbih Plaza as S Islam Cars, Ayesha, Mama Bhagina",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -477,6 +513,7 @@
     "hours": "Mon-Sun 9 AM-9 PM",
     "source": "Google",
     "notes": "No plot/house given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -490,6 +527,7 @@
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -503,6 +541,7 @@
     "hours": "Mon-Sun 9 AM-10 PM",
     "source": "diabaricars.com / Google",
     "notes": "Same building as AMCO, New Uttara Car Center",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -516,6 +555,7 @@
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -529,6 +569,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated; Rd 10 is the Sector 14 road",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -542,6 +583,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector/road not stated beyond Road-6; no phone found",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -555,6 +597,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Also listed as 'Enzo', 5.0 (1) — same plot/phone",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -568,6 +611,7 @@
     "hours": null,
     "source": "Autoyas",
     "notes": "Phone conflict",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -581,6 +625,7 @@
     "hours": "Google: Mon-Thu & Sat-Sun 10:30 AM-9 PM, Fri 3-9:30 PM",
     "source": "Google / Autoyas",
     "notes": "Address conflict; same coordinates as J&C Auto, Plot 11",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -594,6 +639,7 @@
     "hours": null,
     "source": "Google",
     "notes": "No evidence it is trading — do not count as open",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -607,6 +653,7 @@
     "hours": "Closed, Opens 11:59 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -620,6 +667,7 @@
     "hours": null,
     "source": "Google / LinkedIn",
     "notes": "Address and rating conflict between place pages Live Maps: 4.9 (7); earlier place pages gave 4.8 (5) and 5.0 (3).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -633,6 +681,7 @@
     "hours": null,
     "source": "Vymaps",
     "notes": "Sector inferred — Shah Makhdum Ave runs through Sector 13 Live Maps: 4.5 (38) — rating was not listed before.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -646,6 +695,7 @@
     "hours": null,
     "source": "Autos1000 (listed under 'Masud Rana')",
     "notes": "Hi Speed Cars ads also give Plot 26 — shared yard or mis-attribution",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -659,6 +709,7 @@
     "hours": "Mon-Sun 9 AM-10 PM",
     "source": "Google",
     "notes": "No plot/house given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -672,6 +723,7 @@
     "hours": "Mon-Sun 9 AM-10 PM (Google); Moumachi: Mon-Sat 10 AM-9 PM, Sun closed",
     "source": "Bikroy / Moumachi / Google",
     "notes": "Same Plot C/1 as Uttara Car Center and Insaf (Moumachi)",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -685,6 +737,7 @@
     "hours": "Mon, Wed-Sun 10 AM-11 PM; Tue closed",
     "source": "Moumachi",
     "notes": "Sector inferred — inside Polwel Carnation mall Live Maps 29 Nov 2026: 4.6 (68), phone 01711030303; Moumachi gave 01979975655.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -698,6 +751,7 @@
     "hours": "Closes 10 pm, Opens 12 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "LOW CONFIDENCE — no address, no rating",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -711,6 +765,7 @@
     "hours": "10 AM-10 PM daily",
     "source": "Google",
     "notes": "Sector inferred from coordinates",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -724,6 +779,7 @@
     "hours": "9 AM-9 PM daily",
     "source": "Google / AlwaysDial",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -737,6 +793,7 @@
     "hours": "Open 24 hours (Google)",
     "source": "Google",
     "notes": "LOW CONFIDENCE — no car-sales evidence found",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -750,6 +807,7 @@
     "hours": "Closed, Opens 9:30 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -763,6 +821,7 @@
     "hours": "Mon-Sun 9 AM-10 PM",
     "source": "Google / Autos1000",
     "notes": "Three addresses and three phones — unresolved",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -776,6 +835,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "LOW CONFIDENCE — plus-code only, no phone, no rating",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -789,6 +849,7 @@
     "hours": null,
     "source": "Google",
     "notes": "UNVERIFIED separate listing — may be a Hyundai used-car point; distinct from Sector 3 Hyundai 1S",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -802,6 +863,7 @@
     "hours": "9 AM-6 PM daily",
     "source": "hyundai-bd.com (checked live 29 Nov 2026)",
     "notes": "Included for completeness — do not count as a car seller",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -815,6 +877,7 @@
     "hours": null,
     "source": "hyundai-bd.com (checked live 29 Nov 2026)",
     "notes": "Live Maps: 4.7 (52); exa gave 4.7 (50).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -828,6 +891,7 @@
     "hours": null,
     "source": "Google",
     "notes": "No sector/block given; coordinates east of main Sector 15 cluster",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -841,6 +905,7 @@
     "hours": "Mon-Thu, Sat-Sun 10 AM-10 PM; Fri 10 AM-9 PM",
     "source": "Google / Cleaners10",
     "notes": "Phone conflict — several numbers in posts",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -854,6 +919,7 @@
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated; listing name as shown on Maps",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -867,6 +933,7 @@
     "hours": "Google: Mon-Sun 9 AM-9 PM; Moumachi: Mon-Sat 10 AM-9 PM, Sun closed",
     "source": "Google / Moumachi",
     "notes": "Address and phone conflict; same Plot 19 as Uttara Car Centre and Abdullah Car Centre",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -880,6 +947,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -893,6 +961,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Diabari North — Sector 15 area",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -906,6 +975,7 @@
     "hours": "Mon-Sun 11 AM-8 PM",
     "source": "Google",
     "notes": "Same coordinates as Eximport Auto, Plot 11",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -919,6 +989,7 @@
     "hours": null,
     "source": "Autoyas",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -932,6 +1003,7 @@
     "hours": null,
     "source": "Autoyas / Bikroy",
     "notes": "Address conflict",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -945,6 +1017,7 @@
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated in source; Abdullahpur is the Sector 9 area",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -958,6 +1031,7 @@
     "hours": "Mon & Wed-Sun 9 AM-11 PM",
     "source": "Autoyas / Garirbazar",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -971,6 +1045,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred from coordinates",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -984,6 +1059,7 @@
     "hours": "Closes 8 PM",
     "source": "Bikroy",
     "notes": "Live Maps gave phone and rating — both were missing before.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -997,6 +1073,7 @@
     "hours": "Mon-Sat 10 AM-10 PM, Sun closed",
     "source": "Moumachi",
     "notes": "Same Plot-33 as Rifat Auto Car Center",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1010,6 +1087,7 @@
     "hours": null,
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Different plot/phone from M Rofiq Auto, Plot 33, Road 2/A (01712502052) — possibly the same business, second listing; not merged",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1023,6 +1101,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Possibly the same business as M.A. Auto Mobile under a variant name/address — not merged for lack of proof",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1036,6 +1115,7 @@
     "hours": "Mon-Sun 9 AM-10 PM",
     "source": "Autos1000 / Autoyas / Moumachi",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1049,6 +1129,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Same Plot-13 as Car Planet (Diabari)",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1062,6 +1143,7 @@
     "hours": "10 AM-9 PM daily",
     "source": "Google",
     "notes": "Sector inferred from coordinates Live Maps: M4 AUTOS at Polwel Carnation, Sector 8, 4.9 (32); earlier address was 'Uttara Model Town (near TSO)'. Same phone 01884919622.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1075,6 +1157,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Phone truncated in source — verify before dialling",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1088,6 +1171,7 @@
     "hours": "Mon-Sun 9 AM-9 PM",
     "source": "Google",
     "notes": "No plot/house given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1101,6 +1185,7 @@
     "hours": null,
     "source": "Autoyas",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1114,6 +1199,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1127,6 +1213,7 @@
     "hours": null,
     "source": "Google",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1140,6 +1227,7 @@
     "hours": "Google: Mon-Sun 7 AM-10 PM; Bikroy: closes 9 PM",
     "source": "Google / Bikroy",
     "notes": "Google/Bikroy spell it 'Mama Vagina Car World' — transliteration error; same Tazbih Plaza as S Islam Cars, Dhaida, Ayesha",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1153,6 +1241,7 @@
     "hours": "Google: open 24 hours; Moumachi: Mon-Sat 10 AM-11 PM, Sun closed",
     "source": "Moumachi / Google",
     "notes": "Hours conflict — '24 hours' implausible, verify by phone",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1166,6 +1255,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Different address, no shared phone with Mollah Automobiles (Plot 18, Road 9) — treated as separate listing",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1179,6 +1269,7 @@
     "hours": "Mon-Thu & Sat-Sun 10 AM-11 PM, Fri closed",
     "source": "Moumachi",
     "notes": "Commercial vehicles only, not passenger cars",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1192,6 +1283,7 @@
     "hours": "Sat-Thu 10 AM-8 PM (own site, checked live)",
     "source": "motobenz.com (checked live 29 Nov 2026)",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1205,6 +1297,7 @@
     "hours": "9 AM-9 PM daily",
     "source": "Autoyas",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1218,6 +1311,7 @@
     "hours": "Mon-Thu, Sat-Sun 9:30 AM-6:30 PM; Fri closed",
     "source": "Google",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1231,6 +1325,7 @@
     "hours": "Mon-Sun 10 AM-8 PM",
     "source": "Autos1000 / Google",
     "notes": "Same Abdullah Al Shafi Plaza building as Diabari Cars / AMCO",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1244,6 +1339,7 @@
     "hours": null,
     "source": "Autoyas",
     "notes": "Page reposts Mama Bhagina content — may be same operation",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1257,6 +1353,7 @@
     "hours": "Mon-Sun 10 AM-11 PM (Moumachi) / 9 AM-8:30 PM (Google)",
     "source": "Moumachi / nhbautomobilesbd.com",
     "notes": "Phone and hours conflict",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1270,6 +1367,7 @@
     "hours": null,
     "source": "Vymaps",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1283,6 +1381,7 @@
     "hours": "Mon-Thu, Sat-Sun 9 AM-5:30 PM; Fri closed",
     "source": "Google",
     "notes": "Sector inferred from Jashimuddin Ave",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1296,6 +1395,7 @@
     "hours": null,
     "source": "Dhaka Bank showroom list",
     "notes": "LIKELY OLD ADDRESS — BYD Uttara is now House 8, Road 9C, Sector 15 (opened Aug 2025); may be defunct",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1309,6 +1409,7 @@
     "hours": "Mon-Thu, Sat-Sun 9 AM-5 PM; Fri closed",
     "source": "northernmotorsbd.com / Google",
     "notes": "Sector inferred from coordinates",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1322,6 +1423,7 @@
     "hours": "Closes 10 pm, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1335,6 +1437,7 @@
     "hours": null,
     "source": "otonest.com",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1348,6 +1451,7 @@
     "hours": "Open 24 hours (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Broker, not a showroom — included for completeness",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1361,6 +1465,7 @@
     "hours": "11 AM-9 PM daily",
     "source": "Moumachi",
     "notes": "No address given Live Maps gave address, phone and rating — all were missing before.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1374,6 +1479,7 @@
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-9 PM, Fri closed; Moumachi: Mon-Sun 10 AM-10 PM",
     "source": "Moumachi / Google",
     "notes": "Same Plot-33 as M Rofiq Auto",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1387,6 +1493,7 @@
     "hours": null,
     "source": "Google",
     "notes": "No address given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1400,6 +1507,7 @@
     "hours": "9:30-11:30 AM daily (as listed; likely incomplete)",
     "source": "Google",
     "notes": "Sector inferred from coordinates",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1413,6 +1521,7 @@
     "hours": null,
     "source": "sislamcars.com.bd / Google",
     "notes": "Same Tazbih Plaza as Dhaida, Ayesha, Mama Bhagina Live Maps: 4.6 (167) — rating was not listed in earlier sources.",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1426,6 +1535,7 @@
     "hours": null,
     "source": "sanohabd.com",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1439,6 +1549,7 @@
     "hours": "Mon-Thu, Sat-Sun 10 AM-9 PM; Fri closed",
     "source": "Google / Dhaka Bank",
     "notes": "Phone conflict between sources Live Maps confirms 4.1 (42).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1452,6 +1563,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Road 22 is the Sector 14 road",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1465,6 +1577,7 @@
     "hours": "10 AM-10 PM daily",
     "source": "Google",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1478,6 +1591,7 @@
     "hours": "9:30 AM-9:30 PM daily",
     "source": "Google / Autoyas / Bikroy",
     "notes": "Plot 37 is also Bahadurpur's plot (Road 3/A vs 3/B) — adjacent plots, not the same business Live Maps: 3.4 (66); exa gave 3.4 (65).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1491,6 +1605,7 @@
     "hours": "Mon-Tue & Thu-Sun 10 AM-9 PM, Wed closed",
     "source": "Moumachi",
     "notes": "No plot/house number given",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1504,6 +1619,7 @@
     "hours": "Closes 10 pm, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Plus-code address only",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1517,6 +1633,7 @@
     "hours": "Open 24 hours (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Plus-code address only; '24 hours' implausible, verify",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1530,6 +1647,7 @@
     "hours": "9 AM-9 PM daily",
     "source": "Google",
     "notes": "Same house as Auto Access",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1543,6 +1661,7 @@
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-8:30 PM, Fri closed; AlwaysDial: Mon-Sun 9 AM-9 PM",
     "source": "Google / AlwaysDial",
     "notes": "Plus-code address only",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1556,6 +1675,7 @@
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1569,6 +1689,7 @@
     "hours": "Mon-Thu, Sat-Sun 9:30 AM-6:30 PM; Fri closed",
     "source": "Google / bdyellowpages",
     "notes": "Borderline — no conventional sales lot described; phone/hours conflict",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1582,6 +1703,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector not stated in source; Road 10 is the Sector 14 road",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1595,6 +1717,7 @@
     "hours": "Closed, Opens 9:30 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Address as shown on Maps is a school name — verify before visiting",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1608,6 +1731,7 @@
     "hours": "Mon-Sun 10 AM-9 PM",
     "source": "syedtradingbd.com / Google Maps (live, 29 Nov 2026)",
     "notes": "Rating conflict: live Maps 5.0 (3) vs exa 5.0 (1)",
+    "image": "https://lh3.googleusercontent.com/grass-cs/AABkmLfe_H6w1RGzrbXZf5etXCDeTUhnGRy5MU3t80HE1eJ_Ti_y-04S1AQaxeRQ7B9cMbjpmMFqvXnA_7W8WJSe3NZ7uFUpAxHAe7sUjDZqBYsUNHVPpnYt85Z2XN6gaDhoiu5OMhT8eYoqXpbZ=w1600",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1621,6 +1745,7 @@
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Same Plot 19 as Insaf / Uttara Car Centre / Abdullah Car Centre — fourth name at this plot",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1634,6 +1759,7 @@
     "hours": "9 AM-11 PM (avoid prayer time)",
     "source": "uniquecarbd.com",
     "notes": "See also Sector 12 listing — move or second branch, unconfirmed",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1647,6 +1773,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Own site gives Sector 14, Road 22, House 26 — move or second branch, unconfirmed Live Maps gave phone 01758944069 (distinct from UNIQUE CARS, Rd 1A).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1660,6 +1787,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Sector inferred Live Maps: phone 01631313737, 5.0 (2); exa gave 5.0 (3).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1673,6 +1801,7 @@
     "hours": null,
     "source": "Autoyas",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1686,6 +1815,7 @@
     "hours": null,
     "source": "Autos1000",
     "notes": "Address not found in any source — verify before visiting",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1699,6 +1829,7 @@
     "hours": "Mon-Sun 10 AM-9 PM",
     "source": "Bikroy / Moumachi",
     "notes": "Address conflict; same Plot C/1 as Insaf and G H Car Place (Moumachi)",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1712,6 +1843,7 @@
     "hours": "Mon-Thu 9 AM-10 PM, Fri closed, Sat closed, Sun 9 AM-10 PM",
     "source": "Google",
     "notes": "Almost certainly a duplicate Google listing for Insaf Car Center at Plot 19",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1725,6 +1857,7 @@
     "hours": "Mon-Sun 10 AM-10 PM",
     "source": "Google",
     "notes": "Plus-code address only",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1738,6 +1871,7 @@
     "hours": "8 AM-10 PM daily",
     "source": "Google / Autoyas",
     "notes": "Phone conflict",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1751,6 +1885,7 @@
     "hours": "Autoyas: 9 AM-10 PM daily (Google: open 24 hours)",
     "source": "uttaracarsalepoint.com / Autoyas / Google",
     "notes": "Hours conflict — '24 hours' implausible Rating conflict: live Maps 4.3 (6) vs exa 5.0 (4).",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1764,6 +1899,7 @@
     "hours": "10 AM-8 PM daily",
     "source": "japanesecartrade.com / Google",
     "notes": "Address conflict between sources",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1777,6 +1913,7 @@
     "hours": null,
     "source": "Google",
     "notes": "Location/sector not stated in source",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1790,6 +1927,7 @@
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
     "source": "Google Maps (live, 29 Nov 2026)",
     "notes": "Sector not stated; phone from live Maps",
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1803,6 +1941,7 @@
     "hours": null,
     "source": "japanesecartrade.com",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   },
@@ -1816,6 +1955,7 @@
     "hours": null,
     "source": "Dhaka Bank showroom list / zantrik.com",
     "notes": null,
+    "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
   }

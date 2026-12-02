@@ -24,6 +24,12 @@ export interface Showroom {
   hours: string | null;
   source: string;
   notes: string | null;
+  /**
+   * Direct image URL resolved from the sheet's Image column by
+   * scripts/sync-sheets.mjs (a Maps link is resolved to its embedded lh3
+   * photo URL there — never stored raw). "" = no photo in the sheet.
+   */
+  image: string;
   vehicleCount: number;
   auctionCount: number;
 }

@@ -7,7 +7,7 @@
  *
  * Sources (already verified — this script only re-fetches, it never invents):
  *  - Showrooms: sheet 13hE1gEbEjS0JmsvOin6T22s1LVwuGXBcBcrHengRU84
- *    ("Uttara Car Showrooms — A-Z"), range 'Master — All Uttara A-Z'!A1:I200
+ *    ("Uttara Car Showrooms — A-Z"), range 'Master — All Uttara A-Z'!A1:J200
  *  - Vehicles:  sheet 12MpNmfJPbM-tQ6zDyBzs9HZRBbC_QasavDRy4D66xZ4
  *    (Car Sales MVP), range Inventory!A1:U10
  *
@@ -51,7 +51,7 @@ const GWS_CLI = "/opt/hatch/bin/hatch_gws_cli";
 // Source sheets
 // ---------------------------------------------------------------------------
 const SHOWROOMS_SHEET_ID = "13hE1gEbEjS0JmsvOin6T22s1LVwuGXBcBcrHengRU84";
-const SHOWROOMS_RANGE = "'Master — All Uttara A-Z'!A1:I200";
+const SHOWROOMS_RANGE = "'Master — All Uttara A-Z'!A1:J200";
 const VEHICLES_SHEET_ID = "12MpNmfJPbM-tQ6zDyBzs9HZRBbC_QasavDRy4D66xZ4";
 const VEHICLES_RANGE = "Inventory!A1:U10";
 
@@ -138,6 +138,111 @@ function parseRating(raw) {
 }
 
 // ---------------------------------------------------------------------------
+// Showroom images — sheet column J ("Image") -> direct image URL
+// ---------------------------------------------------------------------------
+// A Maps short link (maps.app.goo.gl) is NOT directly usable as an <img>
+// src, but the place URL it redirects to embeds a direct lh3 photo URL
+// in its `6s` data parameter. This resolver follows the redirects and
+// extracts that photo URL. Direct image URLs are used as-is.
+// Empty Image cells stay "" (no photo) — never invent or guess an image.
+//
+// Size: the photo Maps embeds is a small crop (e.g. =w320-h400-n-k-no).
+// Verified 3 Dec 2026 against the Syed Trading photo: larger sizes all
+// return HTTP 200 image/jpeg, and the underlying photo is natively
+// 4000x3000 (requests above =w4000 still return 4000x3000, 3.5 MB), so
+// =w1600 (1600x1200, ~465 KB) is used — big enough for a wide banner,
+// far lighter than the native 3.5 MB. Verified ladder that day:
+// =w800 800x600 152 KB, =s800 800x600 166 KB, =w1200 1200x900 289 KB,
+// =w1600 1600x1200 465 KB, =w2400 2400x1800 847 KB, =w4000 4000x3000
+// 3.53 MB. A bare =wN returns the full landscape photo (the =w320-h400
+// form is a portrait crop of it), so the aspect changes from portrait to
+// the photo's natural 4:3 — expected, not a bug.
+// If the upgraded size ever fails verification, the original URL is kept.
+const LH3_TARGET_SIZE = "=w1600";
+
+/** Pull the first lh3.googleusercontent.com photo URL out of decoded text. */
+function extractLh3PhotoUrl(text) {
+  let decoded = text;
+  try {
+    decoded = decodeURIComponent(text);
+  } catch {
+    // Text was not percent-encoded; use it as-is.
+  }
+  const m = decoded.match(/https:\/\/lh3\.googleusercontent\.com\/[^\s"'!&<>\\]+/);
+  return m ? m[0] : null;
+}
+
+/** Swap an lh3 photo URL's size suffix (e.g. =w320-h400-n-k-no) for =w1600. */
+function upgradeLh3Size(url) {
+  const slash = url.lastIndexOf("/");
+  const eq = url.indexOf("=", slash);
+  if (eq === -1) return url + LH3_TARGET_SIZE;
+  return url.slice(0, eq) + LH3_TARGET_SIZE;
+}
+
+/** HEAD-check that a URL really serves an image; false on any failure. */
+async function verifyImageUrl(url) {
+  try {
+    const res = await fetch(url, { method: "HEAD", redirect: "follow" });
+    const type = res.headers.get("content-type") ?? "";
+    return res.ok && type.startsWith("image/");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Resolve one sheet Image cell to a direct image URL ("" = no photo).
+ * `name` is only used in warning logs, never written to the output.
+ */
+async function resolveImage(raw, name) {
+  const value = (raw ?? "").trim();
+  if (!value) return "";
+
+  // Already a direct lh3 photo URL: upgrade its size, verify, else keep it.
+  if (/^https?:\/\/lh3\.googleusercontent\.com\//i.test(value)) {
+    const upgraded = upgradeLh3Size(value);
+    if (upgraded !== value && (await verifyImageUrl(upgraded))) return upgraded;
+    if (await verifyImageUrl(value)) return value;
+    console.warn(`WARNING: showroom ${JSON.stringify(name)}: lh3 image URL did not verify, dropping it: ${value}`);
+    return "";
+  }
+
+  // Already a direct image file URL: use as-is.
+  if (/^https?:\/\/\S+\.(?:jpe?g|png|webp)(?:\?\S*)?$/i.test(value)) return value;
+
+  // Maps link (short or full): follow redirects, extract the embedded
+  // lh3 photo URL from the redirect target, then upgrade + verify it.
+  if (/maps\.app\.goo\.gl|google\.com\/maps/i.test(value)) {
+    try {
+      const res = await fetch(value, { redirect: "follow" });
+      let photo = extractLh3PhotoUrl(res.url);
+      if (!photo) {
+        // Fallback: the photo URL also appears in the place page body
+        // (with \u003d escapes for "=").
+        const body = await res.text();
+        photo = extractLh3PhotoUrl(body.replace(/\\u003d/g, "=").replace(/\\u0026/g, "&"));
+      }
+      if (!photo) {
+        console.warn(`WARNING: showroom ${JSON.stringify(name)}: no lh3 photo found in Maps link, dropping it: ${value}`);
+        return "";
+      }
+      const upgraded = upgradeLh3Size(photo);
+      if (upgraded !== photo && (await verifyImageUrl(upgraded))) return upgraded;
+      if (await verifyImageUrl(photo)) return photo;
+      console.warn(`WARNING: showroom ${JSON.stringify(name)}: extracted photo URL did not verify, dropping it: ${photo}`);
+      return "";
+    } catch (err) {
+      console.warn(`WARNING: showroom ${JSON.stringify(name)}: could not resolve Maps image link (${err.message}), dropping it: ${value}`);
+      return "";
+    }
+  }
+
+  console.warn(`WARNING: showroom ${JSON.stringify(name)}: unrecognised Image value (not a Maps link or direct image URL), dropping it: ${value}`);
+  return "";
+}
+
+// ---------------------------------------------------------------------------
 // Fetch
 // ---------------------------------------------------------------------------
 function fetchRange(spreadsheetId, range) {
@@ -156,20 +261,21 @@ function fetchRange(spreadsheetId, range) {
 
 // ---------------------------------------------------------------------------
 // Mapping — showrooms
-// Columns: Name | Sector | Address | Type | Phone | Google rating | Hours | Source | Notes
+// Columns: Name | Sector | Address | Type | Phone | Google rating | Hours | Source | Notes | Image
 // ---------------------------------------------------------------------------
-function mapShowrooms(rows) {
+async function mapShowrooms(rows) {
   const seenSlugs = new Set();
   const showrooms = [];
   const skipped = [];
   const hashes = {};
+  let imagesResolved = 0;
 
-  // rows[0] is the header; some data rows are short (Notes cell empty) — pad.
+  // rows[0] is the header; some data rows are short (Notes/Image empty) — pad.
   for (let i = 1; i < rows.length; i++) {
     const sheetRow = i + 1; // 1-based sheet row number
     const r = [...rows[i]];
-    while (r.length < 9) r.push("");
-    const [name, sector, address, type, phone, rating, hours, source, notes] = r.map(
+    while (r.length < 10) r.push("");
+    const [name, sector, address, type, phone, rating, hours, source, notes, imageRaw] = r.map(
       (c) => (c ?? "").trim(),
     );
 
@@ -185,6 +291,10 @@ function mapShowrooms(rows) {
     // positions stay aligned; they are never written to the object.
     void address;
     void phone;
+    // Image (column J): resolved to a direct lh3 image URL, or "" when
+    // the cell is empty / unresolvable. A Maps short link is never stored.
+    const image = await resolveImage(imageRaw, name);
+    if (image) imagesResolved++;
     const showroom = {
       slug: uniqueSlug(slugify(name), seenSlugs),
       name,
@@ -195,6 +305,7 @@ function mapShowrooms(rows) {
       hours: nullIfNotListed(hours),
       source,
       notes: notes || null,
+      image,
       // No showroom-mapped vehicles exist in any source sheet; the 2 cars
       // are KZ Motors house stock (seller "KZ Motors"), not showroom stock.
       vehicleCount: 0,
@@ -203,7 +314,7 @@ function mapShowrooms(rows) {
     hashes[showroom.slug] = sha256(JSON.stringify(showroom));
     showrooms.push(showroom);
   }
-  return { showrooms, skipped, hashes };
+  return { showrooms, skipped, hashes, imagesResolved };
 }
 
 // ---------------------------------------------------------------------------
@@ -383,12 +494,12 @@ function loadExistingPhotos() {
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
-function main() {
+async function main() {
   const showroomRows = fetchRange(SHOWROOMS_SHEET_ID, SHOWROOMS_RANGE);
   const vehicleRows = fetchRange(VEHICLES_SHEET_ID, VEHICLES_RANGE);
 
   const existingPhotos = loadExistingPhotos();
-  const showroomResult = mapShowrooms(showroomRows);
+  const showroomResult = await mapShowrooms(showroomRows);
   const vehicleResult = mapVehicles(vehicleRows);
   for (const v of vehicleResult.vehicles) {
     v.photos = existingPhotos[v.id] ?? [];
@@ -418,6 +529,11 @@ function main() {
     },
     skipped: [...showroomResult.skipped, ...vehicleResult.skipped],
     overrides: vehicleResult.overrides,
+    images: {
+      showroomsWithImage: showroomResult.imagesResolved,
+      showroomsWithoutImage:
+        showroomResult.showrooms.length - showroomResult.imagesResolved,
+    },
     hashes: {
       showrooms: showroomResult.hashes,
       vehicles: vehicleResult.hashes,
@@ -439,6 +555,7 @@ function main() {
   console.log(`  Vehicles:  ${meta.rowCounts.vehiclesWritten} written ` +
     `(${meta.rowCounts.vehiclesFetched} fetched, ${vehicleResult.skipped.length} skipped)`);
   console.log(`  Overrides: ${meta.overrides.length}`);
+  console.log(`  Images:    ${meta.images.showroomsWithImage} showroom(s) with a resolved image, ${meta.images.showroomsWithoutImage} without`);
   for (const o of meta.overrides) {
     console.log(`    - ${o.vehicleId} ${o.field}: sheet ${o.sheetValue} -> applied ${o.appliedValue}`);
   }
@@ -446,4 +563,4 @@ function main() {
   console.log(`  Generated at: ${meta.generatedAt}`);
 }
 
-main();
+await main();
