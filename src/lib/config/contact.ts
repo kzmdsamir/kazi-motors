@@ -9,7 +9,12 @@
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+8801625222458";
 
-export const WHATSAPP_LINK = "https://wa.me/8801625222458";
+function digitsOnly(phone: string): string {
+  return phone.replace(/\D/g, "");
+}
+
+/** Derived from WHATSAPP_NUMBER so an env override applies everywhere. */
+export const WHATSAPP_LINK = `https://wa.me/${digitsOnly(WHATSAPP_NUMBER)}`;
 
 export const SELL_YOUR_CAR_MESSAGE =
   "Hello KZ MOTORS, I would like to sell my car. Please guide me through the process.";

@@ -22,6 +22,15 @@ export interface Showroom {
   auctionCount: number;
 }
 
+export interface VehiclePhoto {
+  src: string;
+  /** Verified contents of the photo (from the photo manifest), never the filename. */
+  view: string;
+  category: "exterior" | "interior";
+  width: number;
+  height: number;
+}
+
 export interface Vehicle {
   id: string;
   slug: string;
@@ -32,7 +41,6 @@ export interface Vehicle {
   regNo: string;
   colour: string;
   askingPrice: number;
-  floorPriceLabel: string;
   mileageKm: number | null;
   engineCc: number;
   fuel: string;
@@ -48,7 +56,8 @@ export interface Vehicle {
   status: "Available";
   listedDate: string;
   highlights: string[];
-  clicks14d: number;
+  /** Verified photos (empty = honest "Photos coming soon" state). */
+  photos: VehiclePhoto[];
 }
 
 export interface Auction {

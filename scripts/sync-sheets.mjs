@@ -14,7 +14,14 @@
  * Outputs:
  *  - src/data/showrooms.json   (140 rows, sheet order)
  *  - src/data/vehicles.json    (2 rows — kz's own Succeed + Probox, KZ Motors house stock)
- *  - src/data/sync-meta.json   (generatedAt, ids, ranges, counts, skipped, overrides, row hashes)
+ *  - src/data/sync-meta.json   (generatedAt, friendly source labels, ranges, counts, skipped, overrides, row hashes)
+ *    NOTE: spreadsheet IDs are NEVER written into sync-meta.json or any
+ *    public JSON — they live only in this script (which needs them to fetch)
+ *    and are shown in /admin only as friendly labels ("Uttara showrooms
+ *    sheet", "Car Sales MVP sheet"). Floor prices (sheet column 7) and
+ *    click counts (column 13) are NEVER copied into the public JSON either:
+ *    floor prices are kz's private walk-away prices and stay in the sheet
+ *    only; the click figures have no verifiable source.
  *
  * PRIVACY — the generated public JSONs must NEVER contain:
  *   personal phone 01884382430, chassis NCP51-0050437, engine 1NZ-B013388,
@@ -123,20 +130,6 @@ function parseRating(raw) {
   return { value: Number(m[1]), count: Number(m[2]) };
 }
 
-/** "610000" -> "৳ 6,10,000"; "620000-630000" -> "৳ 6,20,000–6,30,000". */
-function formatFloorLabel(raw) {
-  const parts = String(raw ?? "")
-    .split("-")
-    .map((p) => p.trim())
-    .filter(Boolean);
-  const nums = parts.map((p) => Number(p.replace(/[^\d]/g, "")));
-  if (nums.length === 0 || nums.some(Number.isNaN)) return formatBDT(0);
-  if (nums.length === 1) return formatBDT(nums[0]);
-  // Range keeps ONE "৳" prefix: "৳ 6,20,000–6,30,000" (never collapse
-  // the range to a single invented number).
-  return `৳ ${nums.map((n) => bdt.format(n)).join("–")}`;
-}
-
 // ---------------------------------------------------------------------------
 // Fetch
 // ---------------------------------------------------------------------------
@@ -228,9 +221,11 @@ function mapVehicles(rows) {
     // 10 Fuel / CNG | 11 Papers Status | 12 Photos Count | 13 Clicks 14 days |
     // 14 Listed Places | 15 Listed Date | 16 Status | 17 Location |
     // 18 Contact | 19 Commission Agreed BDT | 20 Notes / Defects
-    // NOTE: columns 8, 18, 19, 20 are NEVER copied into the output
-    // (mileage is not stated; contact/commission/notes hold the personal
-    // phone, chassis/engine numbers and owner name).
+    // NOTE: columns 7 (Floor Price), 8 (Mileage), 13 (Clicks 14 days),
+    // 18, 19, 20 are NEVER copied into the output. Floor prices are kz's
+    // private walk-away prices (sheet only); clicks have no verifiable
+    // source; mileage is not stated; contact/commission/notes hold the
+    // personal phone, chassis/engine numbers and owner name.
     const carId = c[0];
     const modelRaw = c[1];
     const yearRaw = c[2];
@@ -238,11 +233,13 @@ function mapVehicles(rows) {
     const regNo = c[4];
     const colour = c[5];
     const askingRaw = c[6];
-    const floorRaw = c[7];
+    // c[7] is the sheet's Floor Price — deliberately NOT read: it is kz's
+    // private walk-away price and must never reach the public JSON.
     const engineCcRaw = c[9];
     const fuelRaw = c[10];
     const papersRaw = c[11];
-    const clicksRaw = c[13];
+    // c[13] is the sheet's "Clicks 14 days" — deliberately NOT read: the
+    // figures have no verifiable source (no analytics on the site).
     const listedDate = c[15];
     const statusRaw = c[16];
     const locationRaw = c[17];
@@ -318,7 +315,6 @@ function mapVehicles(rows) {
       regNo,
       colour,
       askingPrice,
-      floorPriceLabel: formatFloorLabel(floorRaw),
       mileageKm: null, // NOT STATED in the sheet — never invent a mileage.
       engineCc: Number(engineCcRaw),
       fuel,
@@ -336,12 +332,41 @@ function mapVehicles(rows) {
       status: "Available",
       listedDate,
       highlights,
-      clicks14d: Number(String(clicksRaw).replace(/[^\d]/g, "")) || 0,
+      // Photos are NOT in the sheet: they are verified locally and wired
+      // by hand (see ~/workspace/kazi-motors/data/photo-manifest.json).
+      // main() re-attaches the existing `photos` arrays (loadExistingPhotos)
+      // after mapping, so a re-sync never drops them.
     };
     hashes[vehicle.id] = sha256(JSON.stringify(vehicle));
     vehicles.push(vehicle);
   }
   return { vehicles, skipped, hashes, overrides };
+}
+
+// ---------------------------------------------------------------------------
+// Photos sidecar — hand-verified photos are NOT in the sheet.
+// ---------------------------------------------------------------------------
+// src/data/vehicles.json carries a `photos` array per vehicle, wired by
+// hand from the verified photo manifest (~/workspace/kazi-motors/data/
+// photo-manifest.json). A re-sync regenerates vehicles.json from the sheet,
+// so this loader preserves the existing photos and re-attaches them after
+// mapping, keyed by vehicle id. If a vehicle has no photos entry yet, it
+// gets an empty array (honest "Photos coming soon" state).
+import { existsSync, readFileSync } from "node:fs";
+
+function loadExistingPhotos() {
+  const file = path.join(DATA_DIR, "vehicles.json");
+  if (!existsSync(file)) return {};
+  try {
+    const current = JSON.parse(readFileSync(file, "utf8"));
+    const out = {};
+    for (const v of current) {
+      if (v && v.id) out[v.id] = Array.isArray(v.photos) ? v.photos : [];
+    }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -351,8 +376,12 @@ function main() {
   const showroomRows = fetchRange(SHOWROOMS_SHEET_ID, SHOWROOMS_RANGE);
   const vehicleRows = fetchRange(VEHICLES_SHEET_ID, VEHICLES_RANGE);
 
+  const existingPhotos = loadExistingPhotos();
   const showroomResult = mapShowrooms(showroomRows);
   const vehicleResult = mapVehicles(vehicleRows);
+  for (const v of vehicleResult.vehicles) {
+    v.photos = existingPhotos[v.id] ?? [];
+  }
 
   const showroomsJson = JSON.stringify(showroomResult.showrooms, null, 2) + "\n";
   const vehiclesJson = JSON.stringify(vehicleResult.vehicles, null, 2) + "\n";
@@ -364,9 +393,10 @@ function main() {
 
   const meta = {
     generatedAt: new Date().toISOString(),
-    spreadsheetIds: {
-      showrooms: SHOWROOMS_SHEET_ID,
-      vehicles: VEHICLES_SHEET_ID,
+    // Friendly source labels only — spreadsheet IDs never leave this script.
+    sources: {
+      showrooms: "Uttara showrooms sheet",
+      vehicles: "Car Sales MVP sheet",
     },
     ranges: { showrooms: SHOWROOMS_RANGE, vehicles: VEHICLES_RANGE },
     rowCounts: {

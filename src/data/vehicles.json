@@ -9,7 +9,6 @@
     "regNo": "Dhaka Metro-G 25-3843",
     "colour": "White",
     "askingPrice": 620000,
-    "floorPriceLabel": "৳ 6,10,000",
     "mileageKm": null,
     "engineCc": 1500,
     "fuel": "CNG",
@@ -27,7 +26,71 @@
     "highlights": [
       "Engine and AC fully cold"
     ],
-    "clicks14d": 35
+    "photos": [
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-01.jpg",
+        "view": "Exterior front 3/4",
+        "category": "exterior",
+        "width": 540,
+        "height": 960
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-02.jpg",
+        "view": "Exterior front",
+        "category": "exterior",
+        "width": 900,
+        "height": 1600
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-03.jpg",
+        "view": "Exterior side",
+        "category": "exterior",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-04.jpg",
+        "view": "Exterior rear 3/4",
+        "category": "exterior",
+        "width": 540,
+        "height": 960
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-05.jpg",
+        "view": "Interior dashboard",
+        "category": "interior",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-06.jpg",
+        "view": "Interior dashboard (driver side)",
+        "category": "interior",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-07.jpg",
+        "view": "Interior rear seat",
+        "category": "interior",
+        "width": 540,
+        "height": 960
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-08.jpg",
+        "view": "Interior rear seats through open door",
+        "category": "interior",
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/vehicles/2003-toyota-succeed/succeed-09.jpg",
+        "view": "Interior from rear seat",
+        "category": "interior",
+        "width": 1600,
+        "height": 900
+      }
+    ]
   },
   {
     "id": "PRO-001",
@@ -39,7 +102,6 @@
     "regNo": "Dhaka Metro-G 31-1306",
     "colour": "White",
     "askingPrice": 655000,
-    "floorPriceLabel": "৳ 6,20,000–6,30,000",
     "mileageKm": null,
     "engineCc": 1500,
     "fuel": "CNG",
@@ -57,6 +119,6 @@
     "highlights": [
       "Engine and AC fully cold"
     ],
-    "clicks14d": 46
+    "photos": []
   }
 ]

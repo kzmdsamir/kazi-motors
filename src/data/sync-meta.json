@@ -1,9 +1,5 @@
 {
   "generatedAt": "2026-12-02T15:23:34.290Z",
-  "spreadsheetIds": {
-    "showrooms": "13hE1gEbEjS0JmsvOin6T22s1LVwuGXBcBcrHengRU84",
-    "vehicles": "12MpNmfJPbM-tQ6zDyBzs9HZRBbC_QasavDRy4D66xZ4"
-  },
   "ranges": {
     "showrooms": "'Master — All Uttara A-Z'!A1:I200",
     "vehicles": "Inventory!A1:U10"
@@ -171,5 +167,9 @@
       "SUC-001": "064997b04b930ed35e547357c708790c5b07e3a4e079d92282e7b600e0af4e16",
       "PRO-001": "5afd39d1a18e9235f2d0a6575c81d8f88bde00df9dc72abc8597636bed60ac1e"
     }
+  },
+  "sources": {
+    "showrooms": "Uttara showrooms sheet",
+    "vehicles": "Car Sales MVP sheet"
   }
 }
