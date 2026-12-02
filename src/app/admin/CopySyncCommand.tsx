@@ -30,12 +30,12 @@ export function CopySyncCommand({ command }: { command: string }) {
         readOnly
         value={command}
         aria-label="Sync command"
-        className="w-full flex-1 rounded-md border border-[#262B35] bg-[#0B0D10] px-3 py-2.5 font-mono text-[13px] text-[#F8FAFC] focus:border-[#E61E2A] focus:outline-none sm:w-auto"
+        className="w-full flex-1 rounded-md border border-subtle bg-canvas px-3 py-2.5 font-mono text-[13px] text-primary focus:border-crimson focus:outline-none sm:w-auto"
       />
       <button
         type="button"
         onClick={copy}
-        className="shrink-0 rounded-md bg-[#E61E2A] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#FF2E3B]"
+        className="shrink-0 rounded-md bg-crimson px-4 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
       >
         {copied ? "Copied ✓" : "Copy sync command"}
       </button>

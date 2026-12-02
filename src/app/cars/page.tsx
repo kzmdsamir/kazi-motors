@@ -1,16 +1,17 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getVehicles } from "@/lib/data";
+import { getVehiclesAsync } from "@/lib/data";
 import type { Vehicle } from "@/lib/types";
 import { FilterStrip } from "@/components/cars/FilterStrip";
 import { VehicleCard } from "@/components/cars/VehicleCard";
-import { CompareDrawer } from "@/components/CompareDrawer";
+import { WatchlistCars } from "@/components/cars/WatchlistCars";
 
 export const metadata: Metadata = {
   title: "Explore Cars | KZ MOTORS",
   description:
     "Browse cars for sale in Dhaka from KZ Motors — Toyota Succeed and Toyota Probox, both in Uttara Sector 15. Honest specs, real prices, WhatsApp inquiry.",
+  alternates: { canonical: "/cars" },
 };
 
 type CarsSearchParams = {
@@ -24,6 +25,7 @@ type CarsSearchParams = {
   priceMax?: string;
   area?: string;
   sort?: string;
+  saved?: string;
 };
 
 function matches(vehicle: Vehicle, sp: CarsSearchParams): boolean {
@@ -78,7 +80,8 @@ function sortVehicles(vehicles: Vehicle[], sort: string | undefined): Vehicle[] 
       return sorted.sort((a, b) => b.askingPrice - a.askingPrice);
     case "trending":
     default:
-      return sorted.sort((a, b) => b.clicks14d - a.clicks14d);
+      // "Trending" = most recently listed (no click data exists on the site).
+      return sorted.sort((a, b) => b.listedDate.localeCompare(a.listedDate));
   }
 }
 
@@ -88,8 +91,9 @@ export default async function CarsPage({
   searchParams: Promise<CarsSearchParams>;
 }) {
   const sp = await searchParams;
+  const savedOnly = sp.saved === "1";
   const vehicles = sortVehicles(
-    getVehicles().filter((vehicle) => matches(vehicle, sp)),
+    (await getVehiclesAsync()).filter((vehicle) => matches(vehicle, sp)),
     sp.sort,
   );
   const count = vehicles.length;
@@ -116,38 +120,43 @@ export default async function CarsPage({
         <FilterStrip />
       </Suspense>
 
-      <p
-        aria-live="polite"
-        className="mt-4 text-sm font-semibold text-[#4B5563] tabular-nums dark:text-[#9CA3AF]"
-      >
-        {count} {count === 1 ? "car" : "cars"}
-      </p>
-
-      {count === 0 ? (
-        <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white px-6 py-12 text-center dark:border-[#262B35] dark:bg-[#13161B]">
-          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">
-            No cars match these filters
-          </h2>
-          <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
-            Try widening the price range or clearing a filter — only two cars
-            are listed right now.
-          </p>
-          <Link
-            href="/cars"
-            className="mt-5 inline-block rounded-lg bg-[#E61E2A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#FF2E3B]"
-          >
-            Clear filters
-          </Link>
-        </div>
+      {savedOnly ? (
+        <WatchlistCars vehicles={vehicles} />
       ) : (
-        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {vehicles.map((vehicle) => (
-            <VehicleCard key={vehicle.slug} vehicle={vehicle} />
-          ))}
-        </div>
+        <>
+          <p
+            aria-live="polite"
+            className="mt-4 text-sm font-semibold text-[#4B5563] tabular-nums dark:text-[#9CA3AF]"
+          >
+            {count} {count === 1 ? "car" : "cars"}
+          </p>
+
+          {count === 0 ? (
+            <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white px-6 py-12 text-center dark:border-[#262B35] dark:bg-[#13161B]">
+              <h2 className="text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">
+                No cars match these filters
+              </h2>
+              <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
+                Try widening the price range or clearing a filter — only two cars
+                are listed right now.
+              </p>
+              <Link
+                href="/cars"
+                className="mt-5 inline-block rounded-lg bg-[#E61E2A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#FF2E3B]"
+              >
+                Clear filters
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {vehicles.map((vehicle) => (
+                <VehicleCard key={vehicle.slug} vehicle={vehicle} />
+              ))}
+            </div>
+          )}
+        </>
       )}
 
-      <CompareDrawer />
     </main>
   );
 }

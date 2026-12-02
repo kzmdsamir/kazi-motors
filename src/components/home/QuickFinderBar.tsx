@@ -3,14 +3,17 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { formatBDT } from "@/lib/format";
+import { useLanguage } from "@/context/AppContext";
 
 type PriceRange = "any" | "under-650k" | "650k-plus";
 
-const PRICE_RANGES: { value: PriceRange; label: string }[] = [
-  { value: "any", label: "Any price" },
-  { value: "under-650k", label: `Under ${formatBDT(650000)}` },
-  { value: "650k-plus", label: `${formatBDT(650000)} and above` },
-];
+function usePriceRanges(t: { mpFinderAnyPrice: string; mpFinderUnder: string; mpFinderAbove: string }) {
+  return [
+    { value: "any" as PriceRange, label: t.mpFinderAnyPrice },
+    { value: "under-650k" as PriceRange, label: `${t.mpFinderUnder} ${formatBDT(650000)}` },
+    { value: "650k-plus" as PriceRange, label: `${formatBDT(650000)} ${t.mpFinderAbove}` },
+  ];
+}
 
 const SELECT_CLASS =
   "w-full rounded-md border border-subtle bg-elevated px-3 py-2.5 text-sm font-semibold text-primary focus:border-crimson focus:outline-none";
@@ -31,6 +34,8 @@ export function QuickFinderBar({
   bodyTypes: string[];
 }) {
   const router = useRouter();
+  const { t } = useLanguage();
+  const PRICE_RANGES = usePriceRanges(t);
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [priceRange, setPriceRange] = useState<PriceRange>("any");
@@ -57,7 +62,7 @@ export function QuickFinderBar({
     >
       <label className="block">
         <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
-          Brand
+          {t.mpFinderBrand}
         </span>
         <select
           value={brand}
@@ -65,7 +70,7 @@ export function QuickFinderBar({
           aria-label="Brand"
           className={SELECT_CLASS}
         >
-          <option value="">All brands</option>
+          <option value="">{t.mpFinderAllBrands}</option>
           {brands.map((b) => (
             <option key={b} value={b}>
               {b}
@@ -76,7 +81,7 @@ export function QuickFinderBar({
 
       <label className="block">
         <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
-          Model
+          {t.mpFinderModel}
         </span>
         <select
           value={model}
@@ -84,7 +89,7 @@ export function QuickFinderBar({
           aria-label="Model"
           className={SELECT_CLASS}
         >
-          <option value="">All models</option>
+          <option value="">{t.mpFinderAllModels}</option>
           {models.map((m) => (
             <option key={m} value={m}>
               {m}
@@ -95,7 +100,7 @@ export function QuickFinderBar({
 
       <label className="block">
         <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
-          Price Range (BDT)
+          {t.mpFinderPrice}
         </span>
         <select
           value={priceRange}
@@ -113,7 +118,7 @@ export function QuickFinderBar({
 
       <label className="block">
         <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
-          Body Type
+          {t.mpFinderBody}
         </span>
         <select
           value={bodyType}
@@ -121,7 +126,7 @@ export function QuickFinderBar({
           aria-label="Body type"
           className={SELECT_CLASS}
         >
-          <option value="">All body types</option>
+          <option value="">{t.mpFinderAllBodies}</option>
           {bodyTypes.map((b) => (
             <option key={b} value={b}>
               {b}
@@ -134,7 +139,7 @@ export function QuickFinderBar({
         type="submit"
         className="self-end rounded-md bg-crimson px-6 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
       >
-        Search
+        {t.mpFinderSearch}
       </button>
     </form>
   );

@@ -15,9 +15,9 @@ function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
  * Fixed WhatsApp chat button. Hidden while the compare drawer is open so
  * it never overlaps it.
  */
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ hidden = false }: { hidden?: boolean }) {
   const compareIds = useCompareIds();
-  if (compareIds.length > 0) return null;
+  if (hidden || compareIds.length > 0) return null;
 
   return (
     <a

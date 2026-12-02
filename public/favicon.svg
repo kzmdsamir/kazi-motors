@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0E131B"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#D97706" stroke-width="2.5" stroke-opacity="0.7"/>
-  <path d="M21 18h6v12.5L39.5 18H47L33.5 31.5 47.5 46h-7.8L27 33.2V46h-6V18z" fill="#F59E0B"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#0B0D10"/>
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#262B35" stroke-width="2"/>
+  <circle cx="50" cy="50" r="45" fill="none" stroke="#E61E2A" stroke-width="3"/>
+  <g stroke-linecap="round" stroke-width="3">
+    <line x1="20.6" y1="67" x2="15.4" y2="70" stroke="#F8FAFC"/>
+    <line x1="16" y1="50" x2="10" y2="50" stroke="#F8FAFC"/>
+    <line x1="20.6" y1="33" x2="15.4" y2="30" stroke="#F8FAFC"/>
+    <line x1="33" y1="20.6" x2="30" y2="15.4" stroke="#F8FAFC"/>
+    <line x1="50" y1="16" x2="50" y2="10" stroke="#F8FAFC"/>
+    <line x1="67" y1="20.6" x2="70" y2="15.4" stroke="#F8FAFC"/>
+    <line x1="79.4" y1="33" x2="84.6" y2="30" stroke="#E61E2A"/>
+    <line x1="84" y1="50" x2="90" y2="50" stroke="#E61E2A"/>
+    <line x1="79.4" y1="67" x2="84.6" y2="70" stroke="#E61E2A"/>
+  </g>
+  <path d="M 81.8 26.5 A 38 38 0 0 1 88 50" fill="none" stroke="#E61E2A" stroke-width="4" stroke-linecap="round"/>
+  <line x1="50" y1="50" x2="76" y2="30" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="6" fill="#E61E2A"/>
+  <circle cx="50" cy="50" r="2.5" fill="#F8FAFC"/>
+  <text x="50" y="82" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="800" fill="#F8FAFC" letter-spacing="1">KZ</text>
 </svg>

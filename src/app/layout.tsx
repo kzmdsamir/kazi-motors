@@ -44,16 +44,36 @@ export const metadata: Metadata = {
     "Dholaikhal parts",
   ],
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
+    url: SITE_URL,
     title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
     description:
       "Dhaka's car marketplace: genuine reconditioned cars, 140 Uttara showrooms, live auctions, and genuine Japanese car parts — with honest papers and WhatsApp support.",
     siteName: "KZ MOTORS",
     locale: "en_BD",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "KZ MOTORS — Drive Better, Go Further. Dhaka's car marketplace.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
+    description:
+      "Dhaka's car marketplace: genuine reconditioned cars, 140 Uttara showrooms, live auctions, and genuine Japanese car parts.",
+    images: ["/opengraph-image.png"],
   },
 };
 
@@ -105,7 +125,13 @@ export default function RootLayout({
                 addressLocality: "Dhaka",
                 addressCountry: "BD",
               },
-              sameAs: [WHATSAPP_LINK],
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "customer service",
+                url: WHATSAPP_LINK,
+                areaServed: "BD",
+                availableLanguage: ["en", "bn"],
+              },
             }),
           }}
         />

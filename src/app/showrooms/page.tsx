@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { getShowrooms } from "@/lib/data";
+import { getShowroomsAsync } from "@/lib/data";
 import { waLink } from "@/lib/whatsapp";
 import { ShowroomCard } from "@/components/showrooms/ShowroomCard";
 import { SearchFilters } from "./SearchFilters";
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Showrooms in Uttara | KZ MOTORS",
   description:
     "Browse the real directory of 140 car showrooms across Uttara, Dhaka — names, street addresses, phone numbers and Google ratings, from Google Maps data (November 2026).",
+  alternates: { canonical: "/showrooms" },
 };
 
 /** "Sector 12" sorts numerically; named areas alphabetically after them. */
@@ -37,7 +38,7 @@ export default async function ShowroomsPage({
   const q = (params.q ?? "").trim();
   const sector = (params.sector ?? "All").trim();
 
-  const all = getShowrooms();
+  const all = await getShowroomsAsync();
   const sectors = [...new Set(all.map((s) => s.sector))].sort(sortSectors);
 
   const qLower = q.toLowerCase();
@@ -55,17 +56,17 @@ export default async function ShowroomsPage({
   const filtering = q !== "" || sector !== "All";
 
   return (
-    <main className="min-h-screen bg-[#0B0D10] text-[#F8FAFC]">
+    <main className="min-h-screen bg-canvas text-primary">
       {/* Directory hero */}
-      <section className="bg-tech-grid relative overflow-hidden border-b border-[#262B35]">
+      <section className="bg-tech-grid relative overflow-hidden border-b border-subtle">
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#E61E2A]">
+          <p className="text-xs font-bold uppercase tracking-widest text-crimson">
             KZ Motors · Uttara, Dhaka
           </p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">
             Showrooms in Uttara
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#9CA3AF]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary">
             A real directory of {all.length} car showrooms across Uttara
             sectors, compiled from Google Maps data (November 2026). Names,
             street addresses, phone numbers and Google ratings are shown
@@ -88,16 +89,16 @@ export default async function ShowroomsPage({
               : `${all.length} showrooms`}
           </h2>
           {filtering ? (
-            <p className="text-sm text-[#6B7280]">
+            <p className="text-sm text-muted">
               {q ? (
                 <>
-                  Matching “<span className="text-[#F8FAFC]">{q}</span>”
+                  Matching “<span className="text-primary">{q}</span>”
                 </>
               ) : null}
               {q && sector !== "All" ? " in " : null}
               {sector !== "All" ? (
                 <>
-                  <span className="text-[#F8FAFC]">{sector}</span>
+                  <span className="text-primary">{sector}</span>
                 </>
               ) : null}
             </p>
@@ -105,15 +106,15 @@ export default async function ShowroomsPage({
         </div>
 
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-lg border border-[#262B35] bg-[#13161B] px-6 py-14 text-center">
+          <div className="mt-8 rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
             <p className="text-lg font-bold">No showrooms match your search</p>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#9CA3AF]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
               Try a different name, road or sector — or clear the filters to
               see all {all.length} showrooms in the directory.
             </p>
             <Link
               href="/showrooms"
-              className="mt-6 inline-flex rounded-md bg-[#E61E2A] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#FF2E3B]"
+              className="mt-6 inline-flex rounded-md bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
             >
               Show all {all.length} showrooms
             </Link>
@@ -127,9 +128,9 @@ export default async function ShowroomsPage({
         )}
 
         {/* Real CTA: WhatsApp, prefilled — no dead "partner" form. */}
-        <div className="mt-12 rounded-lg border border-[#262B35] bg-[#13161B] px-6 py-8 text-center">
+        <div className="mt-12 rounded-lg border border-subtle bg-surface px-6 py-8 text-center">
           <h2 className="text-xl font-bold">Run a showroom in Uttara?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#9CA3AF]">
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-secondary">
             List your showroom on KZ MOTORS and reach buyers across Dhaka.
             Message us on WhatsApp with your showroom name, address and phone
             number and our team will add you to the directory.
@@ -140,7 +141,7 @@ export default async function ShowroomsPage({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#10B981] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#059669]"
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-live px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#059669]"
           >
             List your showroom on WhatsApp
           </a>

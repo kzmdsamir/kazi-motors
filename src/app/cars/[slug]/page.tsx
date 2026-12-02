@@ -1,16 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getVehicleBySlug, getVehicles } from "@/lib/data";
+import { getVehicleBySlugAsync, getVehiclesAsync } from "@/lib/data";
 import { formatBDT, formatDateDhaka } from "@/lib/format";
 import { vehicleInquiryLink } from "@/lib/whatsapp";
 import {
   VehicleActionBar,
   VehicleCard,
 } from "@/components/cars/VehicleCard";
+import { VehicleGallery } from "@/components/cars/VehicleGallery";
 
 export async function generateStaticParams() {
-  return getVehicles().map((vehicle) => ({ slug: vehicle.slug }));
+  return (await getVehiclesAsync()).map((vehicle) => ({ slug: vehicle.slug }));
 }
 
 export async function generateMetadata({
@@ -19,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const vehicle = getVehicleBySlug(slug);
+  const vehicle = await getVehicleBySlugAsync(slug);
   if (!vehicle) {
     return { title: "Car not found | KZ MOTORS" };
   }
@@ -36,11 +37,11 @@ export default async function CarDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const vehicle = getVehicleBySlug(slug);
+  const vehicle = await getVehicleBySlugAsync(slug);
   if (!vehicle) notFound();
 
   const taxExpired = vehicle.taxTokenExpired;
-  const similar = getVehicles().filter((v) => v.slug !== vehicle.slug);
+  const similar = (await getVehiclesAsync()).filter((v) => v.slug !== vehicle.slug);
 
   const fuelDetail = `${vehicle.fuel} · ${vehicle.fuelDetail}`;
 
@@ -52,7 +53,6 @@ export default async function CarDetailPage({
     { label: "Reg No", value: vehicle.regNo },
     { label: "Colour", value: vehicle.colour },
     { label: "Asking Price", value: formatBDT(vehicle.askingPrice) },
-    { label: "Floor Price", value: vehicle.floorPriceLabel },
     {
       label: "Mileage",
       value: vehicle.mileageKm === null ? "Not stated" : `${vehicle.mileageKm} km`,
@@ -125,33 +125,42 @@ export default async function CarDetailPage({
           </span>
         </nav>
 
-        {/* Hero tile — no photos exist for either car, so no carousel
-            and no gallery tabs. This is stated plainly. */}
-        <div className="relative mt-4 flex aspect-[3/2] flex-col items-center justify-center overflow-hidden rounded-lg bg-[#0B0D10] sm:aspect-[16/8]">
-          <span
-            aria-hidden="true"
-            className="text-8xl font-extrabold tracking-tight text-[#E61E2A] sm:text-9xl"
-          >
-            {vehicle.model.charAt(0)}
-          </span>
-          <span className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">
-            {vehicle.make} {vehicle.model}
-          </span>
-          <span className="mt-2 rounded bg-white/10 px-3 py-1 text-[13px] font-semibold text-[#F8FAFC]">
-            Photos coming soon
-          </span>
-          <p className="mt-3 max-w-md px-4 text-center text-[13px] text-[#9CA3AF]">
-            No photos have been uploaded for this car yet. The specs and
-            papers status below are the full listing.
-          </p>
-          <span className="absolute left-3 top-3 rounded bg-[#10B981] px-2 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-            Available
-          </span>
-          <span className="absolute bottom-3 left-3 rounded bg-[rgba(11,13,16,0.85)] px-2.5 py-1.5 text-[13px] font-bold text-[#F8FAFC] tabular-nums backdrop-blur-md">
-            {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{vehicle.engineCc} CC
-            · {vehicle.fuel}
-          </span>
-        </div>
+        {/* Photo gallery when verified photos exist; otherwise the honest
+            "Photos coming soon" tile — never a stock photo. */}
+        {vehicle.photos.length > 0 ? (
+          <div className="mt-4">
+            <VehicleGallery
+              photos={vehicle.photos}
+              title={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+            />
+          </div>
+        ) : (
+          <div className="relative mt-4 flex aspect-[3/2] flex-col items-center justify-center overflow-hidden rounded-lg bg-[#0B0D10] sm:aspect-[16/8]">
+            <span
+              aria-hidden="true"
+              className="text-8xl font-extrabold tracking-tight text-[#E61E2A] sm:text-9xl"
+            >
+              {vehicle.model.charAt(0)}
+            </span>
+            <span className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">
+              {vehicle.make} {vehicle.model}
+            </span>
+            <span className="mt-2 rounded bg-white/10 px-3 py-1 text-[13px] font-semibold text-[#F8FAFC]">
+              Photos coming soon
+            </span>
+            <p className="mt-3 max-w-md px-4 text-center text-[13px] text-[#9CA3AF]">
+              No photos have been uploaded for this car yet. The specs and
+              papers status below are the full listing.
+            </p>
+            <span className="absolute left-3 top-3 rounded bg-[#10B981] px-2 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
+              Available
+            </span>
+            <span className="absolute bottom-3 left-3 rounded bg-[rgba(11,13,16,0.85)] px-2.5 py-1.5 text-[13px] font-bold text-[#F8FAFC] tabular-nums backdrop-blur-md">
+              {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{vehicle.engineCc} CC
+              · {vehicle.fuel}
+            </span>
+          </div>
+        )}
 
         <h1 className="mt-6 text-2xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC] sm:text-3xl">
           {vehicle.year} {vehicle.make} {vehicle.model}

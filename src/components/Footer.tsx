@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SELL_YOUR_CAR_MESSAGE, WHATSAPP_LINK } from "@/lib/config/contact";
 import { waLink } from "@/lib/whatsapp";
+import { LogoMark } from "@/components/Logo";
 
 const SELL_MESSAGE = SELL_YOUR_CAR_MESSAGE;
 
@@ -12,12 +13,7 @@ export function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-lg">
             <div className="flex items-center gap-2.5">
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson text-xs font-black tracking-tight text-white"
-                aria-hidden="true"
-              >
-                KZ
-              </span>
+              <LogoMark size={36} />
               <p className="text-lg font-extrabold tracking-tight text-white">
                 KZ <span className="text-crimson">MOTORS</span>
               </p>
@@ -78,7 +74,7 @@ export function Footer() {
               </p>
               <ul className="mt-3 space-y-2 text-slate-400">
                 <li>
-                  <Link href="/#contact" className="transition hover:text-white">
+                  <Link href="/#about" className="transition hover:text-white">
                     About
                   </Link>
                 </li>
@@ -104,8 +100,21 @@ export function Footer() {
                 Legal
               </p>
               <ul className="mt-3 space-y-2 text-slate-400">
-                <li>Privacy</li>
-                <li>Terms</li>
+                <li>
+                  <Link href="/privacy" className="transition hover:text-white">
+                    Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/login" className="transition hover:text-white">
+                    Admin login
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="transition hover:text-white">
+                    Terms
+                  </Link>
+                </li>
               </ul>
             </div>
           </nav>

@@ -35,6 +35,26 @@ export function showroomInquiryLink(s: Showroom): string {
   );
 }
 
+/**
+ * Prefilled WhatsApp enquiry for a parts list: part names x quantities
+ * plus any chassis-number requests. Built from the buyer's own list —
+ * nothing invented.
+ */
+export function partsEnquiryLink(
+  parts: { name: string; qty: number }[],
+  requests: { chassis: string; model: string; part: string }[],
+): string {
+  const lines = ["Hello KZ MOTORS, I would like to enquire about these parts:"];
+  for (const part of parts) {
+    lines.push(`- ${part.name} x${part.qty}`);
+  }
+  for (const r of requests) {
+    lines.push(`- Chassis request: ${r.part} for ${r.model} (chassis ${r.chassis})`);
+  }
+  lines.push("Please confirm price and fitment for each item. Thank you.");
+  return waLink(lines.join("\n"));
+}
+
 /** Generic enquiry link (uses the standard general-inquiry message). */
 export function generalInquiryLink(): string {
   return waLink(

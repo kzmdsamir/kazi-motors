@@ -13,7 +13,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
  * Wagon, CNG, Used, house stock in Uttara Sector 15. No Transmission
  * filter (no transmission data) and no Showroom filter (house stock).
  *
- * Sorts offered: Trending (clicks), Newly listed, Price Low–High,
+ * Sorts offered: Trending (newest listed — no click data exists), Newly listed, Price Low–High,
  * Price High–Low. No "Ending soon" / "No reserve" / "Lowest mileage"
  * — no auctions, no mileage data.
  */

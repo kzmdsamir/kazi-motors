@@ -28,7 +28,7 @@ export function ShowroomTabs({
 
   return (
     <div
-      className="no-scrollbar flex gap-1 overflow-x-auto border-b border-[#262B35]"
+      className="no-scrollbar flex gap-1 overflow-x-auto border-b border-subtle"
       role="tablist"
       aria-label="Showroom inventory"
     >
@@ -49,12 +49,12 @@ export function ShowroomTabs({
             scroll={false}
             className={
               isActive
-                ? "shrink-0 border-b-2 border-[#E61E2A] px-4 py-3 text-sm font-bold text-[#F8FAFC]"
-                : "shrink-0 border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-[#9CA3AF] transition hover:text-[#F8FAFC]"
+                ? "shrink-0 border-b-2 border-crimson px-4 py-3 text-sm font-bold text-primary"
+                : "shrink-0 border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-secondary transition hover:text-primary"
             }
           >
             {tab.label}{" "}
-            <span className="tabular-nums text-[#6B7280]">({count})</span>
+            <span className="tabular-nums text-muted">({count})</span>
           </Link>
         );
       })}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Vehicle } from "@/lib/types";
 import { formatBDT } from "@/lib/format";
 import { vehicleInquiryLink } from "@/lib/whatsapp";
@@ -9,9 +10,9 @@ import { toggleCompare, useCompareIds } from "@/lib/compare";
 import { toggleWatchlist, useWatchlistIds } from "@/lib/watchlist";
 
 /**
- * Vehicle card — skill §3E adapted to "no photos yet": a monogram tile
- * (3:2, obsidian, big model initial, crimson accent) instead of a photo,
- * with a plain "Photos coming soon" label. No external image URLs.
+ * Vehicle card — skill §3E: a 3:2 photo frame when verified photos exist
+ * (first photo as the thumbnail), otherwise the honest monogram tile with
+ * a plain "Photos coming soon" label. No external image URLs.
  *
  * The whole card links to /cars/[slug]; the watchlist star and the
  * compare checkbox stop propagation so they never trigger navigation.
@@ -34,20 +35,32 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E61E2A]"
         aria-label={`${vehicle.year} ${vehicle.make} ${vehicle.model} — ${formatBDT(vehicle.askingPrice)}`}
       >
-        {/* 3:2 monogram tile — no photos exist for either car yet. */}
+        {/* 3:2 media frame — first verified photo, or the honest monogram tile. */}
         <div className="relative flex aspect-[3/2] flex-col items-center justify-center overflow-hidden bg-[#0B0D10]">
-          <span
-            aria-hidden="true"
-            className="text-7xl font-extrabold tracking-tight text-[#E61E2A]"
-          >
-            {vehicle.model.charAt(0)}
-          </span>
-          <span className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">
-            {vehicle.make} {vehicle.model}
-          </span>
-          <span className="mt-1 rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#F8FAFC]">
-            Photos coming soon
-          </span>
+          {vehicle.photos.length > 0 ? (
+            <Image
+              src={vehicle.photos[0].src}
+              alt={`${vehicle.year} ${vehicle.make} ${vehicle.model} — ${vehicle.photos[0].view}`}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition group-hover:scale-[1.02]"
+            />
+          ) : (
+            <>
+              <span
+                aria-hidden="true"
+                className="text-7xl font-extrabold tracking-tight text-[#E61E2A]"
+              >
+                {vehicle.model.charAt(0)}
+              </span>
+              <span className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9CA3AF]">
+                {vehicle.make} {vehicle.model}
+              </span>
+              <span className="mt-1 rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#F8FAFC]">
+                Photos coming soon
+              </span>
+            </>
+          )}
 
           {/* Top-left status pill */}
           <span className="absolute left-3 top-3 rounded bg-[#10B981] px-2 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
@@ -190,7 +203,7 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
   };
 
   return (
-    <div className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md dark:border-[#262B35] dark:bg-[#0B0D10]/95">
+    <div className="z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md md:sticky md:top-[108px] dark:border-[#262B35] dark:bg-[#0B0D10]/95">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">

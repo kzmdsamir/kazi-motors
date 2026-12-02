@@ -59,7 +59,7 @@ export function SearchFilters({
           Search showrooms by name, address or area
         </label>
         <span
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#6B7280]"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           aria-hidden="true"
         >
           <svg
@@ -80,7 +80,7 @@ export function SearchFilters({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search showroom name, road or sector…"
-          className="w-full rounded-lg border border-[#262B35] bg-[#13161B] py-3 pl-11 pr-4 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] transition focus:border-[#E61E2A] focus:outline-none"
+          className="w-full rounded-lg border border-subtle bg-surface py-3 pl-11 pr-4 text-sm text-primary placeholder:text-muted transition focus:border-crimson focus:outline-none"
         />
       </div>
 
@@ -99,8 +99,8 @@ export function SearchFilters({
               aria-pressed={active}
               className={
                 active
-                  ? "shrink-0 rounded-full bg-[#E61E2A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#FF2E3B]"
-                  : "shrink-0 rounded-full border border-[#262B35] bg-[#13161B] px-4 py-2 text-xs font-semibold text-[#9CA3AF] transition hover:border-[#E61E2A]/60 hover:text-[#F8FAFC]"
+                  ? "shrink-0 rounded-full bg-crimson px-4 py-2 text-xs font-bold text-white transition hover:bg-crimson-hover"
+                  : "shrink-0 rounded-full border border-subtle bg-surface px-4 py-2 text-xs font-semibold text-secondary transition hover:border-crimson/60 hover:text-primary"
               }
             >
               {sector}
@@ -111,7 +111,7 @@ export function SearchFilters({
           <button
             type="button"
             onClick={clearAll}
-            className="shrink-0 rounded-full border border-[#262B35] bg-transparent px-4 py-2 text-xs font-semibold text-[#6B7280] transition hover:text-[#F8FAFC]"
+            className="shrink-0 rounded-full border border-subtle bg-transparent px-4 py-2 text-xs font-semibold text-muted transition hover:text-primary"
           >
             Clear filters
           </button>

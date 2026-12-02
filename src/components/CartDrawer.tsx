@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { partById } from "@/data/products";
 import { useCart, useLanguage, useToast } from "@/context/AppContext";
+import { partsEnquiryLink } from "@/lib/whatsapp";
 
 function TrashIcon() {
   return (
@@ -175,9 +176,31 @@ export function CartDrawer({
           )}
         </div>
 
-        {/* Footer */}
+        {/* Footer — the enquiry list is sent on WhatsApp (M3). The
+            prefilled message lists every part x quantity plus any
+            chassis requests, built from the buyer's own list. */}
         <div className="border-t border-line px-5 py-4 dark:border-slate-800">
-          <p className="rounded-xl border border-amber-500/30 bg-amber-50 px-3.5 py-2.5 text-center text-xs font-bold text-amber-950 dark:border-amber-500/25 dark:bg-amber-950/30 dark:text-amber-200">
+          {!isEmpty && (
+            <a
+              href={partsEnquiryLink(
+                partIds
+                  .map((id) => {
+                    const part = partById(id);
+                    return part
+                      ? { name: lang === "bn" ? part.bn : part.en, qty: items[id] }
+                      : null;
+                  })
+                  .filter((p): p is { name: string; qty: number } => p !== null),
+                requests,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full rounded-xl bg-[#10B981] py-3 text-center text-sm font-extrabold text-white transition hover:bg-[#059669]"
+            >
+              {t.cartSendWhatsApp}
+            </a>
+          )}
+          <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-50 px-3.5 py-2.5 text-center text-xs font-bold text-amber-950 dark:border-amber-500/25 dark:bg-amber-950/30 dark:text-amber-200">
             {t.cartComingSoon}
           </p>
           {!isEmpty && (

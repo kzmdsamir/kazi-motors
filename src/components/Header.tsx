@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCart, useLanguage, useTheme } from "@/context/AppContext";
 import { SELL_YOUR_CAR_MESSAGE } from "@/lib/config/contact";
 import { useWatchlistCount } from "@/lib/watchlist";
+import { LogoMark } from "@/components/Logo";
 import { waLink } from "@/lib/whatsapp";
 
 function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -52,47 +53,20 @@ function MoonIcon() {
   );
 }
 
-/** Circular tachometer monogram — no logo image exists, so the badge is SVG + text. */
-function TachometerBadge() {
-  return (
-    <span className="relative flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" aria-hidden="true">
-      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full">
-        <circle cx="20" cy="20" r="18.5" fill="var(--brand-crimson)" />
-        <circle cx="20" cy="20" r="18.5" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
-        {/* Tachometer ticks */}
-        <g stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M20 4.5v3" />
-          <path d="M20 4.5v3" transform="rotate(45 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(90 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(135 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(180 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(225 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(270 20 20)" />
-          <path d="M20 4.5v3" transform="rotate(315 20 20)" />
-        </g>
-        {/* Needle */}
-        <path d="M20 20 L28 11" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-      <span className="relative text-[11px] font-black tracking-tight text-white sm:text-xs">
-        KZ
-      </span>
-    </span>
-  );
-}
-
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/cars", label: "Explore Cars" },
-  { href: "/auctions", label: "Live Auctions" },
-  { href: "/showrooms", label: "Showrooms" },
-  { href: "/parts", label: "Parts" },
-  { href: "/#contact", label: "Contact" },
-] as const;
+/** Brand badge — the original tachometer logo (src/components/Logo.tsx). */
 
 const SELL_MESSAGE = SELL_YOUR_CAR_MESSAGE;
 
 export function Header({ onOpenCart }: { onOpenCart: () => void }) {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
+  const NAV_LINKS = [
+    { href: "/", label: t.mpNavHome },
+    { href: "/cars", label: t.mpNavCars },
+    { href: "/auctions", label: t.mpNavAuctions },
+    { href: "/showrooms", label: t.mpNavShowrooms },
+    { href: "/parts", label: t.mpNavParts },
+    { href: "/#contact", label: t.mpNavContact },
+  ] as const;
   const { theme, toggleTheme } = useTheme();
   const { count } = useCart();
   const watchlistCount = useWatchlistCount();
@@ -118,7 +92,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-2.5 px-3.5 py-2.5 sm:gap-x-4 sm:px-6 sm:py-3">
         {/* Brand */}
         <Link href="/" className="group flex shrink-0 items-center gap-2" aria-label="KZ MOTORS — home">
-          <TachometerBadge />
+          <LogoMark size={40} />
           <span className="leading-tight">
             <span className="block text-[15px] font-extrabold tracking-tight text-primary sm:text-[17px]">
               KZ <span className="text-crimson">MOTORS</span>
@@ -136,7 +110,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
           role="search"
         >
           <label htmlFor="header-search" className="sr-only">
-            Search cars, showrooms and places
+            {t.mpSearchLabel}
           </label>
           <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
             <SearchIcon />
@@ -146,7 +120,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search Toyota Succeed, Probox, Uttara..."
+            placeholder={t.mpSearchPlaceholder}
             className="w-full rounded-lg border border-subtle bg-surface py-2 pl-10 pr-9 text-sm text-primary placeholder:text-muted transition focus:border-crimson focus:outline-none"
           />
           {search && (
@@ -210,7 +184,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
 
           {/* Watchlist */}
           <Link
-            href="/cars"
+            href="/cars?saved=1"
             aria-label={`Watchlist (${watchlistCount} cars)`}
             title="Watchlist"
             className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-subtle bg-surface text-secondary transition hover:text-primary sm:h-9 sm:w-9"
@@ -231,7 +205,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
             aria-label={`Enquiry list (${count})`}
           >
             <ListIcon />
-            <span className="hidden sm:inline">Enquiry</span>
+            <span className="hidden sm:inline">{t.mpEnquiry}</span>
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black/25 px-1.5 text-[11px] font-extrabold tabular-nums text-white">
               {count}
             </span>
@@ -259,7 +233,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
             rel="noopener noreferrer"
             className="my-1.5 shrink-0 rounded-full bg-crimson px-4 py-1.5 text-xs font-extrabold tracking-wide text-white shadow-sm transition hover:bg-crimson-hover sm:text-[13px]"
           >
-            Sell Your Car
+            {t.mpSellYourCar}
           </a>
         </div>
       </nav>

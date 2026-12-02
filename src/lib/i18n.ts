@@ -105,6 +105,7 @@ export interface Strings {
   cartRequest: string;
   cartRequestDetail: (chassis: string, model: string, part: string) => string;
   cartComingSoon: string;
+  cartSendWhatsApp: string;
   toastAdded: string;
   toastRemoved: string;
   toastCleared: string;
@@ -114,6 +115,83 @@ export interface Strings {
   footerMade: string;
   footerCatalogue: string;
   footerHelp: string;
+  /* Marketplace shell + homepage (EN/BN). Cars, showrooms, auctions,
+     admin and dashboard pages are English-first for now (see handover). */
+  mpNavHome: string;
+  mpNavCars: string;
+  mpNavAuctions: string;
+  mpNavShowrooms: string;
+  mpNavParts: string;
+  mpNavContact: string;
+  mpSellYourCar: string;
+  mpEnquiry: string;
+  mpSearchPlaceholder: string;
+  mpSearchLabel: string;
+  mpHeroEyebrow: string;
+  mpHeroTitleA: string;
+  mpHeroTitleB: string;
+  mpHeroSub: (showrooms: number) => string;
+  mpWhatsappSupport: string;
+  mpBrowseAllCars: string;
+  mpCarsListed: string;
+  mpShowrooms: string;
+  mpLiveAuctions: string;
+  mpLiveTitle: string;
+  mpLiveCopy: string;
+  mpNoAuctions: string;
+  mpNoAuctionsCopy: string;
+  mpBrowseCars: string;
+  mpAskAuctions: string;
+  mpLiveRunning: (n: number) => string;
+  mpViewLive: string;
+  mpTrendingTitle: string;
+  mpTrendingCopy: string;
+  mpViewAllCars: string;
+  mpShowroomsTitle: string;
+  mpShowroomsCopy: (n: number) => string;
+  mpViewAllShowrooms: (n: number) => string;
+  mpBrandsTitle: string;
+  mpCategoriesTitle: string;
+  mpBrandsNote: (n: number) => string;
+  mpCategoriesNote: (n: number) => string;
+  mpRecentTitle: string;
+  mpRecentCopy: string;
+  mpWhyTitle: string;
+  mpWhy1Title: string;
+  mpWhy1Copy: (n: number) => string;
+  mpWhy2Title: string;
+  mpWhy2Copy: string;
+  mpWhy3Title: string;
+  mpWhy3Copy: (n: number) => string;
+  mpWhy4Title: string;
+  mpWhy4Copy: string;
+  mpFaqTitle: string;
+  mpFaq1q: string;
+  mpFaq1a: string;
+  mpFaq2q: string;
+  mpFaq2a: string;
+  mpFaq3q: string;
+  mpFaq3a: string;
+  mpFaq4q: string;
+  mpFaq4a: (n: number) => string;
+  mpFaq5q: string;
+  mpFaq5a: (n: number) => string;
+  mpFaq6q: string;
+  mpFaq6a: string;
+  mpContactTitle: string;
+  mpContactCopy: string;
+  mpChatWhatsapp: string;
+  mpFinderBrand: string;
+  mpFinderModel: string;
+  mpFinderPrice: string;
+  mpFinderBody: string;
+  mpFinderSearch: string;
+  mpFinderAllBrands: string;
+  mpFinderAllModels: string;
+  mpFinderAllBodies: string;
+  mpFinderAnyPrice: string;
+  mpFinderUnder: string;
+  mpFinderAbove: string;
 }
 
 export const STRINGS: Record<Lang, Strings> = {
@@ -149,7 +227,7 @@ export const STRINGS: Record<Lang, Strings> = {
     chipDholaikhal: "Sourced via Dholaikhal",
 
     howTitle: "How to order — in 3 clear steps",
-    howSub: "No online checkout or fixed estimates. Your enquiry list stays saved on this device until ordering opens.",
+    howSub: "No online checkout or fixed estimates. Build your enquiry list and send it on WhatsApp — we confirm price and fitment there.",
     step1Title: "Find your part",
     step1Text:
       "Search by part name or filter by Toyota model — Axio, Premio, Allion, Corolla, Noah, or Hiace.",
@@ -158,7 +236,7 @@ export const STRINGS: Record<Lang, Strings> = {
       "Add the parts you need, or submit a chassis-number request. Everything stays saved in this browser.",
     step3Title: "Price & fitment confirmed",
     step3Text:
-      "Ordering details will be added soon. When they are, send your list and we will confirm exact fitment and price.",
+      "Send your list on WhatsApp and we will confirm exact fitment and price for each part.",
     howNote:
       "Tip: your chassis number is the surest way to match the exact part revision for your car — use the chassis finder below.",
 
@@ -223,14 +301,14 @@ export const STRINGS: Record<Lang, Strings> = {
       "Every price is confirmed on enquiry. We never list a price we cannot honour, and we would rather tell you a part does not fit than sell it to you.",
     why4Title: "Dhaka delivery",
     why4Text:
-      "Delivery inside Dhaka is arranged once your order is confirmed. Ordering details will be added soon.",
+      "Delivery inside Dhaka is arranged once your order is confirmed on WhatsApp.",
 
     cartTitle: "Your enquiry list",
     cartNote:
-      "Prices are confirmed on enquiry — this list is saved on your device, not a checkout. Ordering details will be added soon.",
+      "Prices are confirmed on enquiry — this list is saved on your device, not a checkout. Send it on WhatsApp and we confirm each price.",
     cartEmptyTitle: "Your enquiry list is empty.",
     cartEmptyText:
-      "Add parts from the catalogue or save a chassis request here until ordering opens.",
+      "Add parts from the catalogue or save a chassis request, then send the list on WhatsApp.",
     cartClear: "Clear list",
     cartClose: "Close",
     cartQtyDecrease: "Decrease quantity",
@@ -239,7 +317,8 @@ export const STRINGS: Record<Lang, Strings> = {
     cartRequest: "Chassis request",
     cartRequestDetail: (chassis: string, model: string, part: string) =>
       `Chassis ${chassis} · ${model} · ${part}`,
-    cartComingSoon: "Ordering details will be added soon.",
+    cartComingSoon: "No online checkout — send this list on WhatsApp and we confirm price and fitment.",
+    cartSendWhatsApp: "Send enquiry on WhatsApp",
 
     toastAdded: "Added to your enquiry list",
     toastRemoved: "Removed from your list",
@@ -247,6 +326,98 @@ export const STRINGS: Record<Lang, Strings> = {
     toastRequestSaved: "Chassis request saved to your enquiry list",
 
     footerTag: "Japanese reconditioned car parts · Dhaka, Bangladesh.",
+    mpNavHome: "Home",
+    mpNavCars: "Explore Cars",
+    mpNavAuctions: "Live Auctions",
+    mpNavShowrooms: "Showrooms",
+    mpNavParts: "Parts",
+    mpNavContact: "Contact",
+    mpSellYourCar: "Sell Your Car",
+    mpEnquiry: "Enquiry",
+    mpSearchPlaceholder: "Search Toyota Succeed, Probox, Uttara...",
+    mpSearchLabel: "Search cars, showrooms and places",
+    mpHeroEyebrow: "Buy • Sell • Upgrade",
+    mpHeroTitleA: "DRIVE BETTER",
+    mpHeroTitleB: "GO FURTHER",
+    mpHeroSub: (showrooms: number) =>
+      `Dhaka's car marketplace — genuine reconditioned cars in Uttara, ${showrooms} showrooms to browse, and genuine Japanese parts. Every listing states its papers; every enquiry gets a human reply on WhatsApp.`,
+    mpWhatsappSupport: "WhatsApp support",
+    mpBrowseAllCars: "Browse all cars",
+    mpCarsListed: "Cars listed",
+    mpShowrooms: "Showrooms",
+    mpLiveAuctions: "Live auctions",
+    mpLiveTitle: "Live Auctions",
+    mpLiveCopy:
+      "Real-time bidding on verified cars. Auctions open soon — nothing is running yet, and we will not show a fake timer or a made-up bid.",
+    mpNoAuctions: "No live auctions yet",
+    mpNoAuctionsCopy:
+      "The auction floor is being set up. Until the first auction opens, browse the cars for sale now — or message us on WhatsApp and we'll let you know when bidding starts.",
+    mpBrowseCars: "Browse cars",
+    mpAskAuctions: "Ask about auctions on WhatsApp",
+    mpLiveRunning: (n: number) => `${n} live auction${n === 1 ? "" : "s"} running`,
+    mpViewLive: "View live auctions",
+    mpTrendingTitle: "Trending Cars",
+    mpTrendingCopy: "The newest cars on KZ MOTORS right now, most recently listed first.",
+    mpViewAllCars: "View all cars →",
+    mpShowroomsTitle: "Showrooms in Uttara",
+    mpShowroomsCopy: (n: number) =>
+      `A first look at the Uttara showroom directory — ${n} showrooms listed, starting with these six. Shown in directory order; this is not a curated or paid ranking.`,
+    mpViewAllShowrooms: (n: number) => `View all ${n} showrooms →`,
+    mpBrandsTitle: "Browse by Brand",
+    mpCategoriesTitle: "Browse by Category",
+    mpBrandsNote: (n: number) =>
+      `${n} brand${n === 1 ? "" : "s"} listed so far — more makes join as new cars arrive.`,
+    mpCategoriesNote: (n: number) =>
+      `${n} body type${n === 1 ? "" : "s"} listed so far.`,
+    mpRecentTitle: "Recently Listed",
+    mpRecentCopy: "The newest cars on the marketplace, most recently listed first.",
+    mpWhyTitle: "Why Choose KZ MOTORS",
+    mpWhy1Title: "Genuine parts",
+    mpWhy1Copy: (n: number) =>
+      `${n} genuine Japanese reconditioned parts, matched to your car by model or chassis number — engines, gearboxes, brakes, suspension and more.`,
+    mpWhy2Title: "Honest papers",
+    mpWhy2Copy:
+      "Every listing states its fitness and tax token status. Expired papers are flagged on the listing before any deal — never hidden, never glossed over.",
+    mpWhy3Title: "Uttara showrooms",
+    mpWhy3Copy: (n: number) =>
+      `A directory of ${n} real Uttara showrooms with sector, address and phone number, so you can find a dealer near you and call ahead.`,
+    mpWhy4Title: "WhatsApp support",
+    mpWhy4Copy:
+      "Every car, part and showroom enquiry goes straight to WhatsApp. Prices are confirmed on enquiry by a real person — no checkout pressure, no bots.",
+    mpFaqTitle: "Frequently Asked Questions",
+    mpFaq1q: "How do I buy a car from KZ MOTORS?",
+    mpFaq1a:
+      "Browse the cars on this page, open a listing, and tap WhatsApp Inquiry. We confirm the car's papers, arrange a viewing in Uttara Sector 15, Dhaka, and handle the deal directly — no online checkout, no hidden steps.",
+    mpFaq2q: "Do you check the car's papers before a sale?",
+    mpFaq2a:
+      "Yes. Every listing states its papers status — fitness and tax token dates. Anything expired is flagged on the listing itself before any deal, never hidden. For example, the Toyota Succeed's tax token expired 1 Jun 2026 and is listed as needing renewal before sale.",
+    mpFaq3q: "How do I enquire about a car or a part?",
+    mpFaq3a:
+      "Every listing has a WhatsApp Inquiry button, or message us directly on WhatsApp at +880 1625-222458. Tell us the car or part you need and we confirm price and fitment with you.",
+    mpFaq4q: "Can I order car parts from KZ MOTORS?",
+    mpFaq4a: (n: number) =>
+      `Yes. The Parts catalogue lists ${n} genuine Japanese reconditioned parts for Toyota models such as Axio, Premio, Allion, Corolla, Noah and Hiace. Add parts to your enquiry list and confirm price and fitment on WhatsApp — prices are confirmed on enquiry, there is no online checkout.`,
+    mpFaq5q: "Can I visit a showroom?",
+    mpFaq5a: (n: number) =>
+      `The showroom directory lists ${n} Uttara showrooms with their sector, address and phone number where available. Call the showroom ahead to confirm opening hours before visiting.`,
+    mpFaq6q: "Do you run live auctions yet?",
+    mpFaq6a:
+      "Not yet — the auction floor is being set up and no live auctions are running. Browse the cars for sale now, or message us on WhatsApp and we will let you know when auctions open.",
+    mpContactTitle: "Talk to us on WhatsApp",
+    mpContactCopy:
+      "Questions about a car, a part, a showroom, or selling your own car? Message us — a real person replies, and prices are confirmed on enquiry.",
+    mpChatWhatsapp: "Chat on WhatsApp",
+    mpFinderBrand: "Brand",
+    mpFinderModel: "Model",
+    mpFinderPrice: "Price Range (BDT)",
+    mpFinderBody: "Body Type",
+    mpFinderSearch: "Search",
+    mpFinderAllBrands: "All brands",
+    mpFinderAllModels: "All models",
+    mpFinderAllBodies: "All body types",
+    mpFinderAnyPrice: "Any price",
+    mpFinderUnder: "Under",
+    mpFinderAbove: "and above",
     footerHonest:
       "Honest note: all parts are reconditioned and sourced from Japan. Every price is confirmed on enquiry before you order — we never list a price we cannot honour. Availability is confirmed on enquiry.",
     footerMade: "Dhaka, Bangladesh",
@@ -285,7 +456,7 @@ export const STRINGS: Record<Lang, Strings> = {
     chipDholaikhal: "ধোলাইখালের মাধ্যমে সংগৃহীত",
 
     howTitle: "অর্ডার করবেন যেভাবে — ৩টি সহজ ধাপ",
-    howSub: "কোনো জটিল অনলাইন চেকআউট নয়। অর্ডার চালু হওয়া পর্যন্ত আপনার অনুসন্ধান তালিকা এই ডিভাইসে সংরক্ষিত থাকবে।",
+    howSub: "কোনো জটিল অনলাইন চেকআউট নয়। অনুসন্ধান তালিকা তৈরি করে WhatsApp-এ পাঠান — আমরা সেখানে দাম ও ফিটমেন্ট জানিয়ে দেব।",
     step1Title: "সঠিক পার্টস খুঁজুন",
     step1Text:
       "পার্টসের নাম দিয়ে খুঁজুন, অথবা আপনার টয়োটা মডেল দিয়ে ফিল্টার করুন — অ্যাক্সিও, প্রিমিও, অ্যালিয়ন, করোলা, নোয়া বা হাইএস।",
@@ -294,7 +465,7 @@ export const STRINGS: Record<Lang, Strings> = {
       "প্রয়োজনীয় পার্টস তালিকায় যোগ করুন, অথবা চেসিস নম্বর দিয়ে অনুরোধ সংরক্ষণ করুন। সবকিছু এই ব্রাউজারে সেভ থাকে।",
     step3Title: "দাম ও ফিটমেন্ট নিশ্চিত করা হয়",
     step3Text:
-      "অর্ডার করার বিস্তারিত শীঘ্রই যোগ করা হবে। তখন আপনার তালিকা পাঠালে আমরা সঠিক ফিটমেন্ট ও দাম জানিয়ে দেব।",
+      "আপনার তালিকা WhatsApp-এ পাঠান, আমরা প্রতিটি পার্টসের সঠিক ফিটমেন্ট ও দাম জানিয়ে দেব।",
     howNote:
       "টিপস: আপনার গাড়ির সঠিক পার্টস মেলানোর সবচেয়ে নির্ভরযোগ্য উপায় হলো চেসিস নম্বর — নিচে চেসিস ফাইন্ডার ব্যবহার করুন।",
 
@@ -359,14 +530,14 @@ export const STRINGS: Record<Lang, Strings> = {
       "প্রতিটি দাম অনুসন্ধানে নিশ্চিত করা হয়। আমরা এমন দাম দিই না যা রাখতে পারব না, আর পার্টস না মিললে বিক্রি করার চেয়ে সেটা জানিয়ে দেওয়াই ভালো মনে করি।",
     why4Title: "ঢাকায় ডেলিভারি",
     why4Text:
-      "অর্ডার নিশ্চিত হলে ঢাকার ভেতরে ডেলিভারির ব্যবস্থা করা হবে। অর্ডার করার বিস্তারিত শীঘ্রই যোগ করা হবে।",
+      "WhatsApp-এ অর্ডার নিশ্চিত হলে ঢাকার ভেতরে ডেলিভারির ব্যবস্থা করা হবে।",
 
     cartTitle: "আপনার অনুসন্ধান তালিকা",
     cartNote:
-      "দাম অনুসন্ধানে নিশ্চিত করা হয় — এই তালিকাটি আপনার ডিভাইসে সংরক্ষিত, এটি কোনো চেকআউট নয়। অর্ডার করার বিস্তারিত শীঘ্রই যোগ করা হবে।",
+      "দাম অনুসন্ধানে নিশ্চিত করা হয় — এই তালিকাটি আপনার ডিভাইসে সংরক্ষিত, এটি কোনো চেকআউট নয়। WhatsApp-এ পাঠালে প্রতিটি দাম জানিয়ে দেওয়া হবে।",
     cartEmptyTitle: "আপনার অনুসন্ধান তালিকা খালি।",
     cartEmptyText:
-      "ক্যাটালগ থেকে পার্টস যোগ করুন বা চেসিস অনুরোধ সংরক্ষণ করুন, অর্ডার চালু হওয়া পর্যন্ত এখানে থাকবে।",
+      "ক্যাটালগ থেকে পার্টস যোগ করুন বা চেসিস অনুরোধ সংরক্ষণ করুন, তারপর তালিকাটি WhatsApp-এ পাঠান।",
     cartClear: "তালিকা মুছে ফেলুন",
     cartClose: "বন্ধ করুন",
     cartQtyDecrease: "পরিমাণ কমান",
@@ -375,7 +546,8 @@ export const STRINGS: Record<Lang, Strings> = {
     cartRequest: "চেসিস অনুরোধ",
     cartRequestDetail: (chassis: string, model: string, part: string) =>
       `চেসিস ${chassis} · ${model} · ${part}`,
-    cartComingSoon: "অর্ডার করার বিস্তারিত শীঘ্রই যোগ করা হবে।",
+    cartComingSoon: "কোনো অনলাইন চেকআউট নেই — এই তালিকাটি WhatsApp-এ পাঠান, আমরা দাম ও ফিটমেন্ট জানিয়ে দেব।",
+    cartSendWhatsApp: "WhatsApp-এ অনুসন্ধান পাঠান",
 
     toastAdded: "আপনার অনুসন্ধান তালিকায় যোগ হয়েছে",
     toastRemoved: "তালিকা থেকে সরানো হয়েছে",
@@ -383,6 +555,97 @@ export const STRINGS: Record<Lang, Strings> = {
     toastRequestSaved: "চেসিস অনুরোধ অনুসন্ধান তালিকায় সংরক্ষিত হয়েছে",
 
     footerTag: "জাপানি রিকন্ডিশন্ড গাড়ির পার্টস · ঢাকা, বাংলাদেশ।",
+    mpNavHome: "হোম",
+    mpNavCars: "গাড়ি দেখুন",
+    mpNavAuctions: "লাইভ নিলাম",
+    mpNavShowrooms: "শোরুম",
+    mpNavParts: "পার্টস",
+    mpNavContact: "যোগাযোগ",
+    mpSellYourCar: "আপনার গাড়ি বিক্রি করুন",
+    mpEnquiry: "অনুসন্ধান",
+    mpSearchPlaceholder: "Toyota Succeed, Probox, উত্তরা খুঁজুন...",
+    mpSearchLabel: "গাড়ি, শোরুম ও জায়গা খুঁজুন",
+    mpHeroEyebrow: "কিনুন • বিক্রি করুন • আপগ্রেড করুন",
+    mpHeroTitleA: "ভালোভাবে চালান",
+    mpHeroTitleB: "আরও এগিয়ে যান",
+    mpHeroSub: (showrooms: number) =>
+      `ঢাকার গাড়ির মার্কেটপ্লেস — উত্তরায় আসল রিকন্ডিশন্ড গাড়ি, ${showrooms}টি শোরুম, আর আসল জাপানি পার্টস। প্রতিটি লিস্টিংয়ে কাগজপত্রের অবস্থা দেওয়া থাকে; প্রতিটি অনুসন্ধানের জবাব WhatsApp-এ একজন মানুষ দেন।`,
+    mpWhatsappSupport: "WhatsApp সাপোর্ট",
+    mpBrowseAllCars: "সব গাড়ি দেখুন",
+    mpCarsListed: "গাড়ি আছে",
+    mpShowrooms: "শোরুম",
+    mpLiveAuctions: "লাইভ নিলাম",
+    mpLiveTitle: "লাইভ নিলাম",
+    mpLiveCopy:
+      "যাচাই করা গাড়ির রিয়েল-টাইম নিলাম। নিলাম শীঘ্রই শুরু হচ্ছে — এখনও কিছু চলছে না, আর আমরা ভুয়া টাইমার বা বানানো বিড দেখাব না।",
+    mpNoAuctions: "এখনও কোনো লাইভ নিলাম নেই",
+    mpNoAuctionsCopy:
+      "নিলামের মঞ্চ তৈরি হচ্ছে। প্রথম নিলাম শুরু হওয়ার আগ পর্যন্ত বিক্রির গাড়িগুলো দেখুন — অথবা WhatsApp-এ জানান, নিলাম শুরু হলে আমরা জানিয়ে দেব।",
+    mpBrowseCars: "গাড়ি দেখুন",
+    mpAskAuctions: "WhatsApp-এ নিলাম সম্পর্কে জানুন",
+    mpLiveRunning: (n: number) => `${n}টি লাইভ নিলাম চলছে`,
+    mpViewLive: "লাইভ নিলাম দেখুন",
+    mpTrendingTitle: "জনপ্রিয় গাড়ি",
+    mpTrendingCopy: "KZ MOTORS-এর নতুন গাড়িগুলো — সবশেষে তালিকাভুক্ত আগে।",
+    mpViewAllCars: "সব গাড়ি দেখুন →",
+    mpShowroomsTitle: "উত্তরার শোরুম",
+    mpShowroomsCopy: (n: number) =>
+      `উত্তরা শোরুম ডিরেক্টরির প্রথম ঝলক — ${n}টি শোরুম, শুরু হচ্ছে এই ছয়টি দিয়ে। ডিরেক্টরির ক্রমে দেখানো হচ্ছে; এটি কোনো বাছাই করা বা পেইড তালিকা নয়।`,
+    mpViewAllShowrooms: (n: number) => `সব ${n}টি শোরুম দেখুন →`,
+    mpBrandsTitle: "ব্র্যান্ড অনুযায়ী দেখুন",
+    mpCategoriesTitle: "ক্যাটাগরি অনুযায়ী দেখুন",
+    mpBrandsNote: (n: number) =>
+      `এখন পর্যন্ত ${n}টি ব্র্যান্ড আছে — নতুন গাড়ি এলে আরও ব্র্যান্ড যোগ হবে।`,
+    mpCategoriesNote: (n: number) => `এখন পর্যন্ত ${n} ধরনের বডি টাইপ আছে।`,
+    mpRecentTitle: "সদ্য তালিকাভুক্ত",
+    mpRecentCopy: "মার্কেটপ্লেসের নতুন গাড়িগুলো, সবশেষে তালিকাভুক্ত আগে।",
+    mpWhyTitle: "কেন KZ MOTORS বেছে নেবেন",
+    mpWhy1Title: "আসল পার্টস",
+    mpWhy1Copy: (n: number) =>
+      `${n}টি আসল জাপানি রিকন্ডিশন্ড পার্টস, আপনার গাড়ির মডেল বা চেসিস নম্বর দিয়ে মিলিয়ে — ইঞ্জিন, গিয়ারবক্স, ব্রেক, সাসপেনশন আরও অনেক কিছু।`,
+    mpWhy2Title: "সৎ কাগজপত্র",
+    mpWhy2Copy:
+      "প্রতিটি লিস্টিংয়ে ফিটনেস ও ট্যাক্স টোকেনের অবস্থা দেওয়া থাকে। মেয়াদোত্তীর্ণ কাগজপত্র চুক্তির আগেই লিস্টিংয়ে জানানো হয় — কখনও লুকানো হয় না।",
+    mpWhy3Title: "উত্তরার শোরুম",
+    mpWhy3Copy: (n: number) =>
+      `${n}টি আসল উত্তরা শোরুমের ডিরেক্টরি — সেক্টর, ঠিকানা ও ফোন নম্বরসহ, যাতে কাছের ডিলার খুঁজে আগেই ফোন করতে পারেন।`,
+    mpWhy4Title: "WhatsApp সাপোর্ট",
+    mpWhy4Copy:
+      "গাড়ি, পার্টস বা শোরুমের প্রতিটি অনুসন্ধান সরাসরি WhatsApp-এ যায়। অনুসন্ধানে একজন মানুষ দাম জানিয়ে দেন — চেকআউটের চাপ নেই, বট নেই।",
+    mpFaqTitle: "সচরাচর জিজ্ঞাসা",
+    mpFaq1q: "KZ MOTORS থেকে গাড়ি কিনব কীভাবে?",
+    mpFaq1a:
+      "এই পাতা থেকে গাড়ি বেছে লিস্টিং খুলুন, তারপর WhatsApp Inquiry-তে চাপ দিন। আমরা গাড়ির কাগজপত্র যাচাই করি, উত্তরা সেক্টর ১৫, ঢাকায় দেখার ব্যবস্থা করি, আর সরাসরি চুক্তি করি — কোনো অনলাইন চেকআউট নেই, লুকানো ধাপ নেই।",
+    mpFaq2q: "বিক্রির আগে গাড়ির কাগজপত্র কি যাচাই করা হয়?",
+    mpFaq2a:
+      "হ্যাঁ। প্রতিটি লিস্টিংয়ে কাগজপত্রের অবস্থা — ফিটনেস ও ট্যাক্স টোকেনের তারিখ — দেওয়া থাকে। মেয়াদোত্তীর্ণ কিছু থাকলে চুক্তির আগেই লিস্টিংয়ে জানানো হয়, কখনও লুকানো হয় না। যেমন, Toyota Succeed-এর ট্যাক্স টোকেন ১ জুন ২০২৬-এ মেয়াদোত্তীর্ণ হয়েছে, বিক্রির আগে নবায়ন করতে হবে বলে লিস্টিংয়ে লেখা আছে।",
+    mpFaq3q: "গাড়ি বা পার্টস সম্পর্কে জানতে কীভাবে অনুসন্ধান করব?",
+    mpFaq3a:
+      "প্রতিটি লিস্টিংয়ে WhatsApp Inquiry বোতাম আছে, অথবা সরাসরি WhatsApp-এ +880 1625-222458 নম্বরে জানান। কোন গাড়ি বা পার্টস লাগবে জানান, আমরা দাম ও ফিটমেন্ট জানিয়ে দেব।",
+    mpFaq4q: "KZ MOTORS থেকে কি গাড়ির পার্টস অর্ডার করা যায়?",
+    mpFaq4a: (n: number) =>
+      `হ্যাঁ। পার্টস ক্যাটালগে অ্যাক্সিও, প্রিমিও, অ্যালিয়ন, করোলা, নোয়া ও হাইএসের জন্য ${n}টি আসল জাপানি রিকন্ডিশন্ড পার্টস আছে। অনুসন্ধান তালিকায় পার্টস যোগ করে WhatsApp-এ দাম ও ফিটমেন্ট নিশ্চিত করুন — দাম অনুসন্ধানে জানানো হয়, কোনো অনলাইন চেকআউট নেই।`,
+    mpFaq5q: "শোরুমে কি গিয়ে দেখা যায়?",
+    mpFaq5a: (n: number) =>
+      `শোরুম ডিরেক্টরিতে ${n}টি উত্তরা শোরুমের সেক্টর, ঠিকানা ও ফোন নম্বর (যেখানে আছে) দেওয়া আছে। যাওয়ার আগে ফোন করে খোলার সময় জেনে নিন।`,
+    mpFaq6q: "লাইভ নিলাম কি এখন চলে?",
+    mpFaq6a:
+      "এখনও না — নিলামের মঞ্চ তৈরি হচ্ছে, এখনও কোনো লাইভ নিলাম চলছে না। এখন বিক্রির গাড়িগুলো দেখুন, অথবা WhatsApp-এ জানান, নিলাম শুরু হলে আমরা জানিয়ে দেব।",
+    mpContactTitle: "WhatsApp-এ আমাদের সাথে কথা বলুন",
+    mpContactCopy:
+      "গাড়ি, পার্টস, শোরুম, বা নিজের গাড়ি বিক্রি নিয়ে প্রশ্ন আছে? মেসেজ করুন — একজন মানুষ জবাব দেবেন, আর দাম অনুসন্ধানে জানানো হবে।",
+    mpChatWhatsapp: "WhatsApp-এ চ্যাট করুন",
+    mpFinderBrand: "ব্র্যান্ড",
+    mpFinderModel: "মডেল",
+    mpFinderPrice: "দামের সীমা (টাকা)",
+    mpFinderBody: "বডি টাইপ",
+    mpFinderSearch: "খুঁজুন",
+    mpFinderAllBrands: "সব ব্র্যান্ড",
+    mpFinderAllModels: "সব মডেল",
+    mpFinderAllBodies: "সব বডি টাইপ",
+    mpFinderAnyPrice: "যেকোনো দাম",
+    mpFinderUnder: "এর নিচে",
+    mpFinderAbove: "ও তার বেশি",
     footerHonest:
       "সৎ কথা: সব পার্টসই জাপান থেকে আনা রিকন্ডিশন্ড। অর্ডারের আগে প্রতিটি দাম অনুসন্ধানে নিশ্চিত করা হয় — আমরা এমন দাম দিই না যা রাখতে পারব না। পাওয়া যাবে কি না, তা অনুসন্ধানে জানানো হয়।",
     footerMade: "ঢাকা, বাংলাদেশ",

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCounts, getShowrooms, getVehicles } from "@/lib/data";
-import { formatBDT } from "@/lib/format";
+import { redirect } from "next/navigation";
+import { getCountsAsync, getShowroomsAsync, getVehiclesAsync } from "@/lib/data";
+import { createClient, getCurrentRole, isAdminRole } from "@/lib/supabase/server";
+import { SignOutButton } from "./SignOutButton";
+import { formatBDT, formatDateDhaka } from "@/lib/format";
 import { CopySyncCommand } from "./CopySyncCommand";
 import syncMetaRaw from "@/data/sync-meta.json";
 
@@ -13,18 +16,16 @@ export const metadata: Metadata = {
 
 /**
  * Shape of src/data/sync-meta.json (written by scripts/sync-sheets.mjs).
- * Real shape (2 Dec 2026): generatedAt, spreadsheetIds as an object map
- * { showrooms, vehicles }, rowCounts { showroomsWritten, vehiclesWritten,
- * ... }, skipped [] and overrides [] arrays. Fields are all optional here:
- * the console shows "Not recorded yet" rather than inventing a sync that
- * never happened.
+ * Real shape (Dec 2026): generatedAt, sources { showrooms, vehicles }
+ * (friendly labels only — spreadsheet IDs are NEVER written here),
+ * rowCounts { showroomsWritten, vehiclesWritten, ... }, skipped [] and
+ * overrides [] arrays. Fields are all optional here: the console shows
+ * "Not recorded yet" rather than inventing a sync that never happened.
  */
 type SyncMeta = {
   lastSync?: string | null;
   lastSyncedAt?: string | null;
   generatedAt?: string | null;
-  spreadsheetIds?: unknown;
-  spreadsheets?: unknown;
   rowsSynced?: number | null;
   rowCounts?: {
     showroomsFetched?: number | null;
@@ -40,39 +41,6 @@ type SyncMeta = {
 
 const syncMeta = syncMetaRaw as unknown as SyncMeta;
 
-function asStringArray(value: unknown): string[] {
-  if (!Array.isArray(value)) return [];
-  return value.filter((v): v is string => typeof v === "string");
-}
-
-function spreadsheetIdsFrom(meta: SyncMeta): { label: string; id: string }[] {
-  const direct = asStringArray(meta.spreadsheetIds);
-  if (direct.length > 0) {
-    return direct.map((id) => ({ label: "Spreadsheet", id }));
-  }
-  if (
-    meta.spreadsheetIds &&
-    typeof meta.spreadsheetIds === "object" &&
-    !Array.isArray(meta.spreadsheetIds)
-  ) {
-    return Object.entries(meta.spreadsheetIds)
-      .filter(([, v]) => typeof v === "string")
-      .map(([label, id]) => ({ label, id: id as string }));
-  }
-  if (Array.isArray(meta.spreadsheets)) {
-    return meta.spreadsheets
-      .map((s) => {
-        if (s && typeof s === "object" && "id" in s) {
-          const id = (s as { id?: unknown }).id;
-          return typeof id === "string" ? { label: "Spreadsheet", id } : null;
-        }
-        return null;
-      })
-      .filter((entry): entry is { label: string; id: string } => entry !== null);
-  }
-  return [];
-}
-
 function rowsSyncedFrom(meta: SyncMeta): number | null {
   if (typeof meta.rowsSynced === "number") return meta.rowsSynced;
   const rc = meta.rowCounts;
@@ -83,16 +51,6 @@ function rowsSyncedFrom(meta: SyncMeta): number | null {
     if (written.length > 0) {
       return written.reduce((a, b) => a + b, 0);
     }
-  }
-  if (Array.isArray(meta.spreadsheets)) {
-    const sum = meta.spreadsheets.reduce((acc, s) => {
-      if (s && typeof s === "object" && "rowsSynced" in s) {
-        const n = (s as { rowsSynced?: unknown }).rowsSynced;
-        return acc + (typeof n === "number" ? n : 0);
-      }
-      return acc;
-    }, 0);
-    return sum;
   }
   return null;
 }
@@ -128,9 +86,20 @@ const AUDIT_FIELDS = [
 ];
 
 export default async function AdminPage() {
-  const counts = getCounts();
-  const vehicles = getVehicles();
-  const showrooms = getShowrooms();
+  // Defence in depth (the middleware already gates this route): only a
+  // signed-in admin role may render the console. Anyone else goes to /login.
+  const supabase = await createClient();
+  if (!supabase) redirect("/login?next=/admin");
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=/admin");
+  const role = await getCurrentRole(supabase);
+  if (!isAdminRole(role)) redirect("/login?error=not-admin");
+
+  const counts = await getCountsAsync();
+  const vehicles = await getVehiclesAsync();
+  const showrooms = await getShowroomsAsync();
 
   // Honest zeros: no bidding engine and no inquiry system exist yet,
   // so there cannot be any bids or pending inquiries.
@@ -140,7 +109,6 @@ export default async function AdminPage() {
 
   const lastSync =
     syncMeta.lastSync ?? syncMeta.lastSyncedAt ?? syncMeta.generatedAt ?? null;
-  const spreadsheetIds = spreadsheetIdsFrom(syncMeta);
   const rowsSynced = rowsSyncedFrom(syncMeta);
   const overridesApplied = countOrArrayLength(
     syncMeta.overridesApplied,
@@ -161,21 +129,35 @@ export default async function AdminPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#0B0D10] text-[#F8FAFC]">
-      <section className="border-b border-[#262B35]">
+    <main className="min-h-screen bg-canvas text-primary">
+      <section className="border-b border-subtle">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#E61E2A]">
-            KZ Motors · Admin
-          </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-crimson">
+              KZ Motors · Admin
+            </p>
+            <SignOutButton />
+          </div>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
             Admin Command Center
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9CA3AF]">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary">
             Executive overview, moderation queues, sheet sync and audit log.
             This admin has no database connected yet, so every number below
             comes from the real sheet-synced data files — nothing is
             estimated or invented.
           </p>
+          <div className="mt-5 max-w-2xl rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3">
+            <p className="text-sm font-bold text-amber-300">
+              Preview — sign-in coming soon
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-primary/90">
+              This console is publicly reachable for now because no accounts
+              exist yet. Sign-in and role-based access arrive with Supabase
+              Auth (see the setup doc) — until then, nothing here can change
+              any data.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -189,15 +171,15 @@ export default async function AdminPage() {
             {kpis.map((kpi) => (
               <div
                 key={kpi.label}
-                className="rounded-lg border border-[#262B35] bg-[#13161B] p-5"
+                className="rounded-lg border border-subtle bg-surface p-5"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
                   {kpi.label}
                 </p>
                 <p className="mt-2 text-3xl font-extrabold tabular-nums">
                   {kpi.value}
                 </p>
-                <p className="mt-1 text-xs text-[#6B7280]">{kpi.note}</p>
+                <p className="mt-1 text-xs text-muted">{kpi.note}</p>
               </div>
             ))}
           </div>
@@ -206,14 +188,14 @@ export default async function AdminPage() {
         {/* Sheet Sync Console */}
         <section
           aria-labelledby="sync-heading"
-          className="rounded-lg border border-[#262B35] bg-[#13161B] p-6"
+          className="rounded-lg border border-subtle bg-surface p-6"
         >
           <h2 id="sync-heading" className="text-lg font-bold">
             Sheet Sync Console
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-[#9CA3AF]">
+          <p className="mt-1 text-sm leading-relaxed text-secondary">
             Sync runs from the operator machine with{" "}
-            <code className="rounded bg-[#0B0D10] px-1.5 py-0.5 font-mono text-[13px] text-[#F8FAFC]">
+            <code className="rounded bg-canvas px-1.5 py-0.5 font-mono text-[13px] text-primary">
               node scripts/sync-sheets.mjs
             </code>{" "}
             — it cannot be triggered from this page, because there is no
@@ -224,32 +206,32 @@ export default async function AdminPage() {
           </p>
 
           <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-[#262B35] bg-[#0B0D10] p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div className="rounded-lg border border-subtle bg-canvas p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Last sync
               </dt>
               <dd className="mt-1.5 text-sm font-semibold tabular-nums">
-                {lastSync ?? "Not recorded yet"}
+                {lastSync ? formatDateDhaka(lastSync) : "Not recorded yet"}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#262B35] bg-[#0B0D10] p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div className="rounded-lg border border-subtle bg-canvas p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Rows synced
               </dt>
               <dd className="mt-1.5 text-sm font-semibold tabular-nums">
                 {rowsSynced ?? "Not recorded yet"}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#262B35] bg-[#0B0D10] p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div className="rounded-lg border border-subtle bg-canvas p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Overrides applied
               </dt>
               <dd className="mt-1.5 text-sm font-semibold tabular-nums">
                 {overridesApplied ?? "Not recorded yet"}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#262B35] bg-[#0B0D10] p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div className="rounded-lg border border-subtle bg-canvas p-4">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Skipped rows
               </dt>
               <dd className="mt-1.5 text-sm font-semibold tabular-nums">
@@ -260,25 +242,20 @@ export default async function AdminPage() {
 
           <div className="mt-5">
             <h3 className="text-sm font-bold">Source spreadsheets</h3>
-            {spreadsheetIds.length > 0 ? (
-              <ul className="mt-2 space-y-1.5">
-                {spreadsheetIds.map((entry) => (
-                  <li
-                    key={entry.id}
-                    className="text-[13px] text-[#9CA3AF]"
-                  >
-                    <span className="font-semibold text-[#F8FAFC]">
-                      {entry.label}:
-                    </span>{" "}
-                    <span className="font-mono">{entry.id}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-[#6B7280]">
-                No spreadsheet IDs recorded in the sync metadata yet.
-              </p>
-            )}
+            <ul className="mt-2 space-y-1.5 text-[13px] text-secondary">
+              <li>
+                <span className="font-semibold text-primary">Showrooms:</span>{" "}
+                Uttara showrooms sheet — {counts.showrooms} rows
+              </li>
+              <li>
+                <span className="font-semibold text-primary">Vehicles:</span>{" "}
+                Car Sales MVP sheet — {vehicles.length} rows
+              </li>
+            </ul>
+            <p className="mt-2 text-xs text-muted">
+              Spreadsheet IDs are never shown on this page — they live only
+              in the sync script on the operator machine.
+            </p>
           </div>
 
           <div className="mt-6">
@@ -292,24 +269,24 @@ export default async function AdminPage() {
             <h2 id="vehicle-mod-heading" className="text-lg font-bold">
               Vehicle Moderation
             </h2>
-            <p className="text-sm text-[#9CA3AF]">
-              <span className="font-bold text-[#F8FAFC] tabular-nums">
+            <p className="text-sm text-secondary">
+              <span className="font-bold text-primary tabular-nums">
                 {vehicles.length}
               </span>{" "}
               published ·{" "}
-              <span className="font-bold text-[#F8FAFC] tabular-nums">0</span>{" "}
+              <span className="font-bold text-primary tabular-nums">0</span>{" "}
               pending review
             </p>
           </div>
           {vehicles.length === 0 ? (
-            <p className="mt-4 rounded-lg border border-[#262B35] bg-[#13161B] p-6 text-sm text-[#9CA3AF]">
+            <p className="mt-4 rounded-lg border border-subtle bg-surface p-6 text-sm text-secondary">
               No vehicles to moderate.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-lg border border-[#262B35]">
-              <table className="w-full min-w-[640px] border-collapse bg-[#13161B] text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-lg border border-subtle">
+              <table className="w-full min-w-[640px] border-collapse bg-surface text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#262B35] bg-[#1C2028] text-xs uppercase tracking-wider text-[#6B7280]">
+                  <tr className="border-b border-subtle bg-elevated text-xs uppercase tracking-wider text-muted">
                     <th scope="col" className="px-4 py-3 font-semibold">Vehicle</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Ref</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Asking price</th>
@@ -322,22 +299,22 @@ export default async function AdminPage() {
                 </thead>
                 <tbody>
                   {vehicles.map((v) => (
-                    <tr key={v.id} className="border-b border-[#262B35] last:border-b-0">
-                      <td className="px-4 py-3 font-semibold text-[#F8FAFC]">
+                    <tr key={v.id} className="border-b border-subtle last:border-b-0">
+                      <td className="px-4 py-3 font-semibold text-primary">
                         {v.year} {v.make} {v.model}
                       </td>
-                      <td className="px-4 py-3 font-mono text-[13px] text-[#9CA3AF]">{v.id}</td>
+                      <td className="px-4 py-3 font-mono text-[13px] text-secondary">{v.id}</td>
                       <td className="px-4 py-3 tabular-nums">{formatBDT(v.askingPrice)}</td>
                       <td className="px-4 py-3">
-                        <span className="rounded bg-[#10B981]/15 px-2 py-1 text-xs font-bold text-[#10B981]">
+                        <span className="rounded bg-live/15 px-2 py-1 text-xs font-bold text-live">
                           {v.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-[#9CA3AF] tabular-nums">{v.listedDate}</td>
+                      <td className="px-4 py-3 text-secondary tabular-nums">{v.listedDate}</td>
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/cars/${v.slug}`}
-                          className="font-semibold text-[#F8FAFC] hover:text-[#FF2E3B] hover:underline"
+                          className="font-semibold text-primary hover:text-crimson-hover hover:underline"
                         >
                           View →
                         </Link>
@@ -348,83 +325,64 @@ export default async function AdminPage() {
               </table>
             </div>
           )}
-          <p className="mt-3 text-sm text-[#6B7280]">
+          <p className="mt-3 text-sm text-muted">
             Both vehicles are KZ Motors house stock. Approval actions will
             appear here once the database-backed moderation queue is live.
           </p>
         </section>
 
-        {/* Showroom Moderation queue */}
+        {/* Showroom Moderation queue — summary only (S1). The full
+            directory with phone numbers lives at /showrooms; re-rendering
+            all 140 rows with phones on a publicly reachable admin page
+            served no moderation purpose. */}
         <section aria-labelledby="showroom-mod-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="showroom-mod-heading" className="text-lg font-bold">
               Showroom Moderation
             </h2>
-            <p className="text-sm text-[#9CA3AF]">
-              <span className="font-bold text-[#F8FAFC] tabular-nums">
+            <p className="text-sm text-secondary">
+              <span className="font-bold text-primary tabular-nums">
                 {showrooms.length}
               </span>{" "}
               listed ·{" "}
-              <span className="font-bold text-[#F8FAFC] tabular-nums">0</span>{" "}
+              <span className="font-bold text-primary tabular-nums">0</span>{" "}
               pending review
             </p>
           </div>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[#262B35]">
-            <table className="w-full min-w-[640px] border-collapse bg-[#13161B] text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#262B35] bg-[#1C2028] text-xs uppercase tracking-wider text-[#6B7280]">
-                  <th scope="col" className="px-4 py-3 font-semibold">Showroom</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Sector</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Type</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Phone</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {showrooms.map((s) => (
-                  <tr key={s.slug} className="border-b border-[#262B35] last:border-b-0">
-                    <td className="px-4 py-3 font-semibold text-[#F8FAFC]">{s.name}</td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{s.sector}</td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{s.type}</td>
-                    <td className="px-4 py-3 text-[#9CA3AF] tabular-nums">{s.phone ?? "—"}</td>
-                    <td className="px-4 py-3">
-                      <span className="rounded bg-[#10B981]/15 px-2 py-1 text-xs font-bold text-[#10B981]">
-                        Listed
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <Link
-                        href={`/showrooms/${s.slug}`}
-                        className="font-semibold text-[#F8FAFC] hover:text-[#FF2E3B] hover:underline"
-                      >
-                        View →
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-4 rounded-lg border border-subtle bg-surface p-6">
+            <p className="text-sm leading-relaxed text-secondary">
+              All {showrooms.length} showrooms come from the Google Maps
+              directory import. No verification data exists for any of them,
+              so none carries a verified badge. The directory itself — with
+              names, sectors, addresses and phone numbers — is browsable at{" "}
+              <Link
+                href="/showrooms"
+                className="font-semibold text-primary hover:text-crimson-hover hover:underline"
+              >
+                /showrooms
+              </Link>
+              . Approval actions will appear here once the database-backed
+              moderation queue is live.
+            </p>
+            <Link
+              href="/showrooms"
+              className="mt-4 inline-flex rounded-md bg-crimson px-4 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
+            >
+              Open the showroom directory →
+            </Link>
           </div>
-          <p className="mt-3 text-sm text-[#6B7280]">
-            All {showrooms.length} showrooms come from the Google Maps
-            directory import. No verification data exists for any of them, so
-            none carries a verified badge.
-          </p>
         </section>
 
         {/* Reports */}
         <section
           aria-labelledby="reports-heading"
-          className="rounded-lg border border-[#262B35] bg-[#13161B] p-6"
+          className="rounded-lg border border-subtle bg-surface p-6"
         >
           <h2 id="reports-heading" className="text-lg font-bold">
             Reports
           </h2>
-          <p className="mt-2 text-sm text-[#9CA3AF]">
-            <span className="font-bold text-[#F8FAFC] tabular-nums">
+          <p className="mt-2 text-sm text-secondary">
+            <span className="font-bold text-primary tabular-nums">
               {openReports}
             </span>{" "}
             open reports. No user has filed a report yet — the reporting
@@ -435,12 +393,12 @@ export default async function AdminPage() {
         {/* Audit Log */}
         <section
           aria-labelledby="audit-heading"
-          className="rounded-lg border border-[#262B35] bg-[#13161B] p-6"
+          className="rounded-lg border border-subtle bg-surface p-6"
         >
           <h2 id="audit-heading" className="text-lg font-bold">
             Audit Log
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+          <p className="mt-2 text-sm leading-relaxed text-secondary">
             Audit events are recorded once the database is connected — no
             events yet. Every admin, moderation, sync and auction action
             will be logged with:
@@ -449,7 +407,7 @@ export default async function AdminPage() {
             {AUDIT_FIELDS.map((field) => (
               <li
                 key={field}
-                className="rounded-lg border border-[#262B35] bg-[#0B0D10] px-4 py-3 text-sm text-[#F8FAFC]"
+                className="rounded-lg border border-subtle bg-canvas px-4 py-3 text-sm text-primary"
               >
                 {field}
               </li>
@@ -460,30 +418,30 @@ export default async function AdminPage() {
         {/* RBAC */}
         <section
           aria-labelledby="rbac-heading"
-          className="rounded-lg border border-[#262B35] bg-[#13161B] p-6"
+          className="rounded-lg border border-subtle bg-surface p-6"
         >
           <h2 id="rbac-heading" className="text-lg font-bold">
             Roles &amp; Access (RBAC)
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+          <p className="mt-2 text-sm leading-relaxed text-secondary">
             Roles exist in the plan only. No accounts, sign-in or
             permissions exist yet — enforcement needs Supabase Auth plus
             PostgreSQL Row-Level Security (RLS), which are not connected.
             The 8 planned roles are:
           </p>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[#262B35]">
-            <table className="w-full min-w-[480px] border-collapse bg-[#0B0D10] text-left text-sm">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-subtle">
+            <table className="w-full min-w-[480px] border-collapse bg-canvas text-left text-sm">
               <thead>
-                <tr className="border-b border-[#262B35] bg-[#1C2028] text-xs uppercase tracking-wider text-[#6B7280]">
+                <tr className="border-b border-subtle bg-elevated text-xs uppercase tracking-wider text-muted">
                   <th scope="col" className="px-4 py-3 font-semibold">Role</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Planned scope</th>
                 </tr>
               </thead>
               <tbody>
                 {PLANNED_ROLES.map((r) => (
-                  <tr key={r.role} className="border-b border-[#262B35] last:border-b-0">
-                    <td className="px-4 py-3 font-bold text-[#F8FAFC]">{r.role}</td>
-                    <td className="px-4 py-3 text-[#9CA3AF]">{r.scope}</td>
+                  <tr key={r.role} className="border-b border-subtle last:border-b-0">
+                    <td className="px-4 py-3 font-bold text-primary">{r.role}</td>
+                    <td className="px-4 py-3 text-secondary">{r.scope}</td>
                   </tr>
                 ))}
               </tbody>

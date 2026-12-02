@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Footer />
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
       <CompareDrawer />
-      <WhatsAppFloat />
+      <WhatsAppFloat hidden={cartOpen} />
       <Toast />
     </AppProvider>
   );
