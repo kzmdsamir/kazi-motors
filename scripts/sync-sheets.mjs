@@ -6,9 +6,9 @@
  * Run from the repo root:  node scripts/sync-sheets.mjs
  *
  * Sources (already verified — this script only re-fetches, it never invents):
- *  - Showrooms: sheet 13hE1gEbEjS0JmsvOin6T22s1LVwuGXBcBcrHengRU84
+ *  - Showrooms: configured with SHOWROOMS_SHEET_ID
  *    ("Uttara Car Showrooms — A-Z"), range 'Master — All Uttara A-Z'!A1:J200
- *  - Vehicles:  sheet 12MpNmfJPbM-tQ6zDyBzs9HZRBbC_QasavDRy4D66xZ4
+ *  - Vehicles: configured with VEHICLES_SHEET_ID
  *    (Car Sales MVP), range Inventory!A1:U10
  *
  * Outputs:
@@ -16,19 +16,15 @@
  *  - src/data/vehicles.json    (2 rows — kz's own Succeed + Probox, KZ Motors house stock)
  *  - src/data/sync-meta.json   (generatedAt, friendly source labels, ranges, counts, skipped, overrides, row hashes)
  *    NOTE: spreadsheet IDs are NEVER written into sync-meta.json or any
- *    public JSON — they live only in this script (which needs them to fetch)
+ *    public JSON — IDs come only from server environment configuration
  *    and are shown in /admin only as friendly labels ("Uttara showrooms
  *    sheet", "Car Sales MVP sheet"). Floor prices (sheet column 7) and
  *    click counts (column 13) are NEVER copied into the public JSON either:
  *    floor prices are kz's private walk-away prices and stay in the sheet
  *    only; the click figures have no verifiable source.
  *
- * PRIVACY — the generated public JSONs must NEVER contain:
- *   personal phone 01884382430, chassis NCP51-0050437, engine 1NZ-B013388,
- *   owner name "Sabbir". The vehicle mapping deliberately does NOT copy the
- *   sheet's Contact / Notes-Defects columns. A scrub check runs before every
- *   write and aborts the sync if a forbidden string is found.
- *
+ * PRIVACY — private fields are excluded and generic identifier patterns
+ * are rejected without logging their values.
  * SHOWROOM PRIVACY — showroom phone numbers and street addresses stay in
  *   the Google Sheet ONLY and never reach the public JSON: mapShowrooms
  *   deliberately does NOT copy the sheet's Address / Phone columns into
@@ -50,9 +46,9 @@ const GWS_CLI = "/opt/hatch/bin/hatch_gws_cli";
 // ---------------------------------------------------------------------------
 // Source sheets
 // ---------------------------------------------------------------------------
-const SHOWROOMS_SHEET_ID = "13hE1gEbEjS0JmsvOin6T22s1LVwuGXBcBcrHengRU84";
+const SHOWROOMS_SHEET_ID = process.env.SHOWROOMS_SHEET_ID;
 const SHOWROOMS_RANGE = "'Master — All Uttara A-Z'!A1:J200";
-const VEHICLES_SHEET_ID = "12MpNmfJPbM-tQ6zDyBzs9HZRBbC_QasavDRy4D66xZ4";
+const VEHICLES_SHEET_ID = process.env.VEHICLES_SHEET_ID;
 const VEHICLES_RANGE = "Inventory!A1:U10";
 
 // ---------------------------------------------------------------------------
@@ -71,18 +67,27 @@ const SUCCEED_ID = "SUC-001";
 // ---------------------------------------------------------------------------
 // Privacy scrub — forbidden in ALL generated public JSON
 // ---------------------------------------------------------------------------
-const FORBIDDEN_STRINGS = [
-  "01884382430", // kz's personal phone (business WhatsApp is 01625222458)
-  "NCP51-0050437", // Succeed chassis number
-  "1NZ-B013388", // Succeed engine number
-  "Sabbir", // owner name on the Succeed papers
+const PRIVATE_PATTERNS = [
+  /(?:\+?88)?01[3-9]\d{8}/,
+  /\b[A-Z]{2,4}\d{2}-\d{6,8}\b/i,
+  /\b(?:chassis|engine number|registered owner|reg(?:istration)? no|floor price)\s*[:=]/i,
+  /Dhaka\s*Metro[ -]/i,
 ];
 
 function scrubCheck(label, text) {
-  for (const bad of FORBIDDEN_STRINGS) {
-    if (text.includes(bad)) {
+  // Owner-controlled configuration preserves exact-name/identifier protection
+  // without committing private literals. Missing configuration fails closed.
+  const denylist = JSON.parse(process.env.PRIVACY_DENYLIST_JSON ?? 'null');
+  if (!Array.isArray(denylist) || denylist.length === 0 || denylist.some(v => typeof v !== 'string' || !v)) {
+    throw new Error('Privacy denylist configuration missing');
+  }
+  if (denylist.some(v => text.toLowerCase().includes(v.toLowerCase()))) {
+    throw new Error('Private content detected; sync aborted');
+  }
+  for (const bad of PRIVATE_PATTERNS) {
+    if (bad.test(text)) {
       throw new Error(
-        `PRIVACY VIOLATION in ${label}: forbidden string ${JSON.stringify(bad)} present. Aborting sync — no files written.`,
+        `PRIVACY VIOLATION in ${label}: private identifier pattern detected. Aborting sync — no files written.`,
       );
     }
   }
@@ -246,6 +251,7 @@ async function resolveImage(raw, name) {
 // Fetch
 // ---------------------------------------------------------------------------
 function fetchRange(spreadsheetId, range) {
+  if (!spreadsheetId) throw new Error("Sheet source configuration missing");
   const params = JSON.stringify({ spreadsheetId, range });
   const stdout = execFileSync(
     GWS_CLI,
@@ -304,7 +310,6 @@ async function mapShowrooms(rows) {
       ratingCount,
       hours: nullIfNotListed(hours),
       source,
-      notes: notes || null,
       image,
       // No showroom-mapped vehicles exist in any source sheet; the 2 cars
       // are KZ Motors house stock (seller "KZ Motors"), not showroom stock.
@@ -352,7 +357,7 @@ function mapVehicles(rows) {
     const modelRaw = c[1];
     const yearRaw = c[2];
     const regYearRaw = c[3];
-    const regNo = c[4];
+    // Registration numbers are intentionally not read.
     const colour = c[5];
     const askingRaw = c[6];
     // c[7] is the sheet's Floor Price — deliberately NOT read: it is kz's
@@ -415,7 +420,7 @@ function mapVehicles(rows) {
       const taxDate = taxMatch ? taxMatch[1] : "expired";
       papers = `Tax token expired ${taxDate} — renew before sale. Fitness valid to ${fitnessValidTo ?? "unknown"}.`;
     } else {
-      papers = "All updated";
+      papers = "Not stated — dates require verification";
     }
 
     // Fuel detail: strip the trailing "(kz 15 Nov...)" style parenthetical.
@@ -434,7 +439,6 @@ function mapVehicles(rows) {
       model,
       year,
       regYear: Number(regYearRaw),
-      regNo,
       colour,
       askingPrice,
       mileageKm: null, // NOT STATED in the sheet — never invent a mileage.

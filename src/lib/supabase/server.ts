@@ -41,10 +41,10 @@ export async function getCurrentRole(
   if (!user) return null;
   const { data } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role,suspended")
     .eq("id", user.id)
     .single();
-  return (data?.role as string | null) ?? null;
+  return data?.suspended ? null : (data?.role as string | null) ?? null;
 }
 
 export const ADMIN_ROLES = ["Administrator", "Super Administrator"] as const;

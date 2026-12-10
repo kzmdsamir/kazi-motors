@@ -47,3 +47,12 @@ select count(*) from public.roles;           -- 8
 
 Full setup (first admin user, custom domain later):
 `docs/supabase-setup-2026-12-02.md`.
+
+## Phase 1 review (10 Dec 2026)
+
+`migrations/0004_backend_foundations.sql` is **proposed, not production-applied**.
+See `docs/phase1-backend-foundations.md` for the exact SQL summary, compatibility
+changes, duplicate-image preflight and verification limits. Do not blindly rerun
+0001–0003 or the seed on an existing production database. The regenerated seed
+requires 0004 and only inserts missing records (`ON CONFLICT DO NOTHING`); it does
+not overwrite manual edits, publish existing drafts, or delete/recreate images.

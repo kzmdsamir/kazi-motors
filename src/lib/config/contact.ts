@@ -2,12 +2,10 @@
  * KZ MOTORS public contact details.
  *
  * WHATSAPP_NUMBER is the KZ Motors business WhatsApp (01625222458).
- * The personal number 01884382430 must NEVER appear in public data or
- * generated JSON — see `scripts/sync-sheets.mjs` privacy scrub.
  */
 
-export const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+8801625222458";
+// Exactly one public number. Environment overrides cannot publish a personal contact.
+export const WHATSAPP_NUMBER = "+8801625222458";
 
 function digitsOnly(phone: string): string {
   return phone.replace(/\D/g, "");

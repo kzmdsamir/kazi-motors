@@ -119,8 +119,7 @@ export function VehicleGallery({
         })}
       </div>
       <p className="mt-2 text-xs text-muted">
-        {current.view} — photo {currentIndex + 1} of {photos.length}. Photos
-        verified against the car&apos;s registration plate.
+        {current.view} — photo {currentIndex + 1} of {photos.length}. Private identifiers in exterior photos are redacted.
       </p>
     </div>
   );

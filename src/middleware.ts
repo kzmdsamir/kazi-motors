@@ -47,14 +47,14 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.redirect(loginUrl);
 
-  if (isAdminRoute) {
+  {
     const { data: profile } = await supabase
       .from("profiles")
-      .select("role")
+      .select("role,suspended")
       .eq("id", user.id)
       .single();
     const role = (profile?.role as string | null) ?? null;
-    if (role !== "Administrator" && role !== "Super Administrator") {
+    if (!profile || profile.suspended || (isAdminRoute && role !== "Administrator" && role !== "Super Administrator")) {
       loginUrl.searchParams.set("error", "not-admin");
       return NextResponse.redirect(loginUrl);
     }

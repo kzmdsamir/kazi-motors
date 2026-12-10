@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCountsAsync } from "@/lib/data";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentRole } from "@/lib/supabase/server";
 import { WHATSAPP_LINK } from "@/lib/config/contact";
 
 export const metadata: Metadata = {
@@ -38,6 +38,8 @@ export default async function ShowroomDashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/dashboard/showroom");
+
+  if (!(await getCurrentRole(supabase))) redirect("/login?next=/dashboard/showroom");
 
   const counts = await getCountsAsync();
 

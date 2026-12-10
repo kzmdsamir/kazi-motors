@@ -36,7 +36,6 @@ function matches(vehicle: Vehicle, sp: CarsSearchParams): boolean {
       vehicle.model,
       String(vehicle.year),
       String(vehicle.regYear),
-      vehicle.regNo,
       vehicle.location,
       vehicle.seller,
     ]
