@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-lg font-bold text-primary">Accounts and essential storage</h2>
           <p className="mt-2">
-            KZ MOTORS provides staff sign-in through Supabase Auth using essential session cookies. Public browsing needs no account. We use no third-party analytics or advertising trackers. We do not run Facebook Pixel,
+            KZ MOTORS provides staff and invited showroom sign-in through Supabase Auth using essential session cookies. Public browsing needs no account. We use no third-party analytics or advertising trackers. We do not run Facebook Pixel,
             Google Analytics, or any ad-tech script on this site.
           </p>
         </section>
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
-      <section className="mt-8 text-sm leading-relaxed text-secondary"><h2 className="text-lg font-bold text-primary">Website enquiries / ওয়েবসাইটের অনুরোধ</h2><p className="mt-3">Form submissions store your name, Bangladesh phone, message and listing reference privately in Supabase so authorized staff can respond. Operational alerts may be delivered through the owner-approved n8n workflow and Telegram. Failed alerts remain in a private retry queue; delivery is not guaranteed. Short-window IP/phone rate limits use keyed hashes, not analytics. Requests and audit records remain until reviewed under the owner’s retention process; no automatic deletion period is promised. Ask KZ MOTORS on WhatsApp for access, correction or deletion. We do not collect online payments.</p><p className="mt-3">উত্তর দেওয়ার জন্য আপনার নাম, মোবাইল নম্বর ও বার্তা ব্যক্তিগতভাবে সংরক্ষণ করা হয়। অনুমোদিত কর্মীরা দেখতে পারেন। ব্যক্তিগত সতর্কবার্তা পাঠানো হতে পারে। অনলাইন পেমেন্ট নেই। তথ্য সংশোধন বা মুছতে WhatsApp-এ যোগাযোগ করুন।</p></section>
+      <section className="mt-8 text-sm leading-relaxed text-secondary"><h2 className="text-lg font-bold text-primary">Website enquiries / ওয়েবসাইটের অনুরোধ</h2><p className="mt-3">Form submissions store your name, Bangladesh phone, message and listing reference privately in Supabase so authorized KZ MOTORS staff and, for showroom-routed enquiries, the invited owner/staff of that showroom can respond. Showroom membership and invitation changes are audited. Private showroom phone/address remain accessible only to authorized operators and that showroom’s members, never public. Operational alerts may be delivered through the owner-approved n8n workflow and Telegram. Failed alerts remain in a private retry queue; delivery is not guaranteed. Short-window IP/phone rate limits use keyed hashes, not analytics. Requests and audit records remain until reviewed under the owner’s retention process; no automatic deletion period is promised. Ask KZ MOTORS on WhatsApp for access, correction or deletion. We do not collect online payments.</p><p className="mt-3">উত্তর দেওয়ার জন্য আপনার নাম, মোবাইল নম্বর ও বার্তা ব্যক্তিগতভাবে সংরক্ষণ করা হয়। অনুমোদিত KZ MOTORS কর্মী এবং সংশ্লিষ্ট শোরুমের আমন্ত্রিত মালিক/কর্মীরা দেখতে পারেন। ব্যক্তিগত সতর্কবার্তা পাঠানো হতে পারে। অনলাইন পেমেন্ট নেই। তথ্য সংশোধন বা মুছতে WhatsApp-এ যোগাযোগ করুন।</p></section>
     </main>
   );
 }

@@ -1,264 +1,282 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getCountsAsync } from "@/lib/data";
-import { createClient, getCurrentRole } from "@/lib/supabase/server";
+import { requirePortalIdentity, requireShowroom } from "@/lib/server/portal";
+import { PortalForm } from "@/components/portal/PortalForm";
+import { CONTENT } from "@/lib/admin-config";
+import { formatBDT, formatTimestampDhaka } from "@/lib/format";
 import { WHATSAPP_LINK } from "@/lib/config/contact";
-
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Showroom Dashboard | KZ MOTORS",
-  description:
-    "Showroom owner portal for KZ MOTORS — signed-in-only. The live Supabase database is connected; owner features are still a preview.",
+  title: "Showroom Portal | KZ MOTORS",
   robots: { index: false, follow: false },
 };
-
-const NAV = [
-  { id: "overview", label: "Overview" },
-  { id: "inventory", label: "Inventory" },
-  { id: "auctions", label: "Auctions" },
-  { id: "inquiries", label: "Inquiries" },
-  { id: "settings", label: "Settings" },
-] as const;
-
-/** Fields an owner will be able to edit once accounts exist — read-only list, not a form. */
-const EDITABLE_LATER = [
-  { field: "Showroom name", note: "As listed in the directory" },
-  { field: "Street address", note: "Kept private (sheet/database only) — never shown to buyers" },
-  { field: "Business hours", note: "Opening and closing times" },
-  { field: "Phone number", note: "Kept private — buyer contact goes through KZ Motors WhatsApp" },
-  { field: "Logo", note: "Circular logo shown on the storefront" },
-];
-
-export default async function ShowroomDashboardPage() {
-  // Defence in depth (the middleware already gates this route): the
-  // portal preview is for signed-in users only.
-  const supabase = await createClient();
-  if (!supabase) redirect("/login?next=/dashboard/showroom");
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login?next=/dashboard/showroom");
-
-  if (!(await getCurrentRole(supabase))) redirect("/login?next=/dashboard/showroom");
-
-  const counts = await getCountsAsync();
-
+export default async function ShowroomPortal({
+  searchParams,
+}: {
+  searchParams: Promise<{ showroom?: string; edit?: string; page?: string }>;
+}) {
+  const search = await searchParams;
+  let identity;
+  try {
+    identity = await requirePortalIdentity();
+  } catch {
+    redirect("/login?next=/dashboard/showroom");
+  }
+  const { db, user } = identity;
+  const [members, invites] = await Promise.all([
+    db
+      .from("showroom_members")
+      .select("id,showroom_id,member_role")
+      .eq("profile_id", user.id)
+      .eq("active", true),
+    db
+      .from("showroom_invitations")
+      .select("id,showroom_id,member_role,expires_at")
+      .eq("profile_id", user.id)
+      .eq("state", "pending")
+      .gt("expires_at", new Date().toISOString()),
+  ]);
+  const selected = search.showroom || members.data?.[0]?.showroom_id;
+  let access = null;
+  try {
+    if (selected) access = await requireShowroom(selected);
+  } catch {
+    /* Never fall back to another tenant on a forged selection. */
+  }
+  const page = Math.min(
+    10000,
+    Math.max(1, Number.parseInt(search.page || "1") || 1),
+  );
+  const base = `/dashboard/showroom?showroom=${encodeURIComponent(selected || "")}`;
+  const vehicleCols = [
+    "id",
+    "updated_at",
+    ...CONTENT.vehicles.fields.map((f) => f.key),
+  ].join(",");
+  const [profile, inventory, inquiries] = access
+    ? await Promise.all([
+        db
+          .from("showrooms")
+          .select("id,name,hours,address,phone,updated_at")
+          .eq("id", selected)
+          .maybeSingle(),
+        db
+          .from("vehicles")
+          .select("id,slug,make,model,year,asking_price,status,updated_at", {
+            count: "exact",
+          })
+          .eq("showroom_id", selected)
+          .order("updated_at", { ascending: false })
+          .range((page - 1) * 20, page * 20 - 1),
+        db
+          .from("inquiries")
+          .select(
+            "id,kind,buyer_name,buyer_phone,message,workflow_status,updated_at",
+            { count: "exact" },
+          )
+          .eq("portal_showroom_id", selected)
+          .order("updated_at", { ascending: false })
+          .range((page - 1) * 20, page * 20 - 1),
+      ])
+    : [null, null, null];
+  let record: Record<string, unknown> | null = null;
+  let editError = false;
+  if (access && search.edit && search.edit !== "new") {
+    const result = await db
+      .from("vehicles")
+      .select(vehicleCols)
+      .eq("id", search.edit)
+      .eq("showroom_id", selected)
+      .maybeSingle();
+    record = result.data as unknown as Record<string, unknown> | null;
+    editError = !!result.error || !record;
+  }
   return (
-    <main className="min-h-screen bg-canvas text-primary">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-crimson">
-          KZ Motors · Showroom Portal
+    <main className="mx-auto max-w-6xl px-4 py-8 text-primary">
+      <h1 className="text-3xl font-bold">Showroom portal</h1>
+      <p className="mt-3 text-secondary">
+        Private, invitation-only workspace. Buyer contact remains via KZ MOTORS
+        WhatsApp. No online payments.
+      </p>
+      <nav aria-label="Portal sections" className="my-5 flex flex-wrap gap-4">
+        <a href="#inventory">Inventory</a>
+        <a href="#inquiries">Inbox</a>
+        <a href="#profile">Profile</a>
+        <Link href="/">Public site</Link>
+      </nav>
+      {(members.error || invites.error) && (
+        <p role="alert">
+          Portal access unavailable. Reviewed migration 0006 and permissions are
+          required. No sample records are shown.
         </p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Showroom Dashboard
-        </h1>
-
-        {/* Honest preview banner */}
-        <div className="mt-6 rounded-lg border border-amber-500/40 bg-amber-500/10 px-5 py-4">
-          <p className="text-sm font-bold text-amber-300">
-            Preview — signed in, owner features coming
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-primary/90">
-            This portal is signed-in-only and the live Supabase database
-            is connected. Owner features (tenant isolation, per-showroom
-            inventory and inbox) are still a preview — no showroom&apos;s
-            private data is shown here, and nothing on this page can edit
-            a real showroom.
-          </p>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Navigation rail */}
-          <nav
-            aria-label="Showroom portal sections"
-            className="lg:col-span-3"
+      )}
+      {!!invites.data?.length && (
+        <section>
+          <h2 className="text-xl font-bold">Pending invitations</h2>
+          {invites.data.map((inv) => (
+            <div key={inv.id} className="my-3 rounded border border-subtle p-4">
+              <p>
+                Showroom {inv.showroom_id} · {inv.member_role} · expires{" "}
+                {formatTimestampDhaka(inv.expires_at)} BST
+              </p>
+              <PortalForm kind="accept" record={inv} />
+            </div>
+          ))}
+        </section>
+      )}
+      <form className="my-5 flex flex-wrap gap-3">
+        <label>
+          Workspace
+          <select
+            name="showroom"
+            className="ml-3 max-w-full rounded border border-subtle bg-canvas p-2"
+            defaultValue={selected || ""}
           >
-            <ul className="flex gap-2 overflow-x-auto lg:sticky lg:top-4 lg:flex-col lg:overflow-visible">
-              {NAV.map((item) => (
-                <li key={item.id} className="shrink-0">
-                  <a
-                    href={`#${item.id}`}
-                    className="block rounded-md border border-subtle bg-surface px-4 py-2.5 text-sm font-bold text-secondary transition hover:border-crimson/60 hover:text-primary"
+            <option value="">Select invited showroom</option>
+            {members.data?.map((m) => (
+              <option key={m.id} value={m.showroom_id}>
+                {m.showroom_id} · {m.member_role}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="rounded border border-subtle px-4 py-2">
+          Open workspace
+        </button>
+      </form>
+      {!access ? (
+        <p className="rounded border border-subtle p-5">
+          No approved access to this workspace. Ask KZ MOTORS for an invitation
+          to your existing account; accepting an invitation is the only claim
+          flow. No inventory or inbox is shown.
+        </p>
+      ) : (
+        <>
+          <h2 className="text-2xl font-bold">
+            {profile?.data?.name || "Showroom workspace"}
+          </h2>
+          <p className="mt-2">
+            {access.owner
+              ? "Owner: inventory, inbox and private profile editing."
+              : "Staff: inventory and inbox. Profile changes require the showroom owner."}
+          </p>
+          <section id="inventory" className="mt-8">
+            <h2 className="text-xl font-bold">Inventory</h2>
+            <p className="mt-2">
+              {inventory?.error
+                ? "Inventory unavailable."
+                : `${inventory?.count ?? 0} vehicle records in this workspace.`}
+            </p>
+            <Link
+              className="my-4 inline-block rounded border px-4 py-2"
+              href={`${base}&edit=new#inventory`}
+            >
+              Add vehicle
+            </Link>
+            {!inventory?.error && !inventory?.data?.length && (
+              <p>
+                No vehicles yet. No sample listings or activity are included.
+              </p>
+            )}
+            <ul className="space-y-3">
+              {inventory?.data?.map((v) => (
+                <li className="rounded border border-subtle p-4" key={v.id}>
+                  <Link
+                    className="underline"
+                    href={`${base}&edit=${v.id}#inventory`}
                   >
-                    {item.label}
-                  </a>
+                    {v.year} {v.make} {v.model}
+                  </Link>{" "}
+                  · {formatBDT(v.asking_price)} · {v.status}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 hidden text-xs leading-relaxed text-muted lg:block">
-              Sections jump to the matching part of this page. Each one shows
-              real content or an honest empty state.
+            {search.edit === "new" ? (
+              <PortalForm key="new" kind="vehicle" showroom={selected} />
+            ) : record && !editError ? (
+              <PortalForm
+                key={String(record.id) + record.updated_at}
+                kind="vehicle"
+                showroom={selected}
+                record={record}
+              />
+            ) : (
+              search.edit && (
+                <p role="alert">
+                  Vehicle not found in this workspace. Editing disabled.
+                </p>
+              )
+            )}
+            <p className="mt-4 text-sm text-secondary">
+              Photo uploads/review remain managed by KZ MOTORS; this portal does
+              not upload or delete images. Leave unknown specs blank. Archive
+              hides a listing without deleting it.
             </p>
+          </section>
+          <section id="inquiries" className="mt-8">
+            <h2 className="text-xl font-bold">Private inbox</h2>
+            <p>
+              {inquiries?.error
+                ? "Inbox unavailable."
+                : `${inquiries?.count ?? 0} inquiries routed to this workspace.`}
+            </p>
+            <p className="mt-2 text-sm text-secondary">
+              Buyer details are private and only for responding to the inquiry.
+              Webhook delivery is separate; saved does not mean delivered.
+            </p>
+            {!inquiries?.error && !inquiries?.data?.length && (
+              <p className="mt-4">No inquiries yet.</p>
+            )}
+            {inquiries?.data?.map((i) => (
+              <article
+                key={i.id}
+                className="mt-4 rounded border border-subtle p-4"
+              >
+                <h3 className="font-bold">
+                  {i.kind} · {i.buyer_name || "Name not stated"}
+                </h3>
+                <p>{i.buyer_phone || "Phone not stated"}</p>
+                <p className="whitespace-pre-wrap break-words">{i.message}</p>
+                <PortalForm kind="inquiry" showroom={selected} record={i} />
+              </article>
+            ))}
+          </section>
+          <nav className="my-6 flex gap-5" aria-label="Workspace pagination">
+            {page > 1 && (
+              <Link href={`${base}&page=${page - 1}`}>Previous page</Link>
+            )}
+            {Math.max(inventory?.count || 0, inquiries?.count || 0) >
+              page * 20 && (
+              <Link href={`${base}&page=${page + 1}`}>Next page</Link>
+            )}
           </nav>
-
-          <div className="space-y-10 lg:col-span-9">
-            {/* Overview */}
-            <section
-              id="overview"
-              aria-labelledby="overview-heading"
-              className="scroll-mt-4"
-            >
-              <h2 id="overview-heading" className="text-lg font-bold">
-                Overview
-              </h2>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <div className="rounded-lg border border-subtle bg-surface p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Vehicles in this portal
-                  </p>
-                  <p className="mt-2 text-3xl font-extrabold tabular-nums">0</p>
-                  <p className="mt-1 text-xs text-muted">
-                    No portal inventory yet
-                  </p>
-                </div>
-                <div className="rounded-lg border border-subtle bg-surface p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Live auctions
-                  </p>
-                  <p className="mt-2 text-3xl font-extrabold tabular-nums">
-                    {counts.liveAuctions}
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    No auctions running
-                  </p>
-                </div>
-                <div className="rounded-lg border border-subtle bg-surface p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Pending inquiries
-                  </p>
-                  <p className="mt-2 text-3xl font-extrabold tabular-nums">0</p>
-                  <p className="mt-1 text-xs text-muted">
-                    No inquiry system yet
-                  </p>
-                </div>
-                <div className="rounded-lg border border-subtle bg-surface p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Showrooms on KZ Motors
-                  </p>
-                  <p className="mt-2 text-3xl font-extrabold tabular-nums">
-                    {counts.showrooms}
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    Whole directory, for reference
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Inventory */}
-            <section
-              id="inventory"
-              aria-labelledby="inventory-heading"
-              className="scroll-mt-4 rounded-lg border border-subtle bg-surface p-6"
-            >
-              <h2 id="inventory-heading" className="text-lg font-bold">
-                Inventory
-              </h2>
-              <div className="mt-4 overflow-x-auto rounded-lg border border-subtle">
-                <table className="w-full min-w-[480px] border-collapse bg-canvas text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-subtle bg-elevated text-xs uppercase tracking-wider text-muted">
-                      <th scope="col" className="px-4 py-3 font-semibold">Vehicle</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Asking price</th>
-                      <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td
-                        colSpan={3}
-                        className="px-4 py-10 text-center text-sm text-secondary"
-                      >
-                        No vehicles listed under this portal yet — listings
-                        are managed through the KZ Motors team on WhatsApp.
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-md bg-live px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#059669]"
-              >
-                List a car on WhatsApp
-              </a>
-            </section>
-
-            {/* Auctions */}
-            <section
-              id="auctions"
-              aria-labelledby="auctions-heading"
-              className="scroll-mt-4 rounded-lg border border-subtle bg-surface p-6"
-            >
-              <h2 id="auctions-heading" className="text-lg font-bold">
-                Auctions
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-secondary">
-                No auctions from this portal yet. When live auctions open,
-                this showroom&apos;s running and scheduled auctions will be
-                listed here, with real countdowns and bid counts.
+          <section id="profile" className="mt-8">
+            <h2 className="text-xl font-bold">Showroom profile</h2>
+            <p className="mt-2">
+              Phone and exact address remain private. Listing status, area,
+              slug, ratings and images are managed by KZ MOTORS.
+            </p>
+            {profile?.error || !profile?.data ? (
+              <p role="alert">Profile unavailable.</p>
+            ) : access.owner ? (
+              <PortalForm
+                kind="profile"
+                showroom={selected}
+                key={profile.data.updated_at}
+                record={profile.data}
+              />
+            ) : (
+              <p className="mt-4">
+                Only the showroom owner can edit the profile.
               </p>
-              <Link
-                href="/auctions"
-                className="mt-4 inline-flex rounded-md border border-subtle bg-elevated px-4 py-2.5 text-sm font-bold text-primary transition hover:border-crimson/60"
-              >
-                View the auctions page
-              </Link>
-            </section>
-
-            {/* Inquiries */}
-            <section
-              id="inquiries"
-              aria-labelledby="inquiries-heading"
-              className="scroll-mt-4 rounded-lg border border-subtle bg-surface p-6"
-            >
-              <h2 id="inquiries-heading" className="text-lg font-bold">
-                Inquiries
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-secondary">
-                <span className="font-bold text-primary tabular-nums">0</span>{" "}
-                inquiries. Buyer messages sent through WhatsApp go straight
-                to the KZ Motors team for now; a per-showroom inbox arrives
-                with owner accounts.
-              </p>
-            </section>
-
-            {/* Settings / profile */}
-            <section
-              id="settings"
-              aria-labelledby="settings-heading"
-              className="scroll-mt-4 rounded-lg border border-subtle bg-surface p-6"
-            >
-              <h2 id="settings-heading" className="text-lg font-bold">
-                Settings &amp; Profile
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-secondary">
-                Owner accounts with tenant isolation are still being built
-                — once they are live, a showroom owner will be able to edit
-                these fields for their own showroom only. They are shown
-                here as a read-only list — nothing here saves anything.
-              </p>
-              <dl className="mt-5 space-y-3">
-                {EDITABLE_LATER.map((item) => (
-                  <div
-                    key={item.field}
-                    className="flex flex-col gap-1 rounded-lg border border-subtle bg-canvas px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <dt className="text-sm font-bold text-primary">
-                      {item.field}
-                    </dt>
-                    <dd className="text-sm text-muted">
-                      {item.note} · Not editable yet
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </div>
-        </div>
-      </div>
+            )}
+          </section>
+        </>
+      )}
+      <a className="mt-8 inline-block underline" href={WHATSAPP_LINK}>
+        Contact KZ MOTORS on WhatsApp
+      </a>
     </main>
   );
 }
