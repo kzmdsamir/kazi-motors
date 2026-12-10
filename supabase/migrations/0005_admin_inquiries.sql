@@ -3,7 +3,7 @@
 begin;
 
 -- PostgreSQL cannot drop a view column with CREATE OR REPLACE VIEW.
-drop view public.public_showrooms;
+drop view if exists public.public_showrooms;
 create view public.public_showrooms with (security_barrier=true) as
  select slug,name,sector,type,rating_value,rating_count,hours,image,image_alt,logo,logo_alt
  from public.showrooms where status in ('listed','verified') offset 0;
@@ -22,7 +22,7 @@ grant select on public.public_vehicles to anon,authenticated;
 alter table public.homepage_content add column title_bn text;
 alter table public.homepage_content add column body_bn text;
 alter table public.part_fitments add column active boolean not null default true;
-drop policy "fitments read" on public.part_fitments;
+drop policy if exists "fitments read" on public.part_fitments;
 create policy "fitments read" on public.part_fitments for select using(
  (active and exists(select 1 from public.parts p where p.id=part_id and p.active)) or public.is_admin());
 create trigger parts_updated_at before update on public.parts for each row execute function public.set_updated_at();
