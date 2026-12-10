@@ -12,13 +12,13 @@ alter table public.showrooms add column logo_alt text;
 -- views below expose explicit safe columns and explicit publication predicates.
 revoke all on public.showrooms, public.vehicles, public.vehicle_images,
   public.auctions, public.bids, public.auction_events, public.auction_winners from public, anon;
-drop policy "showrooms public read" on public.showrooms;
-drop policy "vehicles public read" on public.vehicles;
-drop policy "vehicle_images public read" on public.vehicle_images;
-drop policy "auctions public read" on public.auctions;
-drop policy "bids public read" on public.bids;
-drop policy "auction_events public read" on public.auction_events;
-drop policy "auction_winners public read" on public.auction_winners;
+drop policy if exists "showrooms public read" on public.showrooms;
+drop policy if exists "vehicles public read" on public.vehicles;
+drop policy if exists "vehicle_images public read" on public.vehicle_images;
+drop policy if exists "auctions public read" on public.auctions;
+drop policy if exists "bids public read" on public.bids;
+drop policy if exists "auction_events public read" on public.auction_events;
+drop policy if exists "auction_winners public read" on public.auction_winners;
 
 -- Helpers uniformly deny suspended/missing profiles.
 create or replace function public.current_role() returns public.app_role
@@ -45,8 +45,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 -- Profiles are created only by the existing auth trigger. No self-role insert,
 -- self-unsuspend, arbitrary role updates or membership escalation.
-drop policy "profiles insert own" on public.profiles;
-drop policy "profiles own update (not role)" on public.profiles;
+drop policy if exists "profiles insert own" on public.profiles;
+drop policy if exists "profiles own update (not role)" on public.profiles;
 revoke insert, update, delete on public.profiles from anon, authenticated;
 grant update(display_name, avatar_url) on public.profiles to authenticated;
 create policy "profiles safe own update" on public.profiles for update to authenticated
