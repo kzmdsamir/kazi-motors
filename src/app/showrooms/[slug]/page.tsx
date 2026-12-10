@@ -1,9 +1,10 @@
+import { VehicleCard } from "@/components/cars/VehicleCard";
 import { InquiryForm } from "@/components/inquiries/InquiryForm";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getShowroomBySlugAsync, getShowroomsAsync } from "@/lib/data";
+import { getShowroomBySlugAsync, getShowroomsAsync, getVehiclesAsync } from "@/lib/data";
 import { showroomInquiryLink } from "@/lib/whatsapp";
 import { formatRating } from "@/lib/format";
 import { showroomInitials } from "@/components/showrooms/ShowroomCard";
@@ -45,6 +46,7 @@ export default async function ShowroomPage({
   const showroom = await getShowroomBySlugAsync(slug);
   if (!showroom) notFound();
 
+  const vehicles = (await getVehiclesAsync()).filter(v => v.showroomSlug === slug);
   const tabParam = (await searchParams)?.tab;
   const tab: ShowroomTabId =
     tabParam === "auctions" || tabParam === "sold" ? tabParam : "cars";
@@ -216,17 +218,18 @@ export default async function ShowroomPage({
         </div>
       </section>
 
-      {/* Tabbed inventory — all three tabs are honest zero states. */}
+      {/* Public inventory — tenant draft/private records never enter this list. */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Suspense>
           <ShowroomTabs
             slug={showroom.slug}
-            counts={{ cars: 0, auctions: 0, sold: 0 }}
+            counts={{ cars: vehicles.length, auctions: 0, sold: 0 }}
           />
         </Suspense>
 
         <div className="py-10">
-          {tab === "cars" && (
+          {tab === "cars" && vehicles.length > 0 && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{vehicles.map(v=><VehicleCard key={v.slug} vehicle={v}/>)}</div>}
+          {tab === "cars" && !vehicles.length && (
             <div className="rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
               <p className="text-lg font-bold">No cars listed yet</p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">

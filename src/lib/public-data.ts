@@ -7,7 +7,7 @@ function pick<T>(row: object, keys: readonly string[]): T {
 }
 const vehicleKeys = ['id','slug','make','model','year','regYear','colour','askingPrice',
   'mileageKm','engineCc','fuel','fuelDetail','papers','taxTokenExpired','taxTokenValidTo','cngValidTo','fitnessValidTo',
-  'condition','transmission','bodyType','location','seller','status','listedDate','highlights'] as const;
+  'condition','transmission','bodyType','location','showroomSlug','seller','status','listedDate','highlights'] as const;
 const showroomKeys = ['slug','name','sector','type','ratingValue','ratingCount','hours',
   'image','vehicleCount','auctionCount'] as const;
 export function publicVehicle(row: Vehicle): Vehicle {

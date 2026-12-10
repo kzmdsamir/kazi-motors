@@ -6,8 +6,8 @@ import { createServerClient } from "@supabase/ssr";
  *
  * /admin — signed-in users whose profiles.role is Administrator or
  * Super Administrator only.
- * /dashboard/* — any signed-in user (the portal itself is a preview
- * until showroom memberships exist).
+ * /dashboard/* — signed-in, non-suspended profiles; the portal server
+ * and SQL additionally require an active invited membership for tenant data.
  *
  * Unauthenticated visits redirect to /login?next=<path>. A signed-in
  * user without the admin role is sent to /login?error=not-admin.

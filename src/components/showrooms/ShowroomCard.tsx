@@ -99,9 +99,9 @@ export function ShowroomCard({ showroom }: { showroom: Showroom }) {
           <p className="mt-3 text-xs text-muted">{showroom.hours}</p>
         ) : null}
 
-        {/* Honest zero state: vehicleCount is 0 for every showroom. */}
+        {/* Count of public listings only; never includes tenant drafts. */}
         <p className="mt-3 border-t border-subtle pt-3 text-[13px] text-muted">
-          No cars listed yet
+          {showroom.vehicleCount ? `${showroom.vehicleCount} publicly listed cars` : "No cars listed yet"}
         </p>
 
         {/* Enquiries go through KZ MOTORS WhatsApp only — showroom phone

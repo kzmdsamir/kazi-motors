@@ -56,6 +56,7 @@ export interface Vehicle {
   bodyType: string;
   location: string;
   seller: string;
+  showroomSlug?: string | null;
   status: "Available";
   listedDate: string;
   highlights: string[];

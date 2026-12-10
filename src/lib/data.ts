@@ -104,6 +104,7 @@ type DbShowroomRow = {
 };
 
 type DbVehicleRow = {
+  showroom_slug?: string | null;
   id: string;
   external_id: string | null;
   slug: string;
@@ -204,7 +205,8 @@ function mapVehicleRow(
     transmission: r.transmission,
     bodyType: r.body_type ?? "",
     location: r.location ?? "",
-    seller: "KZ Motors",
+    seller: r.showroom_slug ? "Via KZ Motors" : "KZ Motors",
+    showroomSlug: r.showroom_slug,
     status: "Available",
     listedDate: r.listed_date ?? "",
     highlights: r.highlights ?? [],
@@ -259,8 +261,10 @@ export async function getShowroomsAsync(): Promise<Showroom[]> {
   try { rows = (await fetchShowroomsFromDb()) ?? getShowrooms(); } catch { rows = getShowrooms(); }
   // DB images win; the JSON image remains a transitional fallback.
   const localImages = new Map(getShowrooms().map((s) => [s.slug, s.image]));
+  const vehicles = await getVehiclesAsync();
   return rows.map((s) => ({
     ...s,
+    vehicleCount: vehicles.filter(v => v.showroomSlug === s.slug).length,
     image: s.image || localImages.get(s.slug) || "",
   }));
 }
