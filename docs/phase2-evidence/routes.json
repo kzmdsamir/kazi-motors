@@ -1,0 +1,1946 @@
+[
+  {
+    "width": 390,
+    "route": "/",
+    "status": 200,
+    "url": "/"
+  },
+  {
+    "width": 390,
+    "route": "/cars",
+    "status": 200,
+    "url": "/cars"
+  },
+  {
+    "width": 390,
+    "route": "/cars/2003-toyota-succeed",
+    "status": 200,
+    "url": "/cars/2003-toyota-succeed"
+  },
+  {
+    "width": 390,
+    "route": "/cars/2004-toyota-probox",
+    "status": 200,
+    "url": "/cars/2004-toyota-probox"
+  },
+  {
+    "width": 390,
+    "route": "/parts",
+    "status": 200,
+    "url": "/parts"
+  },
+  {
+    "width": 390,
+    "route": "/auctions",
+    "status": 200,
+    "url": "/auctions"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms",
+    "status": 200,
+    "url": "/showrooms"
+  },
+  {
+    "width": 390,
+    "route": "/login",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/vehicles",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/showrooms",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/parts",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/homepage",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/inquiries",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/users",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/audit",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/admin/sync",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/sell-your-car",
+    "status": 200,
+    "url": "/sell-your-car"
+  },
+  {
+    "width": 390,
+    "route": "/dashboard/showroom",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 390,
+    "route": "/auth/reset-password",
+    "status": 200,
+    "url": "/auth/reset-password"
+  },
+  {
+    "width": 390,
+    "route": "/privacy",
+    "status": 200,
+    "url": "/privacy"
+  },
+  {
+    "width": 390,
+    "route": "/terms",
+    "status": 200,
+    "url": "/terms"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ab-car-showroom",
+    "status": 200,
+    "url": "/showrooms/ab-car-showroom"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/abdullah-car-centre",
+    "status": 200,
+    "url": "/showrooms/abdullah-car-centre"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/abstract-imports",
+    "status": 200,
+    "url": "/showrooms/abstract-imports"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ag-automobiles-ford-bangladesh",
+    "status": 200,
+    "url": "/showrooms/ag-automobiles-ford-bangladesh"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/akij-arra-customer-care-uttara-arra-ev",
+    "status": 200,
+    "url": "/showrooms/akij-arra-customer-care-uttara-arra-ev"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/akota-auto-car-center",
+    "status": 200,
+    "url": "/showrooms/akota-auto-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/al-baraka-car-center",
+    "status": 200,
+    "url": "/showrooms/al-baraka-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/amco-automobiles",
+    "status": 200,
+    "url": "/showrooms/amco-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/amin-auto",
+    "status": 200,
+    "url": "/showrooms/amin-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ap-car-corporation",
+    "status": 200,
+    "url": "/showrooms/ap-car-corporation"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/apex-international",
+    "status": 200,
+    "url": "/showrooms/apex-international"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/arafat-metro-car-center",
+    "status": 200,
+    "url": "/showrooms/arafat-metro-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/assalamualaikum-cars",
+    "status": 200,
+    "url": "/showrooms/assalamualaikum-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/assist-autos",
+    "status": 200,
+    "url": "/showrooms/assist-autos"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/auto-access",
+    "status": 200,
+    "url": "/showrooms/auto-access"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ayesha-car-trading",
+    "status": 200,
+    "url": "/showrooms/ayesha-car-trading"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/azad-car-palace",
+    "status": 200,
+    "url": "/showrooms/azad-car-palace"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/bahadurpur-car-centre",
+    "status": 200,
+    "url": "/showrooms/bahadurpur-car-centre"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/bd-car-point",
+    "status": 200,
+    "url": "/showrooms/bd-car-point"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/bhuiyan-auto",
+    "status": 200,
+    "url": "/showrooms/bhuiyan-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/bin-alek-car-port",
+    "status": 200,
+    "url": "/showrooms/bin-alek-car-port"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/buy-selling",
+    "status": 200,
+    "url": "/showrooms/buy-selling"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/byd-uttara-noor-autos",
+    "status": 200,
+    "url": "/showrooms/byd-uttara-noor-autos"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-enterprise",
+    "status": 200,
+    "url": "/showrooms/car-enterprise"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-guru-bd",
+    "status": 200,
+    "url": "/showrooms/car-guru-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-house-bd",
+    "status": 200,
+    "url": "/showrooms/car-house-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-house-uttara",
+    "status": 200,
+    "url": "/showrooms/car-house-uttara"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-mods-bd",
+    "status": 200,
+    "url": "/showrooms/car-mods-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-planet-uttara",
+    "status": 200,
+    "url": "/showrooms/car-planet-uttara"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/car-sale-niti-bazar",
+    "status": 200,
+    "url": "/showrooms/car-sale-niti-bazar"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/carzzone",
+    "status": 200,
+    "url": "/showrooms/carzzone"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/classic-car-trading-2",
+    "status": 200,
+    "url": "/showrooms/classic-car-trading-2"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/crystal-touch",
+    "status": 200,
+    "url": "/showrooms/crystal-touch"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/dashboard-auto",
+    "status": 200,
+    "url": "/showrooms/dashboard-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/desh-auto",
+    "status": 200,
+    "url": "/showrooms/desh-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/dhaida-car-trade",
+    "status": 200,
+    "url": "/showrooms/dhaida-car-trade"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/dhaka-car-place",
+    "status": 200,
+    "url": "/showrooms/dhaka-car-place"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/dhaka-wheels",
+    "status": 200,
+    "url": "/showrooms/dhaka-wheels"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/diabari-cars",
+    "status": 200,
+    "url": "/showrooms/diabari-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/eco-automotive",
+    "status": 200,
+    "url": "/showrooms/eco-automotive"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ela-autos",
+    "status": 200,
+    "url": "/showrooms/ela-autos"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/elite-auto-imports",
+    "status": 200,
+    "url": "/showrooms/elite-auto-imports"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/enzo-imports",
+    "status": 200,
+    "url": "/showrooms/enzo-imports"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/evolution-car-house",
+    "status": 200,
+    "url": "/showrooms/evolution-car-house"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/eximport-auto-eximport-international",
+    "status": 200,
+    "url": "/showrooms/eximport-auto-eximport-international"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/expo-car-proposed",
+    "status": 200,
+    "url": "/showrooms/expo-car-proposed"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/extreme-auto",
+    "status": 200,
+    "url": "/showrooms/extreme-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/fakrul-car-center",
+    "status": 200,
+    "url": "/showrooms/fakrul-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/fast-furious",
+    "status": 200,
+    "url": "/showrooms/fast-furious"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/fm-cars-zone",
+    "status": 200,
+    "url": "/showrooms/fm-cars-zone"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/friends-car-center",
+    "status": 200,
+    "url": "/showrooms/friends-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/g-h-car-place",
+    "status": 200,
+    "url": "/showrooms/g-h-car-place"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/gari-import",
+    "status": 200,
+    "url": "/showrooms/gari-import"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/gleamingnight",
+    "status": 200,
+    "url": "/showrooms/gleamingnight"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/global-automotive",
+    "status": 200,
+    "url": "/showrooms/global-automotive"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/green-valley-automobiles",
+    "status": 200,
+    "url": "/showrooms/green-valley-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hamid-automobiles",
+    "status": 200,
+    "url": "/showrooms/hamid-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hello-cars",
+    "status": 200,
+    "url": "/showrooms/hello-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hi-speed-cars",
+    "status": 200,
+    "url": "/showrooms/hi-speed-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hypersonic-cars-ltd",
+    "status": 200,
+    "url": "/showrooms/hypersonic-cars-ltd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hyundai-house-36-road-13",
+    "status": 200,
+    "url": "/showrooms/hyundai-house-36-road-13"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hyundai-diabari-2s-center-service-spares",
+    "status": 200,
+    "url": "/showrooms/hyundai-diabari-2s-center-service-spares"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/hyundai-uttara-1s-center-sales",
+    "status": 200,
+    "url": "/showrooms/hyundai-uttara-1s-center-sales"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/i-corporation",
+    "status": 200,
+    "url": "/showrooms/i-corporation"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ibrahim-car-center",
+    "status": 200,
+    "url": "/showrooms/ibrahim-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/imran-hossain-civil-aviation",
+    "status": 200,
+    "url": "/showrooms/imran-hossain-civil-aviation"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/insaf-car-center",
+    "status": 200,
+    "url": "/showrooms/insaf-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/islam-auto-market",
+    "status": 200,
+    "url": "/showrooms/islam-auto-market"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/islam-autocar-selection",
+    "status": 200,
+    "url": "/showrooms/islam-autocar-selection"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/j-c-auto",
+    "status": 200,
+    "url": "/showrooms/j-c-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/j-j-car-exchange",
+    "status": 200,
+    "url": "/showrooms/j-j-car-exchange"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/jamal-car-center-olive-cars",
+    "status": 200,
+    "url": "/showrooms/jamal-car-center-olive-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/jeep-bangladesh-toledo-motors",
+    "status": 200,
+    "url": "/showrooms/jeep-bangladesh-toledo-motors"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/jf-car-port",
+    "status": 200,
+    "url": "/showrooms/jf-car-port"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/k-k-car-bd",
+    "status": 200,
+    "url": "/showrooms/k-k-car-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/kawasaki-cars",
+    "status": 200,
+    "url": "/showrooms/kawasaki-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m-rofiq-auto",
+    "status": 200,
+    "url": "/showrooms/m-rofiq-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m-rofiq-auto-plot-34",
+    "status": 200,
+    "url": "/showrooms/m-rofiq-auto-plot-34"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m-a-automobiles",
+    "status": 200,
+    "url": "/showrooms/m-a-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m-a-auto-mobile-m-a-car-center",
+    "status": 200,
+    "url": "/showrooms/m-a-auto-mobile-m-a-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m-b-international",
+    "status": 200,
+    "url": "/showrooms/m-b-international"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/m4-auto",
+    "status": 200,
+    "url": "/showrooms/m4-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ma-autos",
+    "status": 200,
+    "url": "/showrooms/ma-autos"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ma-baba-car-place",
+    "status": 200,
+    "url": "/showrooms/ma-baba-car-place"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/maa-auto-car-centre",
+    "status": 200,
+    "url": "/showrooms/maa-auto-car-centre"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/maa-car-gallery",
+    "status": 200,
+    "url": "/showrooms/maa-car-gallery"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/mahim-motors",
+    "status": 200,
+    "url": "/showrooms/mahim-motors"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/mama-bhagina-car-world",
+    "status": 200,
+    "url": "/showrooms/mama-bhagina-car-world"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/mollah-automobiles",
+    "status": 200,
+    "url": "/showrooms/mollah-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/mollah-car-center",
+    "status": 200,
+    "url": "/showrooms/mollah-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/monni-car-center",
+    "status": 200,
+    "url": "/showrooms/monni-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/motobenz",
+    "status": 200,
+    "url": "/showrooms/motobenz"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/motorex-imports",
+    "status": 200,
+    "url": "/showrooms/motorex-imports"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/nazabi-vehicle",
+    "status": 200,
+    "url": "/showrooms/nazabi-vehicle"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/new-uttara-car-center",
+    "status": 200,
+    "url": "/showrooms/new-uttara-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/next-car-bd",
+    "status": 200,
+    "url": "/showrooms/next-car-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/nhb-automobiles",
+    "status": 200,
+    "url": "/showrooms/nhb-automobiles"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/nice-car-choice",
+    "status": 200,
+    "url": "/showrooms/nice-car-choice"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/nitol-tata-motors-ltd",
+    "status": 200,
+    "url": "/showrooms/nitol-tata-motors-ltd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/noor-autos-byd",
+    "status": 200,
+    "url": "/showrooms/noor-autos-byd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/northern-motors-ltd",
+    "status": 200,
+    "url": "/showrooms/northern-motors-ltd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/oras-trading",
+    "status": 200,
+    "url": "/showrooms/oras-trading"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/otonest",
+    "status": 200,
+    "url": "/showrooms/otonest"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/rahman-and-rahman-trading",
+    "status": 200,
+    "url": "/showrooms/rahman-and-rahman-trading"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/redline-autos",
+    "status": 200,
+    "url": "/showrooms/redline-autos"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/rifat-auto-car-center",
+    "status": 200,
+    "url": "/showrooms/rifat-auto-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/road-star-automobiles-and-recondition-parts",
+    "status": 200,
+    "url": "/showrooms/road-star-automobiles-and-recondition-parts"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/s-a-car-hut",
+    "status": 200,
+    "url": "/showrooms/s-a-car-hut"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/s-islam-cars",
+    "status": 200,
+    "url": "/showrooms/s-islam-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/sanoha-international-llc",
+    "status": 200,
+    "url": "/showrooms/sanoha-international-llc"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/sarker-automobiles-ltd",
+    "status": 200,
+    "url": "/showrooms/sarker-automobiles-ltd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/shadmans-car",
+    "status": 200,
+    "url": "/showrooms/shadmans-car"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/shakil-inc",
+    "status": 200,
+    "url": "/showrooms/shakil-inc"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/sharmin-car-center",
+    "status": 200,
+    "url": "/showrooms/sharmin-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/shifa-car-center",
+    "status": 200,
+    "url": "/showrooms/shifa-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/siyam-car-centre",
+    "status": 200,
+    "url": "/showrooms/siyam-car-centre"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/smart-car-center",
+    "status": 200,
+    "url": "/showrooms/smart-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/snigdha-car-gallery",
+    "status": 200,
+    "url": "/showrooms/snigdha-car-gallery"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/sohag-auto-c-port",
+    "status": 200,
+    "url": "/showrooms/sohag-auto-c-port"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/spartan-auto-bd",
+    "status": 200,
+    "url": "/showrooms/spartan-auto-bd"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/speed-track",
+    "status": 200,
+    "url": "/showrooms/speed-track"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/ss-cars",
+    "status": 200,
+    "url": "/showrooms/ss-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/star-car",
+    "status": 200,
+    "url": "/showrooms/star-car"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/syed-trading",
+    "status": 200,
+    "url": "/showrooms/syed-trading"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/taj-car-center",
+    "status": 200,
+    "url": "/showrooms/taj-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/unique-cars",
+    "status": 200,
+    "url": "/showrooms/unique-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/unique-cars-sector-12-listing",
+    "status": 200,
+    "url": "/showrooms/unique-cars-sector-12-listing"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/urban-wheels",
+    "status": 200,
+    "url": "/showrooms/urban-wheels"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/urcf",
+    "status": 200,
+    "url": "/showrooms/urcf"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-auto",
+    "status": 200,
+    "url": "/showrooms/uttara-auto"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-car-center",
+    "status": 200,
+    "url": "/showrooms/uttara-car-center"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-car-centre",
+    "status": 200,
+    "url": "/showrooms/uttara-car-centre"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-car-hut",
+    "status": 200,
+    "url": "/showrooms/uttara-car-hut"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-car-mela",
+    "status": 200,
+    "url": "/showrooms/uttara-car-mela"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-car-sale-point",
+    "status": 200,
+    "url": "/showrooms/uttara-car-sale-point"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-cars",
+    "status": 200,
+    "url": "/showrooms/uttara-cars"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/uttara-dream-car",
+    "status": 200,
+    "url": "/showrooms/uttara-dream-car"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/vehicle-com",
+    "status": 200,
+    "url": "/showrooms/vehicle-com"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/vintage-trading",
+    "status": 200,
+    "url": "/showrooms/vintage-trading"
+  },
+  {
+    "width": 390,
+    "route": "/showrooms/zantrik-limited",
+    "status": 200,
+    "url": "/showrooms/zantrik-limited"
+  },
+  {
+    "width": 1280,
+    "route": "/",
+    "status": 200,
+    "url": "/"
+  },
+  {
+    "width": 1280,
+    "route": "/cars",
+    "status": 200,
+    "url": "/cars"
+  },
+  {
+    "width": 1280,
+    "route": "/cars/2003-toyota-succeed",
+    "status": 200,
+    "url": "/cars/2003-toyota-succeed"
+  },
+  {
+    "width": 1280,
+    "route": "/cars/2004-toyota-probox",
+    "status": 200,
+    "url": "/cars/2004-toyota-probox"
+  },
+  {
+    "width": 1280,
+    "route": "/parts",
+    "status": 200,
+    "url": "/parts"
+  },
+  {
+    "width": 1280,
+    "route": "/auctions",
+    "status": 200,
+    "url": "/auctions"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms",
+    "status": 200,
+    "url": "/showrooms"
+  },
+  {
+    "width": 1280,
+    "route": "/login",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/vehicles",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/showrooms",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/parts",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/homepage",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/inquiries",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/users",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/audit",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/admin/sync",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/sell-your-car",
+    "status": 200,
+    "url": "/sell-your-car"
+  },
+  {
+    "width": 1280,
+    "route": "/dashboard/showroom",
+    "status": 200,
+    "url": "/login"
+  },
+  {
+    "width": 1280,
+    "route": "/auth/reset-password",
+    "status": 200,
+    "url": "/auth/reset-password"
+  },
+  {
+    "width": 1280,
+    "route": "/privacy",
+    "status": 200,
+    "url": "/privacy"
+  },
+  {
+    "width": 1280,
+    "route": "/terms",
+    "status": 200,
+    "url": "/terms"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ab-car-showroom",
+    "status": 200,
+    "url": "/showrooms/ab-car-showroom"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/abdullah-car-centre",
+    "status": 200,
+    "url": "/showrooms/abdullah-car-centre"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/abstract-imports",
+    "status": 200,
+    "url": "/showrooms/abstract-imports"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ag-automobiles-ford-bangladesh",
+    "status": 200,
+    "url": "/showrooms/ag-automobiles-ford-bangladesh"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/akij-arra-customer-care-uttara-arra-ev",
+    "status": 200,
+    "url": "/showrooms/akij-arra-customer-care-uttara-arra-ev"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/akota-auto-car-center",
+    "status": 200,
+    "url": "/showrooms/akota-auto-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/al-baraka-car-center",
+    "status": 200,
+    "url": "/showrooms/al-baraka-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/amco-automobiles",
+    "status": 200,
+    "url": "/showrooms/amco-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/amin-auto",
+    "status": 200,
+    "url": "/showrooms/amin-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ap-car-corporation",
+    "status": 200,
+    "url": "/showrooms/ap-car-corporation"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/apex-international",
+    "status": 200,
+    "url": "/showrooms/apex-international"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/arafat-metro-car-center",
+    "status": 200,
+    "url": "/showrooms/arafat-metro-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/assalamualaikum-cars",
+    "status": 200,
+    "url": "/showrooms/assalamualaikum-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/assist-autos",
+    "status": 200,
+    "url": "/showrooms/assist-autos"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/auto-access",
+    "status": 200,
+    "url": "/showrooms/auto-access"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ayesha-car-trading",
+    "status": 200,
+    "url": "/showrooms/ayesha-car-trading"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/azad-car-palace",
+    "status": 200,
+    "url": "/showrooms/azad-car-palace"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/bahadurpur-car-centre",
+    "status": 200,
+    "url": "/showrooms/bahadurpur-car-centre"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/bd-car-point",
+    "status": 200,
+    "url": "/showrooms/bd-car-point"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/bhuiyan-auto",
+    "status": 200,
+    "url": "/showrooms/bhuiyan-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/bin-alek-car-port",
+    "status": 200,
+    "url": "/showrooms/bin-alek-car-port"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/buy-selling",
+    "status": 200,
+    "url": "/showrooms/buy-selling"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/byd-uttara-noor-autos",
+    "status": 200,
+    "url": "/showrooms/byd-uttara-noor-autos"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-enterprise",
+    "status": 200,
+    "url": "/showrooms/car-enterprise"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-guru-bd",
+    "status": 200,
+    "url": "/showrooms/car-guru-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-house-bd",
+    "status": 200,
+    "url": "/showrooms/car-house-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-house-uttara",
+    "status": 200,
+    "url": "/showrooms/car-house-uttara"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-mods-bd",
+    "status": 200,
+    "url": "/showrooms/car-mods-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-planet-uttara",
+    "status": 200,
+    "url": "/showrooms/car-planet-uttara"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/car-sale-niti-bazar",
+    "status": 200,
+    "url": "/showrooms/car-sale-niti-bazar"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/carzzone",
+    "status": 200,
+    "url": "/showrooms/carzzone"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/classic-car-trading-2",
+    "status": 200,
+    "url": "/showrooms/classic-car-trading-2"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/crystal-touch",
+    "status": 200,
+    "url": "/showrooms/crystal-touch"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/dashboard-auto",
+    "status": 200,
+    "url": "/showrooms/dashboard-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/desh-auto",
+    "status": 200,
+    "url": "/showrooms/desh-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/dhaida-car-trade",
+    "status": 200,
+    "url": "/showrooms/dhaida-car-trade"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/dhaka-car-place",
+    "status": 200,
+    "url": "/showrooms/dhaka-car-place"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/dhaka-wheels",
+    "status": 200,
+    "url": "/showrooms/dhaka-wheels"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/diabari-cars",
+    "status": 200,
+    "url": "/showrooms/diabari-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/eco-automotive",
+    "status": 200,
+    "url": "/showrooms/eco-automotive"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ela-autos",
+    "status": 200,
+    "url": "/showrooms/ela-autos"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/elite-auto-imports",
+    "status": 200,
+    "url": "/showrooms/elite-auto-imports"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/enzo-imports",
+    "status": 200,
+    "url": "/showrooms/enzo-imports"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/evolution-car-house",
+    "status": 200,
+    "url": "/showrooms/evolution-car-house"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/eximport-auto-eximport-international",
+    "status": 200,
+    "url": "/showrooms/eximport-auto-eximport-international"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/expo-car-proposed",
+    "status": 200,
+    "url": "/showrooms/expo-car-proposed"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/extreme-auto",
+    "status": 200,
+    "url": "/showrooms/extreme-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/fakrul-car-center",
+    "status": 200,
+    "url": "/showrooms/fakrul-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/fast-furious",
+    "status": 200,
+    "url": "/showrooms/fast-furious"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/fm-cars-zone",
+    "status": 200,
+    "url": "/showrooms/fm-cars-zone"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/friends-car-center",
+    "status": 200,
+    "url": "/showrooms/friends-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/g-h-car-place",
+    "status": 200,
+    "url": "/showrooms/g-h-car-place"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/gari-import",
+    "status": 200,
+    "url": "/showrooms/gari-import"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/gleamingnight",
+    "status": 200,
+    "url": "/showrooms/gleamingnight"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/global-automotive",
+    "status": 200,
+    "url": "/showrooms/global-automotive"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/green-valley-automobiles",
+    "status": 200,
+    "url": "/showrooms/green-valley-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hamid-automobiles",
+    "status": 200,
+    "url": "/showrooms/hamid-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hello-cars",
+    "status": 200,
+    "url": "/showrooms/hello-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hi-speed-cars",
+    "status": 200,
+    "url": "/showrooms/hi-speed-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hypersonic-cars-ltd",
+    "status": 200,
+    "url": "/showrooms/hypersonic-cars-ltd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hyundai-house-36-road-13",
+    "status": 200,
+    "url": "/showrooms/hyundai-house-36-road-13"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hyundai-diabari-2s-center-service-spares",
+    "status": 200,
+    "url": "/showrooms/hyundai-diabari-2s-center-service-spares"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/hyundai-uttara-1s-center-sales",
+    "status": 200,
+    "url": "/showrooms/hyundai-uttara-1s-center-sales"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/i-corporation",
+    "status": 200,
+    "url": "/showrooms/i-corporation"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ibrahim-car-center",
+    "status": 200,
+    "url": "/showrooms/ibrahim-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/imran-hossain-civil-aviation",
+    "status": 200,
+    "url": "/showrooms/imran-hossain-civil-aviation"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/insaf-car-center",
+    "status": 200,
+    "url": "/showrooms/insaf-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/islam-auto-market",
+    "status": 200,
+    "url": "/showrooms/islam-auto-market"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/islam-autocar-selection",
+    "status": 200,
+    "url": "/showrooms/islam-autocar-selection"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/j-c-auto",
+    "status": 200,
+    "url": "/showrooms/j-c-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/j-j-car-exchange",
+    "status": 200,
+    "url": "/showrooms/j-j-car-exchange"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/jamal-car-center-olive-cars",
+    "status": 200,
+    "url": "/showrooms/jamal-car-center-olive-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/jeep-bangladesh-toledo-motors",
+    "status": 200,
+    "url": "/showrooms/jeep-bangladesh-toledo-motors"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/jf-car-port",
+    "status": 200,
+    "url": "/showrooms/jf-car-port"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/k-k-car-bd",
+    "status": 200,
+    "url": "/showrooms/k-k-car-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/kawasaki-cars",
+    "status": 200,
+    "url": "/showrooms/kawasaki-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m-rofiq-auto",
+    "status": 200,
+    "url": "/showrooms/m-rofiq-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m-rofiq-auto-plot-34",
+    "status": 200,
+    "url": "/showrooms/m-rofiq-auto-plot-34"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m-a-automobiles",
+    "status": 200,
+    "url": "/showrooms/m-a-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m-a-auto-mobile-m-a-car-center",
+    "status": 200,
+    "url": "/showrooms/m-a-auto-mobile-m-a-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m-b-international",
+    "status": 200,
+    "url": "/showrooms/m-b-international"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/m4-auto",
+    "status": 200,
+    "url": "/showrooms/m4-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ma-autos",
+    "status": 200,
+    "url": "/showrooms/ma-autos"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ma-baba-car-place",
+    "status": 200,
+    "url": "/showrooms/ma-baba-car-place"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/maa-auto-car-centre",
+    "status": 200,
+    "url": "/showrooms/maa-auto-car-centre"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/maa-car-gallery",
+    "status": 200,
+    "url": "/showrooms/maa-car-gallery"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/mahim-motors",
+    "status": 200,
+    "url": "/showrooms/mahim-motors"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/mama-bhagina-car-world",
+    "status": 200,
+    "url": "/showrooms/mama-bhagina-car-world"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/mollah-automobiles",
+    "status": 200,
+    "url": "/showrooms/mollah-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/mollah-car-center",
+    "status": 200,
+    "url": "/showrooms/mollah-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/monni-car-center",
+    "status": 200,
+    "url": "/showrooms/monni-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/motobenz",
+    "status": 200,
+    "url": "/showrooms/motobenz"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/motorex-imports",
+    "status": 200,
+    "url": "/showrooms/motorex-imports"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/nazabi-vehicle",
+    "status": 200,
+    "url": "/showrooms/nazabi-vehicle"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/new-uttara-car-center",
+    "status": 200,
+    "url": "/showrooms/new-uttara-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/next-car-bd",
+    "status": 200,
+    "url": "/showrooms/next-car-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/nhb-automobiles",
+    "status": 200,
+    "url": "/showrooms/nhb-automobiles"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/nice-car-choice",
+    "status": 200,
+    "url": "/showrooms/nice-car-choice"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/nitol-tata-motors-ltd",
+    "status": 200,
+    "url": "/showrooms/nitol-tata-motors-ltd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/noor-autos-byd",
+    "status": 200,
+    "url": "/showrooms/noor-autos-byd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/northern-motors-ltd",
+    "status": 200,
+    "url": "/showrooms/northern-motors-ltd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/oras-trading",
+    "status": 200,
+    "url": "/showrooms/oras-trading"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/otonest",
+    "status": 200,
+    "url": "/showrooms/otonest"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/rahman-and-rahman-trading",
+    "status": 200,
+    "url": "/showrooms/rahman-and-rahman-trading"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/redline-autos",
+    "status": 200,
+    "url": "/showrooms/redline-autos"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/rifat-auto-car-center",
+    "status": 200,
+    "url": "/showrooms/rifat-auto-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/road-star-automobiles-and-recondition-parts",
+    "status": 200,
+    "url": "/showrooms/road-star-automobiles-and-recondition-parts"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/s-a-car-hut",
+    "status": 200,
+    "url": "/showrooms/s-a-car-hut"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/s-islam-cars",
+    "status": 200,
+    "url": "/showrooms/s-islam-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/sanoha-international-llc",
+    "status": 200,
+    "url": "/showrooms/sanoha-international-llc"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/sarker-automobiles-ltd",
+    "status": 200,
+    "url": "/showrooms/sarker-automobiles-ltd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/shadmans-car",
+    "status": 200,
+    "url": "/showrooms/shadmans-car"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/shakil-inc",
+    "status": 200,
+    "url": "/showrooms/shakil-inc"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/sharmin-car-center",
+    "status": 200,
+    "url": "/showrooms/sharmin-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/shifa-car-center",
+    "status": 200,
+    "url": "/showrooms/shifa-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/siyam-car-centre",
+    "status": 200,
+    "url": "/showrooms/siyam-car-centre"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/smart-car-center",
+    "status": 200,
+    "url": "/showrooms/smart-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/snigdha-car-gallery",
+    "status": 200,
+    "url": "/showrooms/snigdha-car-gallery"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/sohag-auto-c-port",
+    "status": 200,
+    "url": "/showrooms/sohag-auto-c-port"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/spartan-auto-bd",
+    "status": 200,
+    "url": "/showrooms/spartan-auto-bd"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/speed-track",
+    "status": 200,
+    "url": "/showrooms/speed-track"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/ss-cars",
+    "status": 200,
+    "url": "/showrooms/ss-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/star-car",
+    "status": 200,
+    "url": "/showrooms/star-car"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/syed-trading",
+    "status": 200,
+    "url": "/showrooms/syed-trading"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/taj-car-center",
+    "status": 200,
+    "url": "/showrooms/taj-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/unique-cars",
+    "status": 200,
+    "url": "/showrooms/unique-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/unique-cars-sector-12-listing",
+    "status": 200,
+    "url": "/showrooms/unique-cars-sector-12-listing"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/urban-wheels",
+    "status": 200,
+    "url": "/showrooms/urban-wheels"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/urcf",
+    "status": 200,
+    "url": "/showrooms/urcf"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-auto",
+    "status": 200,
+    "url": "/showrooms/uttara-auto"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-car-center",
+    "status": 200,
+    "url": "/showrooms/uttara-car-center"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-car-centre",
+    "status": 200,
+    "url": "/showrooms/uttara-car-centre"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-car-hut",
+    "status": 200,
+    "url": "/showrooms/uttara-car-hut"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-car-mela",
+    "status": 200,
+    "url": "/showrooms/uttara-car-mela"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-car-sale-point",
+    "status": 200,
+    "url": "/showrooms/uttara-car-sale-point"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-cars",
+    "status": 200,
+    "url": "/showrooms/uttara-cars"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/uttara-dream-car",
+    "status": 200,
+    "url": "/showrooms/uttara-dream-car"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/vehicle-com",
+    "status": 200,
+    "url": "/showrooms/vehicle-com"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/vintage-trading",
+    "status": 200,
+    "url": "/showrooms/vintage-trading"
+  },
+  {
+    "width": 1280,
+    "route": "/showrooms/zantrik-limited",
+    "status": 200,
+    "url": "/showrooms/zantrik-limited"
+  }
+]

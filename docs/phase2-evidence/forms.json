@@ -1,0 +1,17 @@
+{
+  "note": "Browser responses mocked; no external writes or deliveries",
+  "results": [
+    {
+      "width": 390,
+      "failureHonest": true,
+      "mockedSave": true,
+      "stableSubmissionToken": true
+    },
+    {
+      "width": 1280,
+      "failureHonest": true,
+      "mockedSave": true,
+      "stableSubmissionToken": true
+    }
+  ]
+}

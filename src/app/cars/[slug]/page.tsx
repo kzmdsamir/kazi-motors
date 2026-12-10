@@ -1,8 +1,9 @@
+import { InquiryForm } from "@/components/inquiries/InquiryForm";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVehicleBySlugAsync, getVehiclesAsync } from "@/lib/data";
-import { formatBDT, formatDateDhaka } from "@/lib/format";
+import { formatCC, formatBDT, formatDateDhaka } from "@/lib/format";
 import { vehicleInquiryLink } from "@/lib/whatsapp";
 import {
   VehicleActionBar,
@@ -26,7 +27,7 @@ export async function generateMetadata({
   }
   return {
     title: `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Dhaka | KZ MOTORS`,
-    description: `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Dhaka — ${formatBDT(vehicle.askingPrice)}, ${vehicle.engineCc} CC, ${vehicle.fuel}, ${vehicle.location}. Papers status: ${vehicle.papers}. Enquire on WhatsApp.`,
+    description: `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Dhaka — ${formatBDT(vehicle.askingPrice)}, ${formatCC(vehicle.engineCc)}, ${vehicle.fuel}, ${vehicle.location}. Papers status: ${vehicle.papers}. Enquire on WhatsApp.`,
     alternates: { canonical: `/cars/${vehicle.slug}` },
   };
 }
@@ -49,14 +50,16 @@ export default async function CarDetailPage({
     { label: "Brand", value: vehicle.make },
     { label: "Model", value: vehicle.model },
     { label: "Year", value: String(vehicle.year) },
-    { label: "Reg Year", value: String(vehicle.regYear) },
+    { label: "Tax token valid to", value: vehicle.taxTokenValidTo ? formatDateDhaka(vehicle.taxTokenValidTo) : "Not stated" },
+    { label: "CNG valid to", value: vehicle.cngValidTo ? formatDateDhaka(vehicle.cngValidTo) : "Not stated" },
+    { label: "Reg Year", value: vehicle.regYear === null ? "Not stated" : String(vehicle.regYear) },
     { label: "Colour", value: vehicle.colour },
     { label: "Asking Price", value: formatBDT(vehicle.askingPrice) },
     {
       label: "Mileage",
       value: vehicle.mileageKm === null ? "Not stated" : `${vehicle.mileageKm} km`,
     },
-    { label: "Engine CC", value: `${vehicle.engineCc} CC` },
+    { label: "Engine CC", value: `${formatCC(vehicle.engineCc)}` },
     { label: "Fuel + CNG detail", value: fuelDetail },
     {
       label: "Transmission",
@@ -94,12 +97,12 @@ export default async function CarDetailPage({
     fuelType: vehicle.fuel,
     vehicleEngine: {
       "@type": "EngineSpecification",
-      engineDisplacement: `${vehicle.engineCc} CC`,
+      engineDisplacement: vehicle.engineCc === null ? undefined : formatCC(vehicle.engineCc),
     },
     itemCondition: "https://schema.org/UsedCondition",
     offers: {
       "@type": "Offer",
-      price: vehicle.askingPrice,
+      price: vehicle.askingPrice ?? undefined,
       priceCurrency: "BDT",
       availability: "https://schema.org/InStock",
       seller: { "@type": "Organization", name: vehicle.seller },
@@ -155,7 +158,7 @@ export default async function CarDetailPage({
               Available
             </span>
             <span className="absolute bottom-3 left-3 rounded bg-[rgba(11,13,16,0.85)] px-2.5 py-1.5 text-[13px] font-bold text-[#F8FAFC] tabular-nums backdrop-blur-md">
-              {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{vehicle.engineCc} CC
+              {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{formatCC(vehicle.engineCc)}
               · {vehicle.fuel}
             </span>
           </div>
@@ -165,7 +168,7 @@ export default async function CarDetailPage({
           {vehicle.year} {vehicle.make} {vehicle.model}
         </h1>
         <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
-          {vehicle.colour} · Reg {vehicle.regYear} · {vehicle.location} ·
+          {vehicle.colour} · Reg {vehicle.regYear ?? 'Not stated'} · {vehicle.location} ·
           Listed {formatDateDhaka(vehicle.listedDate)}
         </p>
 
@@ -296,6 +299,7 @@ export default async function CarDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    </main>
+    <div className="mx-auto max-w-3xl px-4"><InquiryForm kind="vehicle" reference={vehicle.slug}/></div>
+</main>
   );
 }

@@ -1,3 +1,4 @@
+import { InquiryForm } from "@/components/inquiries/InquiryForm";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -288,6 +289,7 @@ export default async function ShowroomPage({
           </Link>
         </p>
       </section>
-    </main>
+    <div className="mx-auto max-w-3xl px-4"><InquiryForm kind="showroom" reference={showroom.slug}/></div>
+</main>
   );
 }

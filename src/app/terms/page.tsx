@@ -15,7 +15,7 @@ export default function TermsPage() {
         Terms
       </h1>
       <p className="mt-2 text-sm text-muted">
-        Last updated: 2 December 2026 · KZ MOTORS, Dhaka, Bangladesh
+        Last updated: 10 December 2026 · KZ MOTORS, Dhaka, Bangladesh
       </p>
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-secondary sm:text-base">
         <section>
@@ -85,6 +85,7 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
+      <section className="mt-8 text-sm leading-relaxed text-secondary"><h2 className="text-lg font-bold text-primary">Website enquiries / অনুরোধ</h2><p className="mt-3">Submitting a form creates a request, not an order, reservation, valuation or promise of availability. Provide only your own contact details. No checkout or payment is offered. Automated alerts can be delayed; use WhatsApp for urgent requests. Repeated or abusive requests may be rate limited.</p><p className="mt-3">ফর্ম জমা দেওয়া কোনো অর্ডার বা বুকিং নয়। নিজের যোগাযোগের তথ্য দিন। অনলাইন পেমেন্ট নেই। জরুরি প্রয়োজনে WhatsApp করুন। অতিরিক্ত অনুরোধ সাময়িকভাবে সীমিত হতে পারে।</p></section>
     </main>
   );
 }

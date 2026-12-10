@@ -17,7 +17,7 @@ export function uuid(value: unknown): string {
 }
 export function imageInput(file: File, alt: unknown, reviewed: unknown) {
   const text = publicText(alt, 180);
-  if (reviewed !== true) throw new Error("Confirm image has no plates, people, paperwork or private identifiers");
+  if (reviewed !== true) throw new Error("Confirm image has no people, private paperwork, chassis/engine numbers or personal contact details (plates in photos are permitted)");
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size < 12 || file.size > 5 * 1024 * 1024) throw new Error("Invalid image (maximum 5 MB)");
   return text;
 }

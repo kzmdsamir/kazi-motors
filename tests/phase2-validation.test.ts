@@ -1,0 +1,16 @@
+import {it,expect,vi,beforeEach,afterEach} from 'vitest';
+import {parseInquiry,inquiryHash} from '../src/lib/server/inquiries';
+import {parseContent} from '../src/lib/server/admin-validation';
+import {deliveryUrl,deliverPending} from '../src/lib/server/lead-delivery';
+import {formatBDT,formatCC} from '../src/lib/format';
+import fs from 'node:fs';
+const valid={submission:'20000000-0000-4000-8000-000000000001',kind:'vehicle',reference:'2003-toyota-succeed',name:'Local fixture',phone:'01700000000',message:'Only a local test message.',website:''};
+beforeEach(()=>vi.stubEnv('PRIVACY_DENYLIST_JSON','["private fixture name"]'));afterEach(()=>vi.unstubAllEnvs());
+it('normalizes Bangladesh phones without storing raw IPs',()=>{expect(parseInquiry(valid).phone).toBe('8801700000000');expect(inquiryHash('fixture','local-test-only')).toMatch(/^[a-f0-9]{64}$/);});
+it.each([{...valid,kind:'payment'},{...valid,reference:'../admin'},{...valid,message:'short'},{...valid,phone:'123'},{...valid,name:'<script>'},{...valid,submission:'invalid'}])('rejects malformed inquiry %j',v=>expect(()=>parseInquiry(v)).toThrow());
+it('rejects unknown fitment models',()=>{const f=new FormData();Object.entries({id:'local',category:'engine',en:'Part',bn:'অংশ',fits:'Not a Toyota model'}).forEach(([k,v])=>f.set(k,v));expect(()=>parseContent('parts',f)).toThrow('fitment');});
+it('requires dates before claiming papers all updated',()=>{const f=new FormData();Object.entries({slug:'local-fixture',make:'Toyota',model:'Test',year:'2000',papers:'All updated',condition:'Used',status:'draft'}).forEach(([k,v])=>f.set(k,v));expect(()=>parseContent('vehicles',f)).toThrow('expiry');});
+it('unknown numerical facts are not zero',()=>{expect(formatBDT(null)).toBe('Not stated');expect(formatCC(null)).toBe('Not stated');expect(formatBDT(620000)).toBe('৳ 6,20,000');});
+it('does not dispatch if no agreed webhook is configured',async()=>{vi.stubEnv('N8N_INQUIRY_WEBHOOK_URL','');const rpc=vi.fn();expect(await deliverPending({rpc} as never)).toEqual({configured:false,delivered:0,failed:0});expect(rpc).not.toHaveBeenCalled();});
+it.each(['http://example.invalid/webhook','https://localhost/hook','https://127.0.0.1/hook','https://u:p@example.invalid/hook'])('rejects unsafe webhook URL %s',url=>{vi.stubEnv('N8N_INQUIRY_WEBHOOK_URL',url);expect(()=>deliveryUrl()).toThrow();});
+it('migration never writes legacy lead pipeline tables or deletes business data',()=>{const sql=fs.readFileSync('supabase/migrations/0005_admin_inquiries.sql','utf8');expect(sql).not.toMatch(/(?:insert into|update|delete from|drop table)\s+(?:public\.)?(?:leads|error_queue|n8n\.)/i);expect(sql).not.toMatch(/delete from/i);});

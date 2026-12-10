@@ -1,0 +1,33 @@
+{
+  "checks": 324,
+  "non200": [],
+  "errors": [],
+  "overflow": [],
+  "privateMatches": 0,
+  "adminDestinations": [
+    {
+      "width": 390,
+      "route": "/admin",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 390,
+      "route": "/dashboard/showroom",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 1280,
+      "route": "/admin",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 1280,
+      "route": "/dashboard/showroom",
+      "status": 200,
+      "url": "/login"
+    }
+  ]
+}

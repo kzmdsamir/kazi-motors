@@ -62,9 +62,9 @@ function matches(vehicle: Vehicle, sp: CarsSearchParams): boolean {
   )
     return false;
   const priceMin = sp.priceMin ? Number(sp.priceMin) : NaN;
-  if (!Number.isNaN(priceMin) && vehicle.askingPrice < priceMin) return false;
+  if (!Number.isNaN(priceMin) && (vehicle.askingPrice === null || vehicle.askingPrice < priceMin)) return false;
   const priceMax = sp.priceMax ? Number(sp.priceMax) : NaN;
-  if (!Number.isNaN(priceMax) && vehicle.askingPrice > priceMax) return false;
+  if (!Number.isNaN(priceMax) && (vehicle.askingPrice === null || vehicle.askingPrice > priceMax)) return false;
   return true;
 }
 
@@ -74,9 +74,9 @@ function sortVehicles(vehicles: Vehicle[], sort: string | undefined): Vehicle[] 
     case "new":
       return sorted.sort((a, b) => b.listedDate.localeCompare(a.listedDate));
     case "price-asc":
-      return sorted.sort((a, b) => a.askingPrice - b.askingPrice);
+      return sorted.sort((a, b) => (a.askingPrice ?? Infinity) - (b.askingPrice ?? Infinity));
     case "price-desc":
-      return sorted.sort((a, b) => b.askingPrice - a.askingPrice);
+      return sorted.sort((a, b) => (b.askingPrice ?? -Infinity) - (a.askingPrice ?? -Infinity));
     case "trending":
     default:
       // "Trending" = most recently listed (no click data exists on the site).

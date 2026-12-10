@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacy | KZ MOTORS",
   description:
-    "How KZ MOTORS handles your information: no accounts, no tracking, no third-party scripts. Your watchlist, compare list and parts enquiry list stay on your own device.",
+    "How KZ MOTORS handles your information: staff authentication, private enquiries, essential storage and no advertising trackers. Your watchlist, compare list and parts enquiry list stay on your own device.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -15,14 +15,13 @@ export default function PrivacyPage() {
         Privacy
       </h1>
       <p className="mt-2 text-sm text-muted">
-        Last updated: 2 December 2026 · KZ MOTORS, Dhaka, Bangladesh
+        Last updated: 10 December 2026 · KZ MOTORS, Dhaka, Bangladesh
       </p>
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-secondary sm:text-base">
         <section>
-          <h2 className="text-lg font-bold text-primary">No accounts, no tracking</h2>
+          <h2 className="text-lg font-bold text-primary">Accounts and essential storage</h2>
           <p className="mt-2">
-            KZ MOTORS has no user accounts, no sign-in, and no third-party
-            analytics or advertising trackers. We do not run Facebook Pixel,
+            KZ MOTORS provides staff sign-in through Supabase Auth using essential session cookies. Public browsing needs no account. We use no third-party analytics or advertising trackers. We do not run Facebook Pixel,
             Google Analytics, or any ad-tech script on this site.
           </p>
         </section>
@@ -69,6 +68,7 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
+      <section className="mt-8 text-sm leading-relaxed text-secondary"><h2 className="text-lg font-bold text-primary">Website enquiries / ওয়েবসাইটের অনুরোধ</h2><p className="mt-3">Form submissions store your name, Bangladesh phone, message and listing reference privately in Supabase so authorized staff can respond. Operational alerts may be delivered through the owner-approved n8n workflow and Telegram. Failed alerts remain in a private retry queue; delivery is not guaranteed. Short-window IP/phone rate limits use keyed hashes, not analytics. Requests and audit records remain until reviewed under the owner’s retention process; no automatic deletion period is promised. Ask KZ MOTORS on WhatsApp for access, correction or deletion. We do not collect online payments.</p><p className="mt-3">উত্তর দেওয়ার জন্য আপনার নাম, মোবাইল নম্বর ও বার্তা ব্যক্তিগতভাবে সংরক্ষণ করা হয়। অনুমোদিত কর্মীরা দেখতে পারেন। ব্যক্তিগত সতর্কবার্তা পাঠানো হতে পারে। অনলাইন পেমেন্ট নেই। তথ্য সংশোধন বা মুছতে WhatsApp-এ যোগাযোগ করুন।</p></section>
     </main>
   );
 }

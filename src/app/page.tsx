@@ -1,15 +1,15 @@
+import { getAnnouncement } from "@/lib/server/homepage";
+import { HomeAnnouncement } from "@/components/home/HomeAnnouncement";
 import type { Metadata } from "next";
 import {
-  getBrands,
-  getCategories,
   getCountsAsync,
+  getPartsAsync,
   getFeaturedShowroomsAsync,
   getLiveAuctions,
   getRecentlyListedAsync,
   getTrendingVehiclesAsync,
 } from "@/lib/data";
 import { HomeContent } from "@/components/home/HomeContent";
-import { PARTS } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
@@ -20,17 +20,20 @@ export const metadata: Metadata = {
 
 /** Server wrapper: fetches the real data, hands it to the translated client content. */
 export default async function Home() {
-  const counts = await getCountsAsync();
+  const [counts, parts] = await Promise.all([getCountsAsync(),getPartsAsync()]);
   const trending = await getTrendingVehiclesAsync();
   const recent = await getRecentlyListedAsync();
   const featuredShowrooms = await getFeaturedShowroomsAsync(6);
-  const brands = getBrands();
-  const categories = getCategories();
+  const brands = [...new Set(trending.map(v => v.make))];
+  const categories = [...new Set(trending.map(v => v.bodyType))];
   const liveAuctions = getLiveAuctions();
   const models = [...new Set(trending.map((v) => v.model))];
 
-  return (
+  const [announcement, hero] = await Promise.all([getAnnouncement(),getAnnouncement('hero')]);
+  return (<>
+    {announcement && <HomeAnnouncement {...announcement}/>}
     <HomeContent
+      hero={hero}
       counts={counts}
       trending={trending}
       recent={recent}
@@ -39,7 +42,7 @@ export default async function Home() {
       categories={categories}
       liveAuctions={liveAuctions}
       models={models}
-      partsCount={PARTS.length}
-    />
+      partsCount={parts.length}
+    /></>
   );
 }

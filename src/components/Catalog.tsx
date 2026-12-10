@@ -1,13 +1,15 @@
 "use client";
 
+import { useParts } from "@/context/PartsContext";
 import { useMemo } from "react";
-import { CATEGORIES, MODELS, PARTS, categoryById } from "@/data/products";
+import { CATEGORIES, MODELS, categoryById } from "@/data/products";
 import type { CategoryId, Model } from "@/data/products";
 import { useCatalog, useLanguage } from "@/context/AppContext";
 import type { SortMode } from "@/context/AppContext";
 import { PartCard } from "./PartCard";
 
 export function Catalog() {
+  const PARTS = useParts();
   const { t, lang } = useLanguage();
   const { query, setQuery, category, setCategory, model, setModel, sort, setSort } =
     useCatalog();
@@ -34,7 +36,7 @@ export function Catalog() {
       );
     }
     return list;
-  }, [query, category, model, sort, lang]);
+  }, [query, category, model, sort, lang, PARTS]);
 
   // Count parts per category given current model/search filter
   const categoryCounts = useMemo(() => {
@@ -49,7 +51,7 @@ export function Catalog() {
       counts[p.category] = (counts[p.category] ?? 0) + 1;
     }
     return counts;
-  }, [query, model]);
+  }, [query, model, PARTS]);
 
   const hasActiveFilters = query.trim() !== "" || category !== "all" || model !== "all";
 
@@ -78,7 +80,7 @@ export function Catalog() {
               {t.catalogTitle}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base dark:text-slate-400">
-              {t.catalogSub}
+              {lang==='bn'?`${PARTS.length}টি যন্ত্রাংশ, ${CATEGORIES.length}টি বিভাগ। মূল্য জানতে যোগাযোগ করুন।`:`${PARTS.length} parts across ${CATEGORIES.length} categories. Price on request.`}
             </p>
           </div>
           <p
