@@ -29,6 +29,7 @@
 --    through the sanitized views in section 3; writes go only through
 --    the SECURITY DEFINER RPCs below.
 -- ---------------------------------------------------------------------------
+begin;
 drop policy if exists "auctions public read" on public.auctions;
 -- 0004's restrictive admin gate made the seller-read policy dead for
 -- every non-admin: restrictive policies must also pass. Drop it; the
@@ -596,5 +597,7 @@ revoke execute on function public.admin_reschedule_auction(uuid, timestamptz, ti
 grant execute on function public.admin_reschedule_auction(uuid, timestamptz, timestamptz) to authenticated;
 revoke execute on function public.admin_cancel_auction(uuid) from public, anon;
 grant execute on function public.admin_cancel_auction(uuid) to authenticated;
+
+commit;
 
 -- End of migration 0007 — single-run, transactional, no seed rows.
