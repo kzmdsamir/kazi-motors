@@ -119,7 +119,7 @@ export function VehicleGallery({
         })}
       </div>
       <p className="mt-2 text-xs text-muted">
-        {current.view} — photo {currentIndex + 1} of {photos.length}. Private identifiers in exterior photos are redacted.
+        {current.view} — photo {currentIndex + 1} of {photos.length}.
       </p>
     </div>
   );
