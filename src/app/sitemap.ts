@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getShowroomsAsync, getVehiclesAsync } from "@/lib/data";
+import { getAuctionsAsync, getShowroomsAsync, getVehiclesAsync } from "@/lib/data";
 
 /**
  * Sitemap for the live site. /admin and /dashboard/* are excluded here
@@ -30,6 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...(await getAuctionsAsync()).map((a) => ({
+      url: `${base}/auctions/${a.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     })),
   ];
 }

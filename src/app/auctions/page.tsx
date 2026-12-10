@@ -1,26 +1,76 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getLiveAuctions } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { getAuctionsAsync, getVehiclesAsync } from "@/lib/data";
 import { waLink } from "@/lib/whatsapp";
+import { AuctionCard } from "@/components/auctions/AuctionCard";
+import { AuctionRealtime } from "@/components/auctions/AuctionRealtime";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Live Auctions | KZ MOTORS",
   description:
-    "Live car auctions on KZ MOTORS, Uttara, Dhaka. No auctions are running yet — live auctions launch soon with real countdowns and real bids.",
+    "Live car auctions on KZ MOTORS, Uttara, Dhaka. Real countdowns, real bids, server-recorded — settlement coordinated on WhatsApp.",
   alternates: { canonical: "/auctions" },
 };
 
 /**
- * Honest empty state: no auction data exists (the Cars & Bids live
- * capture is blocked and no auction feed is wired up). No mock timers,
- * no fake bids, no fake listings — only the planned rules, labelled
- * as planned, not live.
+ * Public auction board. Advances the clock-driven lifecycle through
+ * process_auctions() (migration 0007) before reading, so scheduled ->
+ * live -> ending_soon -> closed transitions are always fresh without a
+ * cron dependency. With zero auctions the page stays the honest empty
+ * state — no mock timers, bids or listings.
  */
 export default async function AuctionsPage() {
-  const liveAuctions = getLiveAuctions();
+  try {
+    const db = await createClient();
+    if (db) await db.rpc("process_auctions");
+  } catch {
+    // Migration 0007 not applied yet (or DB unreachable): render the
+    // honest empty state from the typed fallback below.
+  }
+
+  const [auctions, vehicles] = await Promise.all([
+    getAuctionsAsync(),
+    getVehiclesAsync(),
+  ]);
+  const serverNow = new Date().toISOString();
+  const photoBySlug = new Map(
+    vehicles.map((v) => [v.slug, v.photos[0]?.src ?? null]),
+  );
+
+  let winningBids = new Map<string, number>();
+  const soldIds = auctions.filter((a) => a.status === "sold").map((a) => a.id);
+  if (soldIds.length) {
+    try {
+      const db = await createClient();
+      if (db) {
+        const { data } = await db
+          .from("public_auction_winners")
+          .select("auction_id,winning_bid")
+          .in("auction_id", soldIds);
+        if (data)
+          winningBids = new Map(
+            data.map((w: { auction_id: string; winning_bid: number }) => [
+              w.auction_id,
+              w.winning_bid,
+            ]),
+          );
+      }
+    } catch {
+      // Winner amounts are optional decoration; cards fall back to "Sold".
+    }
+  }
+
+  const liveCount = auctions.filter(
+    (a) => a.status === "live" || a.status === "ending_soon",
+  ).length;
+  const hasAuctions = auctions.length > 0;
 
   return (
     <main className="min-h-screen bg-canvas text-primary">
+      <AuctionRealtime label="auction list" />
       <section className="bg-tech-grid relative overflow-hidden border-b border-subtle">
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <p className="text-xs font-bold uppercase tracking-widest text-crimson">
@@ -31,14 +81,16 @@ export default async function AuctionsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary">
             Real-time bidding on reconditioned cars from Uttara showrooms —
-            with server-synced countdowns and verified bids. Auctions open
-            here as soon as the first one goes live.
+            with server-synced countdowns and verified bids.{" "}
+            {hasAuctions
+              ? "Every auction below is a real scheduled listing."
+              : "Auctions open here as soon as the first one goes live."}
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        {liveAuctions.length === 0 ? (
+        {!hasAuctions ? (
           <div className="rounded-lg border border-subtle bg-surface px-6 py-16 text-center">
             <span
               aria-hidden="true"
@@ -81,30 +133,52 @@ export default async function AuctionsPage() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-secondary tabular-nums">
-            {liveAuctions.length} live auction
-            {liveAuctions.length === 1 ? "" : "s"} running.
-          </p>
+          <>
+            <p className="text-sm text-secondary tabular-nums">
+              {auctions.length} auction{auctions.length === 1 ? "" : "s"} listed
+              {liveCount
+                ? ` · ${liveCount} live now`
+                : " · none live right now"}
+              .
+            </p>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {auctions.map((a) => (
+                <AuctionCard
+                  key={a.id}
+                  auction={a}
+                  photo={photoBySlug.get(a.vehicleSlug) ?? null}
+                  serverNow={serverNow}
+                  winningBid={winningBids.get(a.id)}
+                />
+              ))}
+            </div>
+          </>
         )}
 
-        {/* Planned rules — described as the plan, not as live features. */}
+        {/* Rules: labelled as planned only while nothing is running. */}
         <section
           aria-labelledby="how-auctions-work"
           className="mt-12 rounded-lg border border-subtle bg-surface p-6 sm:p-8"
         >
-          <p className="inline-flex rounded border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">
-            Planned — not live yet
-          </p>
+          {hasAuctions ? (
+            <p className="inline-flex rounded border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-300">
+              Live rules
+            </p>
+          ) : (
+            <p className="inline-flex rounded border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-300">
+              Planned — not live yet
+            </p>
+          )}
           <h2
             id="how-auctions-work"
             className="mt-4 text-xl font-extrabold sm:text-2xl"
           >
-            How live auctions will work
+            How live auctions work
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-            These are the rules the auction engine is being built to. They
-            describe the plan — none of them is running yet, because no
-            auction has opened.
+            {hasAuctions
+              ? "These are the rules the running auction engine enforces."
+              : "These are the rules the auction engine is being built to. They describe the plan — none of them is running yet, because no auction has opened."}
           </p>
           <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <li className="rounded-lg border border-subtle bg-canvas p-5">
@@ -112,7 +186,8 @@ export default async function AuctionsPage() {
               <p className="mt-1.5 text-sm leading-relaxed text-secondary">
                 Every bid is validated and recorded on the server, in Dhaka
                 time (Asia/Dhaka). The highest valid bid shown is the real
-                highest bid — never a placeholder.
+                highest bid — never a placeholder. Signed-in accounts only;
+                sellers and platform operators cannot bid on their own lots.
               </p>
             </li>
             <li className="rounded-lg border border-subtle bg-canvas p-5">
@@ -127,7 +202,8 @@ export default async function AuctionsPage() {
               <p className="mt-1.5 text-sm leading-relaxed text-secondary">
                 Countdowns are synced to the server clock, with live bid
                 counts and the current highest bid in BDT (South Asian
-                grouping, e.g. ৳ 42,50,000).
+                grouping, e.g. ৳ 42,50,000). Bidder identities are never
+                published — only amounts and times.
               </p>
             </li>
             <li className="rounded-lg border border-subtle bg-canvas p-5">

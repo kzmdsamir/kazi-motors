@@ -5,7 +5,7 @@ import {
   getCountsAsync,
   getPartsAsync,
   getFeaturedShowroomsAsync,
-  getLiveAuctions,
+  getAuctionsAsync,
   getRecentlyListedAsync,
   getTrendingVehiclesAsync,
 } from "@/lib/data";
@@ -26,7 +26,9 @@ export default async function Home() {
   const featuredShowrooms = await getFeaturedShowroomsAsync(6);
   const brands = [...new Set(trending.map(v => v.make))];
   const categories = [...new Set(trending.map(v => v.bodyType))];
-  const liveAuctions = getLiveAuctions();
+  const liveAuctions = (await getAuctionsAsync()).filter(
+    (a) => a.status === "live" || a.status === "ending_soon",
+  );
   const models = [...new Set(trending.map((v) => v.model))];
 
   const [announcement, hero] = await Promise.all([getAnnouncement(),getAnnouncement('hero')]);

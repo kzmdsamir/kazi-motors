@@ -1,4 +1,4 @@
-import { getPartsAsync, getVehiclesAsync } from "@/lib/data";
+import { getAuctionsAsync, getPartsAsync, getVehiclesAsync } from "@/lib/data";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
@@ -89,7 +89,14 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('km-theme'
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [parts, vehicles] = await Promise.all([getPartsAsync(), getVehiclesAsync()]);
+  const [parts, vehicles, auctions] = await Promise.all([
+    getPartsAsync(),
+    getVehiclesAsync(),
+    getAuctionsAsync(),
+  ]);
+  const liveAuctions = auctions.filter(
+    (a) => a.status === "live" || a.status === "ending_soon",
+  );
   return (
     <html
       lang="en"
@@ -141,7 +148,7 @@ export default async function RootLayout({
       </head>
       <body>
         <AuthLanding />
-        <SiteShell parts={parts} vehicles={vehicles}>{children}</SiteShell>
+        <SiteShell parts={parts} vehicles={vehicles} liveAuctions={liveAuctions}>{children}</SiteShell>
       </body>
     </html>
   );
