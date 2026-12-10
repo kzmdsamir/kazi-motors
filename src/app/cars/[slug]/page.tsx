@@ -50,7 +50,6 @@ export default async function CarDetailPage({
     { label: "Model", value: vehicle.model },
     { label: "Year", value: String(vehicle.year) },
     { label: "Reg Year", value: String(vehicle.regYear) },
-    { label: "Reg No", value: vehicle.regNo },
     { label: "Colour", value: vehicle.colour },
     { label: "Asking Price", value: formatBDT(vehicle.askingPrice) },
     {

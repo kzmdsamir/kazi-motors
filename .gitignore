@@ -21,3 +21,8 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# local audit/test artifacts
+.cache/
+*.tsbuildinfo
+next-env.d.ts

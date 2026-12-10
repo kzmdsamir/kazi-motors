@@ -1,10 +1,11 @@
+import { publicVehicle, publicShowroom } from "./public-data";
 import showroomsData from "../data/showrooms.json";
 import vehiclesData from "../data/vehicles.json";
 import type { Auction, Showroom, Vehicle, VehiclePhoto } from "./types";
 import { createClient as createSupabase } from "@supabase/supabase-js";
 
-export const showrooms: Showroom[] = showroomsData as Showroom[];
-export const vehicles: Vehicle[] = vehiclesData as Vehicle[];
+export const showrooms: Showroom[] = (showroomsData as Showroom[]).map(publicShowroom);
+export const vehicles: Vehicle[] = (vehiclesData as Vehicle[]).map(publicVehicle);
 
 export function getShowrooms(): Showroom[] {
   return [...showrooms];
@@ -94,16 +95,12 @@ type DbShowroomRow = {
   slug: string;
   name: string;
   sector: string;
-  address: string;
   type: string;
-  phone: string | null;
   rating_value: number | null;
   rating_count: number | null;
   hours: string | null;
   source: string | null;
-  notes: string | null;
-  // No `image` column exists in the showrooms table yet; images come
-  // from the local JSON (sheet Image column) via the fallback path.
+  // Image columns are provided by 0004; old deployments safely fall back.
   image?: string | null;
 };
 
@@ -115,7 +112,6 @@ type DbVehicleRow = {
   model: string;
   year: number;
   reg_year: number | null;
-  reg_no: string | null;
   colour: string | null;
   asking_price: number | null;
   mileage_km: number | null;
@@ -150,23 +146,22 @@ function supabasePublic() {
   return createSupabase(url, anonKey);
 }
 
+function imageSource(path: string): string {
+  return path.startsWith('/storage/v1/object/public/') && process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? new URL(path, process.env.NEXT_PUBLIC_SUPABASE_URL).href : path;
+}
+
 function mapShowroomRow(r: DbShowroomRow): Showroom {
   return {
     slug: r.slug,
     name: r.name,
     sector: r.sector,
-    // PRIVACY: the DB row's street address and phone number are NEVER
-    // copied into the public Showroom — they stay in the database only,
-    // exactly like the sheet columns never reach the public JSON.
-    address: undefined,
     type: r.type,
-    phone: null,
     ratingValue: r.rating_value,
     ratingCount: r.rating_count,
     hours: r.hours,
     source: r.source ?? "Google",
-    notes: r.notes,
-    image: r.image ?? "",
+    image: imageSource(r.image ?? ""),
     vehicleCount: 0,
     auctionCount: 0,
   };
@@ -180,7 +175,7 @@ function mapVehicleRow(
     .filter((img) => img.vehicle_id === r.id)
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((img) => ({
-      src: img.storage_path,
+      src: imageSource(img.storage_path),
       view: img.view,
       category:
         img.category === "interior" ? "interior" : ("exterior" as const),
@@ -194,7 +189,6 @@ function mapVehicleRow(
     model: r.model,
     year: r.year,
     regYear: r.reg_year ?? r.year,
-    regNo: r.reg_no ?? "",
     colour: r.colour ?? "",
     askingPrice: r.asking_price ?? 0,
     mileageKm: r.mileage_km,
@@ -212,7 +206,7 @@ function mapVehicleRow(
     status: "Available",
     listedDate: r.listed_date ?? "",
     highlights: r.highlights ?? [],
-    photos,
+    photos: photos.length ? photos : (getVehicleBySlug(r.slug)?.photos ?? []),
   };
 }
 
@@ -220,20 +214,20 @@ async function fetchVehiclesFromDb(): Promise<Vehicle[] | null> {
   const db = supabasePublic();
   if (!db) return null;
   const { data, error } = await db
-    .from("vehicles")
+    .from("public_vehicles")
     .select("*")
-    .eq("status", "published")
     .order("listed_date", { ascending: false });
   if (error || !data || data.length === 0) {
-    if (error) console.warn("[data] Supabase vehicles query failed, using local JSON:", error.message);
+    if (error) console.warn("[data] Vehicles unavailable; using local fallback");
     return null;
   }
   const ids = (data as DbVehicleRow[]).map((v) => v.id);
-  const { data: imgs } = await db
-    .from("vehicle_images")
+  const { data: imgs, error: imageError } = await db
+    .from("public_vehicle_images")
     .select("*")
     .in("vehicle_id", ids)
     .order("sort_order", { ascending: true });
+  if (imageError) return null;
   const rows = data as DbVehicleRow[];
   return rows.map((r) => mapVehicleRow(r, (imgs ?? []) as DbImageRow[]));
 }
@@ -242,12 +236,11 @@ async function fetchShowroomsFromDb(): Promise<Showroom[] | null> {
   const db = supabasePublic();
   if (!db) return null;
   const { data, error } = await db
-    .from("showrooms")
+    .from("public_showrooms")
     .select("*")
-    .in("status", ["listed", "verified"])
     .order("name", { ascending: true });
   if (error || !data || data.length === 0) {
-    if (error) console.warn("[data] Supabase showrooms query failed, using local JSON:", error.message);
+    if (error) console.warn("[data] Showrooms unavailable; using local fallback");
     return null;
   }
   return (data as DbShowroomRow[]).map(mapShowroomRow);
@@ -255,19 +248,18 @@ async function fetchShowroomsFromDb(): Promise<Showroom[] | null> {
 
 /** Supabase-first, local-JSON fallback. Never returns an empty list. */
 export async function getVehiclesAsync(): Promise<Vehicle[]> {
-  return (await fetchVehiclesFromDb()) ?? getVehicles();
+  try { return (await fetchVehiclesFromDb()) ?? getVehicles(); } catch { return getVehicles(); }
 }
 
 /** Supabase-first, local-JSON fallback. Never returns an empty list. */
 export async function getShowroomsAsync(): Promise<Showroom[]> {
-  const rows = (await fetchShowroomsFromDb()) ?? getShowrooms();
-  // Showroom photos come from the sheet-synced local JSON — the Supabase
-  // showrooms table has no `image` column yet, so DB rows carry "".
-  // Overlay the local image by slug so the detail hero can use it.
+  let rows: Showroom[];
+  try { rows = (await fetchShowroomsFromDb()) ?? getShowrooms(); } catch { rows = getShowrooms(); }
+  // DB images win; the JSON image remains a transitional fallback.
   const localImages = new Map(getShowrooms().map((s) => [s.slug, s.image]));
   return rows.map((s) => ({
     ...s,
-    image: localImages.get(s.slug) ?? s.image ?? "",
+    image: s.image || localImages.get(s.slug) || "",
   }));
 }
 
@@ -307,4 +299,23 @@ export async function getCountsAsync(): Promise<{
 }> {
   const [s, v] = await Promise.all([getShowroomsAsync(), getVehiclesAsync()]);
   return { showrooms: s.length, vehicles: v.length, auctions: 0, liveAuctions: 0 };
+}
+
+/** Backend catalogue foundation; typed source remains the mandatory fallback. */
+export async function getPartsAsync() {
+  const { PARTS, CATEGORIES, MODELS } = await import('../data/products');
+  const db = supabasePublic();
+  if (!db) return PARTS;
+  try {
+    const [parts, fits] = await Promise.all([
+      db.from('parts').select('id,category,en,bn').eq('active', true).order('id'),
+      db.from('part_fitments').select('part_id,model'),
+    ]);
+    if (parts.error || fits.error || !parts.data?.length || !fits.data?.length) return PARTS;
+    const result = parts.data.map(p => ({ id: String(p.id), category: p.category, en: String(p.en), bn: String(p.bn),
+      fits: fits.data!.filter(f => f.part_id === p.id).map(f => f.model),
+    }));
+    if (result.some(p => !CATEGORIES.some(c => c.id === p.category) || !p.fits.length || p.fits.some(m => !MODELS.includes(m)))) return PARTS;
+    return result as typeof PARTS;
+  } catch { return PARTS; }
 }

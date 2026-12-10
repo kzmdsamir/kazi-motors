@@ -1,1 +1,33 @@
-{"dependencies":{"@supabase/ssr":"^0.12.7","@supabase/supabase-js":"^2.120.0","next":"^15.5.0","react":"^19.1.0","react-dom":"^19.1.0"},"description":"KZ MOTORS — Bangladesh automotive marketplace (cars, 140 Uttara showrooms, live auctions) + Japanese reconditioned car parts shop. Next.js + TypeScript + Tailwind CSS.","devDependencies":{"@tailwindcss/postcss":"^4.1.0","@types/node":"^22.0.0","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","postcss":"^8.5.0","tailwindcss":"^4.1.0","typescript":"^5.9.0"},"name":"kazi-motors","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start","typecheck":"tsc --noEmit"},"version":"1.0.0"}
+{
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6"
+  },
+  "description": "KZ MOTORS — Bangladesh automotive marketplace (cars, 140 Uttara showrooms, live auctions) + Japanese reconditioned car parts shop. Next.js + TypeScript + Tailwind CSS.",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "name": "kazi-motors",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "version": "1.0.0"
+}
