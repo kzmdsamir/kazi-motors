@@ -61,13 +61,86 @@ export function getCounts(): {
   };
 }
 
+type DbAuctionRow = {
+  id: string;
+  vehicle_id: string;
+  status: "scheduled" | "live" | "ending_soon" | "sold" | "ended";
+  starting_price: number;
+  min_increment: number;
+  current_highest_bid: number | null;
+  bid_count: number;
+  starts_at: string;
+  ends_at: string;
+  vehicle_slug: string;
+  vehicle_make: string;
+  vehicle_model: string;
+  vehicle_year: number;
+  showroom_slug: string | null;
+  showroom_name: string | null;
+};
+
+function mapAuctionRow(r: DbAuctionRow): Auction {
+  return {
+    id: r.id,
+    slug: r.id,
+    vehicleId: r.vehicle_id,
+    vehicleSlug: r.vehicle_slug,
+    vehicleTitle: `${r.vehicle_year} ${r.vehicle_make} ${r.vehicle_model}`,
+    showroomSlug: r.showroom_slug,
+    showroomName: r.showroom_name,
+    status: r.status,
+    startsAt: r.starts_at,
+    endsAt: r.ends_at,
+    currentBid: r.current_highest_bid,
+    startingPrice: r.starting_price,
+    minIncrement: r.min_increment,
+    bidCount: r.bid_count,
+  };
+}
+
+async function fetchAuctionsFromDb(): Promise<Auction[] | null> {
+  const db = supabasePublic();
+  if (!db) return null;
+  const { data, error } = await db
+    .from("public_auctions")
+    .select("*")
+    .order("ends_at", { ascending: true });
+  if (error || !data) {
+    if (error) console.warn("[data] Auctions unavailable; using local fallback");
+    return null;
+  }
+  const rows = (data as DbAuctionRow[]).map(mapAuctionRow);
+  const rank = (a: Auction) =>
+    a.status === "live" || a.status === "ending_soon"
+      ? 0
+      : a.status === "scheduled"
+        ? 1
+        : 2;
+  return rows.sort((a, b) =>
+    rank(a) !== rank(b)
+      ? rank(a) - rank(b)
+      : rank(a) === 2
+        ? b.endsAt.localeCompare(a.endsAt)
+        : rank(a) === 0
+          ? a.endsAt.localeCompare(b.endsAt)
+          : a.startsAt.localeCompare(b.startsAt),
+  );
+}
+
 /**
- * No auctions exist yet — the marketplace has no auction data source.
- * Returns an empty array until a real auction feed is wired up.
- * Never return mock or invented auctions.
+ * Supabase-first auction list. The typed local catalogue holds no
+ * auctions (honest zero — never mock listings), so DB error or an
+ * unconfigured database both fall back to an empty list.
  */
-export function getLiveAuctions(): Auction[] {
-  return [];
+export async function getAuctionsAsync(): Promise<Auction[]> {
+  try { return (await fetchAuctionsFromDb()) ?? []; } catch { return []; }
+}
+
+export async function getAuctionByIdAsync(
+  id: string,
+): Promise<Auction | undefined> {
+  const all = await getAuctionsAsync();
+  return all.find((a) => a.id === id);
 }
 
 /**
@@ -303,8 +376,13 @@ export async function getCountsAsync(): Promise<{
   auctions: number;
   liveAuctions: number;
 }> {
-  const [s, v] = await Promise.all([getShowroomsAsync(), getVehiclesAsync()]);
-  return { showrooms: s.length, vehicles: v.length, auctions: 0, liveAuctions: 0 };
+  const [s, v, a] = await Promise.all([getShowroomsAsync(), getVehiclesAsync(), getAuctionsAsync()]);
+  return {
+    showrooms: s.length,
+    vehicles: v.length,
+    auctions: a.length,
+    liveAuctions: a.filter((x) => x.status === "live" || x.status === "ending_soon").length,
+  };
 }
 
 /** Backend catalogue foundation; typed source remains the mandatory fallback. */

@@ -17,7 +17,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedNext = searchParams.get("next") || "/admin";
-  const next = /^\/(?:admin|dashboard\/showroom)(?:[/?]|$)/.test(requestedNext) && !requestedNext.includes("\\") ? requestedNext : "/admin";
+  const next = /^\/(?:admin|dashboard\/showroom|auctions)(?:[/?]|$)/.test(requestedNext) && !requestedNext.includes("\\") ? requestedNext : "/admin";
   const errorParam = searchParams.get("error");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

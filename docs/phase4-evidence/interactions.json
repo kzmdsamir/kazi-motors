@@ -1,0 +1,24 @@
+[
+  {
+    "width": 390,
+    "theme": true,
+    "language": true,
+    "watchlist": true,
+    "compare": true,
+    "partsEnquiry": true,
+    "whatsapp": true,
+    "auctionsEmptyState": true,
+    "auctionsNoFabrication": true
+  },
+  {
+    "width": 1280,
+    "theme": true,
+    "language": true,
+    "watchlist": true,
+    "compare": true,
+    "partsEnquiry": true,
+    "whatsapp": true,
+    "auctionsEmptyState": true,
+    "auctionsNoFabrication": true
+  }
+]

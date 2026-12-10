@@ -66,12 +66,18 @@ export interface Vehicle {
 
 export interface Auction {
   id: string;
+  /** Public detail URL slug (the auction id). */
   slug: string;
   vehicleId: string;
-  status: "live" | "upcoming" | "ended" | "sold";
-  endsAt: string | null;
+  vehicleSlug: string;
+  vehicleTitle: string;
+  showroomSlug: string | null;
+  showroomName: string | null;
+  status: "scheduled" | "live" | "ending_soon" | "sold" | "ended";
+  startsAt: string;
+  endsAt: string;
   currentBid: number | null;
-  startingPrice: number | null;
-  noReserve: boolean;
+  startingPrice: number;
+  minIncrement: number;
   bidCount: number;
 }

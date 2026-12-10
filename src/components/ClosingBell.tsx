@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getLiveAuctions, getVehicles } from "@/lib/data";
 import { formatBDT } from "@/lib/format";
-import type { Auction, Vehicle } from "@/lib/types";
+import type { Auction } from "@/lib/types";
 
 const CLOSING_WINDOW_MS = 15 * 60 * 1000;
 
@@ -22,7 +21,6 @@ function formatCountdown(ms: number): string {
 
 interface ClosingAuction {
   auction: Auction;
-  vehicle: Vehicle;
   endsAt: number;
 }
 
@@ -31,7 +29,7 @@ interface ClosingAuction {
  * ends in under 15 minutes — with zero live auctions it never renders,
  * which is the honest state. (Skill §3B.)
  */
-export function ClosingBell() {
+export function ClosingBell({ auctions }: { auctions: Auction[] }) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -39,25 +37,19 @@ export function ClosingBell() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const vehicles = getVehicles();
-  const closing: ClosingAuction | undefined = getLiveAuctions()
+  const closing: ClosingAuction | undefined = auctions
     .flatMap((auction): ClosingAuction[] => {
-      if (!auction.endsAt) return [];
       const endsAt = new Date(auction.endsAt).getTime();
       if (Number.isNaN(endsAt)) return [];
-      const vehicle = vehicles.find(
-        (v) => v.id === auction.vehicleId || v.slug === auction.vehicleId,
-      );
-      if (!vehicle) return [];
-      return [{ auction, vehicle, endsAt }];
+      return [{ auction, endsAt }];
     })
     .filter(({ endsAt }) => endsAt > now && endsAt - now < CLOSING_WINDOW_MS)
     .sort((a, b) => a.endsAt - b.endsAt)[0];
 
   if (!closing) return null;
 
-  const { auction, vehicle, endsAt } = closing;
-  const title = `${vehicle.year} ${vehicle.make} ${vehicle.model}`;
+  const { auction, endsAt } = closing;
+  const title = auction.vehicleTitle;
   const bid = auction.currentBid ?? auction.startingPrice;
 
   return (
