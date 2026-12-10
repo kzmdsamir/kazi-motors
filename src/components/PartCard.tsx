@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { Part } from "@/data/products";
 import { categoryById } from "@/data/products";
@@ -90,6 +91,7 @@ export function PartCard({ part }: { part: Part }) {
           </button>
         </div>
       </div>
-    </article>
+    <Link className="mx-4 mb-4 text-sm text-red-500 underline" href={`/enquire/part/${encodeURIComponent(part.id)}`}>Send private enquiry / যোগাযোগ</Link>
+</article>
   );
 }

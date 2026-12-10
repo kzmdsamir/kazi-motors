@@ -1,4 +1,8 @@
 "use client";
+import { VehiclesContext } from "@/context/VehiclesContext";
+import type { Vehicle } from "@/lib/types";
+import { PartsContext } from "@/context/PartsContext";
+import type { Part } from "@/data/products";
 
 import { useState, type ReactNode } from "react";
 import { AppProvider } from "@/context/AppContext";
@@ -10,10 +14,10 @@ import { CompareDrawer } from "@/components/CompareDrawer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Toast } from "@/components/Toast";
 
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, parts, vehicles }: { children: ReactNode; parts: Part[]; vehicles: Vehicle[] }) {
   const [cartOpen, setCartOpen] = useState(false);
   return (
-    <AppProvider>
+    <VehiclesContext.Provider value={vehicles}><PartsContext.Provider value={parts}><AppProvider>
       <Header onOpenCart={() => setCartOpen(true)} />
       <ClosingBell />
       <main>{children}</main>
@@ -22,6 +26,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <CompareDrawer />
       <WhatsAppFloat hidden={cartOpen} />
       <Toast />
-    </AppProvider>
+    </AppProvider></PartsContext.Provider></VehiclesContext.Provider>
   );
 }

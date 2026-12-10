@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { partById } from "@/data/products";
+import { useParts } from "@/context/PartsContext";
 import { useCart, useLanguage, useToast } from "@/context/AppContext";
 import { partsEnquiryLink } from "@/lib/whatsapp";
 
@@ -21,6 +21,8 @@ export function CartDrawer({
   open: boolean;
   onClose: () => void;
 }) {
+  const parts = useParts();
+  const partById = (id: string) => parts.find(p => p.id === id);
   const { t, lang } = useLanguage();
   const { items, requests, setQty, removePart, removeRequest, clear } = useCart();
   const { showToast } = useToast();

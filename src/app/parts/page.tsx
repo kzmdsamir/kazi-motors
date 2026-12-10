@@ -1,3 +1,4 @@
+import { InquiryForm } from "@/components/inquiries/InquiryForm";
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Catalog } from "@/components/Catalog";
@@ -22,6 +23,7 @@ export default function PartsPage() {
       <Hero />
       <Catalog />
       <ChassisFinder />
+      <div className="mx-auto max-w-3xl px-4"><InquiryForm kind="general" label="Parts enquiry / যন্ত্রাংশের অনুরোধ"/></div>
       <HowToOrder />
       <Dholaikhal />
       <WhyUs />

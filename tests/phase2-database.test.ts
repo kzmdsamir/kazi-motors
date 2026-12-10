@@ -1,0 +1,55 @@
+import {it,expect} from 'vitest';
+import {PGlite} from '@electric-sql/pglite';
+import fs from 'node:fs';
+it('Phase 2 admin CRUD, privacy, optimistic locks, inquiries, outbox and role isolation',async()=>{
+ const db=new PGlite();const admin='10000000-0000-4000-8000-000000000001',buyer='10000000-0000-4000-8000-000000000002';
+ try{
+ await db.exec(`create role anon;create role authenticated;create role service_role;
+ create schema auth;create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb);
+ create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+ create function auth.role() returns text language sql stable as $$select current_setting('request.jwt.claim.role',true)$$;
+ grant usage on schema auth to anon,authenticated,service_role;grant execute on all functions in schema auth to anon,authenticated,service_role;
+ create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
+ create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;
+ alter default privileges in schema public grant all on tables to anon,authenticated;
+ alter default privileges in schema public grant execute on functions to anon,authenticated;
+ create publication supabase_realtime;`);
+ for(const name of ['0001_init','0002_auctions','0003_rls','0004_backend_foundations','0005_admin_inquiries']){await db.exec(fs.readFileSync(`supabase/migrations/${name}.sql`,'utf8').replace('create extension if not exists "pgcrypto";',''));}
+ await db.exec(fs.readFileSync('supabase/seed.sql','utf8'));
+ await db.exec(`insert into auth.users(id,email) values('${admin}','admin@fixture.invalid'),('${buyer}','buyer@fixture.invalid');update public.profiles set role='Super Administrator' where id='${admin}';set role authenticated;select set_config('request.jwt.claim.sub','${admin}',false);select set_config('request.jwt.claim.role','authenticated',false);`);
+ const profileVersion=(await db.query<{v:string}>('select updated_at::text v from public.profiles where id=$1',[buyer])).rows[0].v;
+ await db.query('select public.admin_update_user($1,$2,$3,$4)',[buyer,'Buyer',true,profileVersion]);
+ expect((await db.query<{suspended:boolean}>('select suspended from public.profiles where id=$1',[buyer])).rows[0].suspended).toBe(true);
+ const selfVersion=(await db.query<{v:string}>('select updated_at::text v from public.profiles where id=$1',[admin])).rows[0].v;
+ await expect(db.query('select public.admin_update_user($1,$2,$3,$4)',[admin,'Buyer',false,selfVersion])).rejects.toThrow('forbidden');
+ const content={slug:'test-private-local-only',make:'Toyota',model:'Test',year:2000,status:'draft'};
+ const saved=await db.query<{id:string}>('select public.admin_save_content($1,$2,$3,$4) id',['vehicles',null,null,JSON.stringify(content)]);const id=saved.rows[0].id;
+ const current=await db.query<{version:string}>('select updated_at::text version from public.vehicles where id=$1',[id]);
+ await db.query('select public.admin_save_content($1,$2,$3,$4)',['vehicles',id,current.rows[0].version,JSON.stringify({status:'published'})]);
+ expect((await db.query('select * from public.public_vehicles where id=$1',[id])).rows).toHaveLength(1);
+ await expect(db.query('select public.admin_save_content($1,$2,$3,$4)',['vehicles',id,'2000-01-01',JSON.stringify({status:'sold'})])).rejects.toThrow('conflict');
+ await expect(db.query('select public.admin_save_content($1,$2,$3,$4)',['vehicles',id,null,JSON.stringify({reg_no:'must-not-be-accepted'})])).rejects.toThrow('unknown field');
+ const v=(await db.query<{v:string}>('select updated_at::text v from public.vehicles where id=$1',[id])).rows[0].v;
+ await db.query('select public.admin_archive_content($1,$2,$3)',['vehicles',id,v]);expect((await db.query('select * from public.public_vehicles where id=$1',[id])).rows).toHaveLength(0);expect((await db.query('select id from public.vehicles where id=$1',[id])).rows).toHaveLength(1);
+ await db.query('select public.admin_save_content($1,$2,$3,$4)',['parts',null,null,JSON.stringify({id:'test-local-part',category:'engine',en:'Test part',bn:'যন্ত্রাংশ',fits:['Axio'],active:true})]);
+ expect((await db.query("select * from public.part_fitments where part_id='test-local-part' and active")).rows).toHaveLength(1);
+ const cols=(await db.query<{column_name:string}>("select column_name from information_schema.columns where table_name='public_showrooms'")).rows.map(r=>r.column_name);for(const x of ['source','phone','address'])expect(cols).not.toContain(x);
+ await db.exec(`select set_config('request.jwt.claim.sub','${buyer}',false)`);
+ await expect(db.query('select public.admin_save_content($1,$2,$3,$4)',['vehicles',null,null,JSON.stringify(content)])).rejects.toThrow('forbidden');
+ await expect(db.query('select * from public.inquiries')).resolves.toMatchObject({rows:[]});
+ await db.exec(`reset role;set role service_role;select set_config('request.jwt.claim.sub','',false);select set_config('request.jwt.claim.role','service_role',false);`);
+ const submit=()=>db.query<{id:string}>('select public.submit_inquiry($1,$2,$3,$4,$5,$6,$7,$8) id',['20000000-0000-4000-8000-000000000001','vehicle','2003-toyota-succeed','Local test buyer','8801700000000','Local-only inquiry test.','a'.repeat(64),'b'.repeat(64)]);
+ const first=await submit(),again=await submit();expect(first.rows[0].id).toBe(again.rows[0].id);
+ const claim=await db.query<{id:string;lease_token:string}>('select * from public.claim_inquiry_deliveries(5)');expect(claim.rows).toHaveLength(1);expect((await db.query('select * from public.claim_inquiry_deliveries(5)')).rows).toHaveLength(0);
+ await db.query('select public.finish_inquiry_delivery($1,$2,$3)',[claim.rows[0].id,claim.rows[0].lease_token,false]);
+ await expect(db.query('select public.finish_inquiry_delivery($1,$2,$3)',[claim.rows[0].id,claim.rows[0].lease_token,true])).rejects.toThrow('lease lost');
+ for(let i=2;i<=3;i++)await db.query('select public.submit_inquiry($1,$2,$3,$4,$5,$6,$7,$8)',[`20000000-0000-4000-8000-00000000000${i}`,'general','','Local test buyer','8801700000000','Local-only inquiry test.','a'.repeat(64),'b'.repeat(64)]);
+ await expect(db.query('select public.submit_inquiry($1,$2,$3,$4,$5,$6,$7,$8)',['20000000-0000-4000-8000-000000000004','general','','Local test buyer','8801700000000','Local-only inquiry test.','a'.repeat(64),'b'.repeat(64)])).rejects.toThrow('rate limited');
+ await db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${admin}',false);`);
+ const iv=(await db.query<{v:string}>('select updated_at::text v from public.inquiries where id=$1',[first.rows[0].id])).rows[0].v;
+ await db.query('select public.admin_inquiry_status($1,$2,$3)',[first.rows[0].id,'contacted',iv]);
+ expect((await db.query<{workflow_status:string}>('select workflow_status from public.inquiries where id=$1',[first.rows[0].id])).rows[0].workflow_status).toBe('contacted');
+ await expect(db.query('delete from public.vehicles where id=$1',[id])).rejects.toThrow();
+ await db.exec(`reset role;set role anon;`);await expect(db.query('select * from public.inquiries')).rejects.toThrow();await expect(db.query('select * from public.inquiry_delivery_outbox')).rejects.toThrow();
+ }finally{await db.close();}
+},30000);

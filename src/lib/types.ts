@@ -14,7 +14,6 @@ export interface Showroom {
   ratingValue: number | null;
   ratingCount: number | null;
   hours: string | null;
-  source: string;
   /**
    * Direct image URL resolved from the sheet's Image column by
    * scripts/sync-sheets.mjs (a Maps link is resolved to its embedded lh3
@@ -40,17 +39,19 @@ export interface Vehicle {
   make: string;
   model: string;
   year: number;
-  regYear: number;
+  regYear: number | null;
   colour: string;
-  askingPrice: number;
+  askingPrice: number | null;
   mileageKm: number | null;
-  engineCc: number;
+  engineCc: number | null;
   fuel: string;
   fuelDetail: string;
   papers: string;
   taxTokenExpired: boolean;
+  taxTokenValidTo?: string | null;
+  cngValidTo?: string | null;
   fitnessValidTo: string | null;
-  condition: "Used";
+  condition: "Used" | "Reconditioned" | "Brand New";
   transmission: string | null;
   bodyType: string;
   location: string;

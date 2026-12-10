@@ -6,9 +6,9 @@ function pick<T>(row: object, keys: readonly string[]): T {
   return Object.fromEntries(keys.map(key => [key, source[key]])) as T;
 }
 const vehicleKeys = ['id','slug','make','model','year','regYear','colour','askingPrice',
-  'mileageKm','engineCc','fuel','fuelDetail','papers','taxTokenExpired','fitnessValidTo',
+  'mileageKm','engineCc','fuel','fuelDetail','papers','taxTokenExpired','taxTokenValidTo','cngValidTo','fitnessValidTo',
   'condition','transmission','bodyType','location','seller','status','listedDate','highlights'] as const;
-const showroomKeys = ['slug','name','sector','type','ratingValue','ratingCount','hours','source',
+const showroomKeys = ['slug','name','sector','type','ratingValue','ratingCount','hours',
   'image','vehicleCount','auctionCount'] as const;
 export function publicVehicle(row: Vehicle): Vehicle {
   return { ...pick<Vehicle>(row, vehicleKeys), photos: row.photos.map(photo =>

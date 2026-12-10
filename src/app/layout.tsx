@@ -1,3 +1,4 @@
+import { getPartsAsync, getVehiclesAsync } from "@/lib/data";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
@@ -85,9 +86,10 @@ export const metadata: Metadata = {
  */
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('km-theme');if(t!=='light'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [parts, vehicles] = await Promise.all([getPartsAsync(), getVehiclesAsync()]);
   return (
     <html
       lang="en"
@@ -139,7 +141,7 @@ export default function RootLayout({
       </head>
       <body>
         <AuthLanding />
-        <SiteShell>{children}</SiteShell>
+        <SiteShell parts={parts} vehicles={vehicles}>{children}</SiteShell>
       </body>
     </html>
   );

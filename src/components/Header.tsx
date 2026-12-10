@@ -4,10 +4,8 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart, useLanguage, useTheme } from "@/context/AppContext";
-import { SELL_YOUR_CAR_MESSAGE } from "@/lib/config/contact";
 import { useWatchlistCount } from "@/lib/watchlist";
 import { LogoMark } from "@/components/Logo";
-import { waLink } from "@/lib/whatsapp";
 
 function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -55,7 +53,6 @@ function MoonIcon() {
 
 /** Brand badge — the original tachometer logo (src/components/Logo.tsx). */
 
-const SELL_MESSAGE = SELL_YOUR_CAR_MESSAGE;
 
 export function Header({ onOpenCart }: { onOpenCart: () => void }) {
   const { lang, setLang, t } = useLanguage();
@@ -228,7 +225,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
             ))}
           </div>
           <a
-            href={waLink(SELL_MESSAGE)}
+            href="/sell-your-car"
             target="_blank"
             rel="noopener noreferrer"
             className="my-1.5 shrink-0 rounded-full bg-crimson px-4 py-1.5 text-xs font-extrabold tracking-wide text-white shadow-sm transition hover:bg-crimson-hover sm:text-[13px]"

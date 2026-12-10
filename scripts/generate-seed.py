@@ -66,7 +66,7 @@ def main():
             "rating_value, rating_count, hours, source, notes, status) values ("
             f"{esc(s['slug'])}, {esc(s['name'])}, {esc(s['sector'])}, {esc('')}, "
             f"{esc(s['type'])}, {esc(None)}, {num(s['ratingValue'])}, {num(s['ratingCount'])}, "
-            f"{esc(s['hours'])}, {esc(s['source'])}, {esc(None)}, 'listed') "
+            f"{esc(s['hours'])}, {esc(None)}, {esc(None)}, 'listed') "
             "on conflict (slug) do nothing;"
         )
     lines += ["", "-- 2 house-stock vehicles (KZ Motors, showroom_id NULL)."]

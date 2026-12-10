@@ -7,7 +7,6 @@
     "ratingValue": 2,
     "ratingCount": 5,
     "hours": "10 AM-10 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -20,7 +19,6 @@
     "ratingValue": 1,
     "ratingCount": 1,
     "hours": "9 AM-5 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -33,7 +31,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -46,7 +43,6 @@
     "ratingValue": 4.4,
     "ratingCount": 17,
     "hours": "Mon-Tue, Thu-Sun 9 AM-7:30 PM",
-    "source": "Vymaps / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -59,7 +55,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "10 AM-8 PM, Fri closed",
-    "source": "akijarra.com (checked live 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -72,7 +67,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -85,7 +79,6 @@
     "ratingValue": 0,
     "ratingCount": 0,
     "hours": "9 AM-10:15 PM daily",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -98,7 +91,6 @@
     "ratingValue": 4.7,
     "ratingCount": 72,
     "hours": "Mon-Sun 9 AM-10 PM",
-    "source": "amcoautomobile.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -111,7 +103,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "10 AM-10 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -124,7 +115,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "24 hours Mon-Thu, Sat-Sun; Fri closed (as listed)",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -137,7 +127,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autos1000",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -150,7 +139,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Sun 10 AM-10 PM",
-    "source": "Moumachi / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -163,7 +151,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -176,7 +163,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -189,7 +175,6 @@
     "ratingValue": 4.6,
     "ratingCount": 7,
     "hours": "9 AM-9 PM daily (AlwaysDial: 10 AM-6 PM)",
-    "source": "Google / AlwaysDial",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -202,7 +187,6 @@
     "ratingValue": 4.8,
     "ratingCount": 10,
     "hours": "Mon, Wed-Sun 9 AM-9 PM; Tue 9 AM-9:30 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -215,7 +199,6 @@
     "ratingValue": 4,
     "ratingCount": 5,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -228,7 +211,6 @@
     "ratingValue": 4.4,
     "ratingCount": 14,
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-7:30 PM, Fri closed; Moumachi differs",
-    "source": "Google / Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -241,7 +223,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Conflicts on own site",
-    "source": "bdcarpoint.uttarainfotech.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -254,7 +235,6 @@
     "ratingValue": 4.7,
     "ratingCount": 14,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -267,7 +247,6 @@
     "ratingValue": 4.8,
     "ratingCount": 6,
     "hours": "9 AM-10:30 PM daily",
-    "source": "Google / Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -280,7 +259,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -293,7 +271,6 @@
     "ratingValue": 5,
     "ratingCount": 4,
     "hours": "Mon-Sun 10 AM-8 PM (Google); Moumachi: 10 AM-10 PM",
-    "source": "byduttara.com (checked live 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -306,7 +283,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Mon-Thu 10 AM-9:30 PM, Fri 2:30-9:30 PM, Sat-Sun 10 AM-9:30 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -319,7 +295,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "cargurubd.com / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -332,7 +307,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Kagoz / carhousebd.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -345,7 +319,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autos1000",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -358,7 +331,6 @@
     "ratingValue": 4.9,
     "ratingCount": 59,
     "hours": "Mon-Thu, Sat-Sun 11:30 AM-9 PM; Fri 4-9 PM",
-    "source": "carmodsbd.com / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -371,7 +343,6 @@
     "ratingValue": 4.8,
     "ratingCount": 5,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -384,7 +355,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autos1000 / Bikroy",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -397,7 +367,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -410,7 +379,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -423,7 +391,6 @@
     "ratingValue": 4.1,
     "ratingCount": 13,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -436,7 +403,6 @@
     "ratingValue": 4.8,
     "ratingCount": 106,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -449,7 +415,6 @@
     "ratingValue": 3.5,
     "ratingCount": 4,
     "hours": "Google: Mon-Thu & Sat-Sun 9 AM-8 PM, Fri 8-11 AM",
-    "source": "Autoyas / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -462,7 +427,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Sun 9 AM-8 PM",
-    "source": "Autoyas / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -475,7 +439,6 @@
     "ratingValue": 5,
     "ratingCount": 5,
     "hours": "Mon-Sun 9 AM-9 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -488,7 +451,6 @@
     "ratingValue": 4.1,
     "ratingCount": 16,
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -501,7 +463,6 @@
     "ratingValue": 5,
     "ratingCount": 4,
     "hours": "Mon-Sun 9 AM-10 PM",
-    "source": "diabaricars.com / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -514,7 +475,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -527,7 +487,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -540,7 +499,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -553,7 +511,6 @@
     "ratingValue": 4.9,
     "ratingCount": 10,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -566,7 +523,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -579,7 +535,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Google: Mon-Thu & Sat-Sun 10:30 AM-9 PM, Fri 3-9:30 PM",
-    "source": "Google / Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -592,7 +547,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -605,7 +559,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Closed, Opens 11:59 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -618,7 +571,6 @@
     "ratingValue": 4.9,
     "ratingCount": 7,
     "hours": null,
-    "source": "Google / LinkedIn",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -631,7 +583,6 @@
     "ratingValue": 4.5,
     "ratingCount": 38,
     "hours": null,
-    "source": "Vymaps",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -644,7 +595,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autos1000 (listed under 'Masud Rana')",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -657,7 +607,6 @@
     "ratingValue": 4.5,
     "ratingCount": 8,
     "hours": "Mon-Sun 9 AM-10 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -670,7 +619,6 @@
     "ratingValue": 5,
     "ratingCount": 3,
     "hours": "Mon-Sun 9 AM-10 PM (Google); Moumachi: Mon-Sat 10 AM-9 PM, Sun closed",
-    "source": "Bikroy / Moumachi / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -683,7 +631,6 @@
     "ratingValue": 4.6,
     "ratingCount": 68,
     "hours": "Mon, Wed-Sun 10 AM-11 PM; Tue closed",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -696,7 +643,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Closes 10 pm, Opens 12 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -709,7 +655,6 @@
     "ratingValue": 4.6,
     "ratingCount": 15,
     "hours": "10 AM-10 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -722,7 +667,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "9 AM-9 PM daily",
-    "source": "Google / AlwaysDial",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -735,7 +679,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Open 24 hours (Google)",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -748,7 +691,6 @@
     "ratingValue": 5,
     "ratingCount": 13,
     "hours": "Closed, Opens 9:30 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -761,7 +703,6 @@
     "ratingValue": 4.5,
     "ratingCount": 4,
     "hours": "Mon-Sun 9 AM-10 PM",
-    "source": "Google / Autos1000",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -774,7 +715,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -787,7 +727,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -800,7 +739,6 @@
     "ratingValue": 4.8,
     "ratingCount": 56,
     "hours": "9 AM-6 PM daily",
-    "source": "hyundai-bd.com (checked live 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -813,7 +751,6 @@
     "ratingValue": 4.7,
     "ratingCount": 52,
     "hours": null,
-    "source": "hyundai-bd.com (checked live 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -826,7 +763,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -839,7 +775,6 @@
     "ratingValue": 4.6,
     "ratingCount": 12,
     "hours": "Mon-Thu, Sat-Sun 10 AM-10 PM; Fri 10 AM-9 PM",
-    "source": "Google / Cleaners10",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -852,7 +787,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -865,7 +799,6 @@
     "ratingValue": 3.6,
     "ratingCount": 11,
     "hours": "Google: Mon-Sun 9 AM-9 PM; Moumachi: Mon-Sat 10 AM-9 PM, Sun closed",
-    "source": "Google / Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -878,7 +811,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -891,7 +823,6 @@
     "ratingValue": 3.7,
     "ratingCount": 3,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -904,7 +835,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Mon-Sun 11 AM-8 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -917,7 +847,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -930,7 +859,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas / Bikroy",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -943,7 +871,6 @@
     "ratingValue": 4.5,
     "ratingCount": 291,
     "hours": "Closed, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -956,7 +883,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon & Wed-Sun 9 AM-11 PM",
-    "source": "Autoyas / Garirbazar",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -969,7 +895,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -982,7 +907,6 @@
     "ratingValue": 4.1,
     "ratingCount": 11,
     "hours": "Closes 8 PM",
-    "source": "Bikroy",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -995,7 +919,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Sat 10 AM-10 PM, Sun closed",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1008,7 +931,6 @@
     "ratingValue": 5,
     "ratingCount": 3,
     "hours": null,
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1021,7 +943,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1034,7 +955,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Sun 9 AM-10 PM",
-    "source": "Autos1000 / Autoyas / Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1047,7 +967,6 @@
     "ratingValue": 4,
     "ratingCount": 27,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1060,7 +979,6 @@
     "ratingValue": 4.9,
     "ratingCount": 32,
     "hours": "10 AM-9 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1073,7 +991,6 @@
     "ratingValue": 4.5,
     "ratingCount": 10,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1086,7 +1003,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Mon-Sun 9 AM-9 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1099,7 +1015,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1112,7 +1027,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1125,7 +1039,6 @@
     "ratingValue": 4.4,
     "ratingCount": 11,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1138,7 +1051,6 @@
     "ratingValue": 4.4,
     "ratingCount": 30,
     "hours": "Google: Mon-Sun 7 AM-10 PM; Bikroy: closes 9 PM",
-    "source": "Google / Bikroy",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1151,7 +1063,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Google: open 24 hours; Moumachi: Mon-Sat 10 AM-11 PM, Sun closed",
-    "source": "Moumachi / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1164,7 +1075,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1177,7 +1087,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Thu & Sat-Sun 10 AM-11 PM, Fri closed",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1190,7 +1099,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Sat-Thu 10 AM-8 PM (own site, checked live)",
-    "source": "motobenz.com (checked live 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1203,7 +1111,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "9 AM-9 PM daily",
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1216,7 +1123,6 @@
     "ratingValue": 3.7,
     "ratingCount": 3,
     "hours": "Mon-Thu, Sat-Sun 9:30 AM-6:30 PM; Fri closed",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1229,7 +1135,6 @@
     "ratingValue": 3.9,
     "ratingCount": 22,
     "hours": "Mon-Sun 10 AM-8 PM",
-    "source": "Autos1000 / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1242,7 +1147,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1255,7 +1159,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Mon-Sun 10 AM-11 PM (Moumachi) / 9 AM-8:30 PM (Google)",
-    "source": "Moumachi / nhbautomobilesbd.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1268,7 +1171,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Vymaps",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1281,7 +1183,6 @@
     "ratingValue": 4.6,
     "ratingCount": 38,
     "hours": "Mon-Thu, Sat-Sun 9 AM-5:30 PM; Fri closed",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1294,7 +1195,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Dhaka Bank showroom list",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1307,7 +1207,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Thu, Sat-Sun 9 AM-5 PM; Fri closed",
-    "source": "northernmotorsbd.com / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1320,7 +1219,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Closes 10 pm, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1333,7 +1231,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "otonest.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1346,7 +1243,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Open 24 hours (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1359,7 +1255,6 @@
     "ratingValue": 4.8,
     "ratingCount": 17,
     "hours": "11 AM-9 PM daily",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1372,7 +1267,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-9 PM, Fri closed; Moumachi: Mon-Sun 10 AM-10 PM",
-    "source": "Moumachi / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1385,7 +1279,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1398,7 +1291,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "9:30-11:30 AM daily (as listed; likely incomplete)",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1411,7 +1303,6 @@
     "ratingValue": 4.6,
     "ratingCount": 167,
     "hours": null,
-    "source": "sislamcars.com.bd / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1424,7 +1315,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "sanohabd.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1437,7 +1327,6 @@
     "ratingValue": 4.1,
     "ratingCount": 42,
     "hours": "Mon-Thu, Sat-Sun 10 AM-9 PM; Fri closed",
-    "source": "Google / Dhaka Bank",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1450,7 +1339,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1463,7 +1351,6 @@
     "ratingValue": 5,
     "ratingCount": 4,
     "hours": "10 AM-10 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1476,7 +1363,6 @@
     "ratingValue": 3.4,
     "ratingCount": 66,
     "hours": "9:30 AM-9:30 PM daily",
-    "source": "Google / Autoyas / Bikroy",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1489,7 +1375,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Tue & Thu-Sun 10 AM-9 PM, Wed closed",
-    "source": "Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1502,7 +1387,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Closes 10 pm, Opens 9 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1515,7 +1399,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Open 24 hours (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1528,7 +1411,6 @@
     "ratingValue": 4.3,
     "ratingCount": 13,
     "hours": "9 AM-9 PM daily",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1541,7 +1423,6 @@
     "ratingValue": 5,
     "ratingCount": 1,
     "hours": "Google: Mon-Thu & Sat-Sun 10 AM-8:30 PM, Fri closed; AlwaysDial: Mon-Sun 9 AM-9 PM",
-    "source": "Google / AlwaysDial",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1554,7 +1435,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1567,7 +1447,6 @@
     "ratingValue": 4.3,
     "ratingCount": 16,
     "hours": "Mon-Thu, Sat-Sun 9:30 AM-6:30 PM; Fri closed",
-    "source": "Google / bdyellowpages",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1580,7 +1459,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1593,7 +1471,6 @@
     "ratingValue": 4,
     "ratingCount": 20,
     "hours": "Closed, Opens 9:30 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1606,7 +1483,6 @@
     "ratingValue": 5,
     "ratingCount": 3,
     "hours": "Mon-Sun 10 AM-9 PM",
-    "source": "syedtradingbd.com / Google Maps (live, 29 Nov 2026)",
     "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6Zi_FyvY2PIsGVbOhs9tcL6mgy-dsCWvJQLwbf__IFYbykyv6I6EA82wTJKeYQsq6cYjRo2lwlql9Z65nOBkHmwFukj9QMkqvKz_iT_rgx0cI6tKccu51K-_m25_d5OI1JDYTin7bxC5=w1600",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1619,7 +1495,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": "Closed, Opens 11 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1632,7 +1507,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "9 AM-11 PM (avoid prayer time)",
-    "source": "uniquecarbd.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1645,7 +1519,6 @@
     "ratingValue": 1,
     "ratingCount": 1,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1658,7 +1531,6 @@
     "ratingValue": 5,
     "ratingCount": 2,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1671,7 +1543,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1684,7 +1555,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Autos1000",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1697,7 +1567,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Sun 10 AM-9 PM",
-    "source": "Bikroy / Moumachi",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1710,7 +1579,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": "Mon-Thu 9 AM-10 PM, Fri closed, Sat closed, Sun 9 AM-10 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1723,7 +1591,6 @@
     "ratingValue": 4.5,
     "ratingCount": 2,
     "hours": "Mon-Sun 10 AM-10 PM",
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1736,7 +1603,6 @@
     "ratingValue": 3.8,
     "ratingCount": 97,
     "hours": "8 AM-10 PM daily",
-    "source": "Google / Autoyas",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1749,7 +1615,6 @@
     "ratingValue": 4.3,
     "ratingCount": 6,
     "hours": "Autoyas: 9 AM-10 PM daily (Google: open 24 hours)",
-    "source": "uttaracarsalepoint.com / Autoyas / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1762,7 +1627,6 @@
     "ratingValue": 3.3,
     "ratingCount": 20,
     "hours": "10 AM-8 PM daily",
-    "source": "japanesecartrade.com / Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1775,7 +1639,6 @@
     "ratingValue": 3.5,
     "ratingCount": 2,
     "hours": null,
-    "source": "Google",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1788,7 +1651,6 @@
     "ratingValue": 5,
     "ratingCount": 7,
     "hours": "Closed, Opens 10 am Mon (as shown Sun 29 Nov 2026)",
-    "source": "Google Maps (live, 29 Nov 2026)",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1801,7 +1663,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "japanesecartrade.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0
@@ -1814,7 +1675,6 @@
     "ratingValue": null,
     "ratingCount": null,
     "hours": null,
-    "source": "Dhaka Bank showroom list / zantrik.com",
     "image": "",
     "vehicleCount": 0,
     "auctionCount": 0

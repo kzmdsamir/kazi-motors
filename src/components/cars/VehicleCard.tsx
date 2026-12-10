@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Vehicle } from "@/lib/types";
-import { formatBDT } from "@/lib/format";
+import { formatCC, formatBDT } from "@/lib/format";
 import { vehicleInquiryLink } from "@/lib/whatsapp";
 import { toggleCompare, useCompareIds } from "@/lib/compare";
 import { toggleWatchlist, useWatchlistIds } from "@/lib/watchlist";
@@ -85,7 +85,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
 
           {/* Bottom-left HUD pill */}
           <span className="absolute bottom-3 left-3 rounded bg-[rgba(11,13,16,0.85)] px-2.5 py-1.5 text-[13px] font-bold text-[#F8FAFC] tabular-nums backdrop-blur-md">
-            {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{vehicle.engineCc} CC ·{" "}
+            {formatBDT(vehicle.askingPrice)}&nbsp;|&nbsp;{formatCC(vehicle.engineCc)} ·{" "}
             {vehicle.fuel}
           </span>
         </div>
@@ -125,7 +125,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         {/* Inline badges */}
         <div className="mt-2 flex flex-wrap gap-1.5">
           <span className="rounded bg-[#EA580C] px-2 py-0.5 text-[11px] font-extrabold text-white">
-            {vehicle.engineCc} CC
+            {formatCC(vehicle.engineCc)}
           </span>
           <span className="rounded border border-[#E5E7EB] bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-bold text-[#4B5563] dark:border-[#262B35] dark:bg-[#1C2028] dark:text-[#9CA3AF]">
             {vehicle.fuel}
@@ -137,7 +137,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
 
         {/* 2-line spec summary */}
         <p className="mt-2 text-[13px] leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-          {vehicle.colour} · Reg {vehicle.regYear} · {vehicle.location}
+          {vehicle.colour} · Reg {vehicle.regYear ?? 'Not stated'} · {vehicle.location}
         </p>
         <p
           className={`mt-0.5 text-[13px] leading-relaxed ${

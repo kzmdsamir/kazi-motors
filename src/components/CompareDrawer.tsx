@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { getVehicles } from "@/lib/data";
-import { formatBDT } from "@/lib/format";
+import { useVehicles } from "@/context/VehiclesContext";
+import { formatCC, formatBDT } from "@/lib/format";
 import {
   MAX_COMPARE,
   clearCompare,
@@ -20,12 +20,13 @@ import {
  * the WhatsApp float — the float hides itself while compare is open.
  */
 export function CompareDrawer() {
+  const allVehicles = useVehicles();
   const ids = useCompareIds();
   const [expanded, setExpanded] = useState(false);
 
   if (ids.length === 0) return null;
 
-  const vehicles = getVehicles().filter((vehicle) =>
+  const vehicles = allVehicles.filter((vehicle) =>
     ids.includes(vehicle.slug),
   );
   if (vehicles.length === 0) return null;
@@ -37,7 +38,7 @@ export function CompareDrawer() {
     },
     {
       label: "Model / Reg Year",
-      value: (v) => `${v.year} ${v.make} ${v.model} · Reg ${v.regYear}`,
+      value: (v) => `${v.year} ${v.make} ${v.model} · Reg ${v.regYear ?? 'Not stated'}`,
     },
     {
       label: "Mileage",
@@ -48,7 +49,7 @@ export function CompareDrawer() {
     },
     {
       label: "Engine CC",
-      value: (v) => `${v.engineCc} CC`,
+      value: (v) => `${formatCC(v.engineCc)}`,
     },
     {
       label: "Fuel & Transmission",

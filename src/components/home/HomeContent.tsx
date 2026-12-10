@@ -18,6 +18,7 @@ import { useLanguage } from "@/context/AppContext";
  */
 export function HomeContent({
   counts,
+  hero,
   trending,
   recent,
   featuredShowrooms,
@@ -27,6 +28,7 @@ export function HomeContent({
   models,
   partsCount,
 }: {
+  hero?: {title:string;body:string;title_bn:string;body_bn:string} | null;
   counts: { showrooms: number; vehicles: number; auctions: number; liveAuctions: number };
   trending: Vehicle[];
   recent: Vehicle[];
@@ -37,7 +39,7 @@ export function HomeContent({
   models: string[];
   partsCount: number;
 }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
 /** Decorative tachometer gauge motif for the hero — pure SVG, no image. */
 function TachometerMotif() {
@@ -140,12 +142,10 @@ function SectionHeader({
                 {t.mpHeroEyebrow}
               </p>
               <h1 className="mt-3 text-4xl font-extrabold leading-none tracking-tight text-primary sm:text-5xl lg:text-6xl">
-                {t.mpHeroTitleA}
-                <span className="text-crimson"> • </span>
-                {t.mpHeroTitleB}
+                {hero ? (lang==='bn'?hero.title_bn:hero.title) : <>{t.mpHeroTitleA}<span className="text-crimson"> • </span>{t.mpHeroTitleB}</>}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-                {t.mpHeroSub(counts.showrooms)}
+                {hero?(lang==='bn'?hero.body_bn:hero.body):t.mpHeroSub(counts.showrooms)}
               </p>
             </div>
             <div className="hidden shrink-0 lg:block" aria-hidden="true">

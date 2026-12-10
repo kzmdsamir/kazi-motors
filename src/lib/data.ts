@@ -99,7 +99,6 @@ type DbShowroomRow = {
   rating_value: number | null;
   rating_count: number | null;
   hours: string | null;
-  source: string | null;
   // Image columns are provided by 0004; old deployments safely fall back.
   image?: string | null;
 };
@@ -120,6 +119,8 @@ type DbVehicleRow = {
   fuel_detail: string | null;
   papers: string | null;
   tax_token_expired: boolean | null;
+  tax_token_valid_to?: string | null;
+  cng_valid_to?: string | null;
   fitness_valid_to: string | null;
   condition: string | null;
   transmission: string | null;
@@ -160,7 +161,6 @@ function mapShowroomRow(r: DbShowroomRow): Showroom {
     ratingValue: r.rating_value,
     ratingCount: r.rating_count,
     hours: r.hours,
-    source: r.source ?? "Google",
     image: imageSource(r.image ?? ""),
     vehicleCount: 0,
     auctionCount: 0,
@@ -188,17 +188,19 @@ function mapVehicleRow(
     make: r.make,
     model: r.model,
     year: r.year,
-    regYear: r.reg_year ?? r.year,
+    regYear: r.reg_year,
     colour: r.colour ?? "",
-    askingPrice: r.asking_price ?? 0,
+    askingPrice: r.asking_price,
     mileageKm: r.mileage_km,
-    engineCc: r.engine_cc ?? 0,
+    engineCc: r.engine_cc,
     fuel: r.fuel ?? "",
     fuelDetail: r.fuel_detail ?? "",
-    papers: r.papers ?? "",
-    taxTokenExpired: r.tax_token_expired ?? false,
+    papers: r.papers ?? "Not stated",
+    taxTokenExpired: r.tax_token_valid_to ? r.tax_token_valid_to < new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()) : (r.tax_token_expired ?? false),
+    taxTokenValidTo: r.tax_token_valid_to,
+    cngValidTo: r.cng_valid_to,
     fitnessValidTo: r.fitness_valid_to,
-    condition: "Used",
+    condition: r.condition as Vehicle["condition"],
     transmission: r.transmission,
     bodyType: r.body_type ?? "",
     location: r.location ?? "",
@@ -309,7 +311,7 @@ export async function getPartsAsync() {
   try {
     const [parts, fits] = await Promise.all([
       db.from('parts').select('id,category,en,bn').eq('active', true).order('id'),
-      db.from('part_fitments').select('part_id,model'),
+      db.from('part_fitments').select('part_id,model').eq('active',true),
     ]);
     if (parts.error || fits.error || !parts.data?.length || !fits.data?.length) return PARTS;
     const result = parts.data.map(p => ({ id: String(p.id), category: p.category, en: String(p.en), bn: String(p.bn),

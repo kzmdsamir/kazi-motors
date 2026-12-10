@@ -8,8 +8,8 @@
 const bdtFormatter = new Intl.NumberFormat("en-IN");
 
 /** 620000 -> "৳ 6,20,000" */
-export function formatBDT(n: number): string {
-  return `৳ ${bdtFormatter.format(n)}`;
+export function formatBDT(n: number | null): string {
+  return n === null ? "Not stated" : `৳ ${bdtFormatter.format(n)}`;
 }
 
 const dhakaDateFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -26,7 +26,8 @@ const dhakaDateFormatter = new Intl.DateTimeFormat("en-GB", {
  */
 export function formatDateDhaka(iso: string): string {
   const normalized = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00Z` : iso;
-  return dhakaDateFormatter.format(new Date(normalized));
+  const date = new Date(normalized);
+  return Number.isNaN(date.getTime()) ? "Not stated" : dhakaDateFormatter.format(date);
 }
 
 /** 4.4 / 17 -> "4.4 (17)"; nulls -> "Not rated". */
@@ -34,3 +35,7 @@ export function formatRating(v: number | null, c: number | null): string {
   if (v === null || c === null) return "Not rated";
   return `${v.toFixed(1)} (${c})`;
 }
+
+export function formatCC(n: number | null): string { return n === null ? "Not stated" : `${n} CC`; }
+
+export function formatTimestampDhaka(value:string):string { const date=new Date(value);return Number.isNaN(date.getTime())?'Not stated':new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',dateStyle:'medium',timeStyle:'short'}).format(date); }

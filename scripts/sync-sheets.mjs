@@ -309,7 +309,6 @@ async function mapShowrooms(rows) {
       ratingValue,
       ratingCount,
       hours: nullIfNotListed(hours),
-      source,
       image,
       // No showroom-mapped vehicles exist in any source sheet; the 2 cars
       // are KZ Motors house stock (seller "KZ Motors"), not showroom stock.
