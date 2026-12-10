@@ -156,6 +156,9 @@ begin
  if not public.is_showroom_owner(p_showroom) then raise exception 'owner required';end if;
  if exists(select 1 from jsonb_object_keys(p_data) k where k not in ('name','hours','address','phone')) then raise exception 'unknown field';end if;
  if coalesce(length(trim(p_data->>'name')),0) not between 1 and 180 or length(coalesce(p_data->>'hours',''))>180 or length(coalesce(p_data->>'address',''))>500 or length(coalesce(p_data->>'phone',''))>40 then raise exception 'invalid profile';end if;
+ if coalesce(p_data->>'name','') ~* '(01[3-9][0-9]{8}|[A-Z]{2,4}[0-9]{2}-[0-9]{6,8}|Dhaka[ -]*Metro|<(script|iframe)|(?:chassis|engine number|registered owner|floor price)[ ]*[:=])'
+  or coalesce(p_data->>'hours','') ~* '(01[3-9][0-9]{8}|[A-Z]{2,4}[0-9]{2}-[0-9]{6,8}|Dhaka[ -]*Metro|<(script|iframe)|(?:chassis|engine number|registered owner|floor price)[ ]*[:=])'
+  then raise exception 'private content rejected';end if;
  update public.showrooms set name=p_data->>'name',hours=p_data->>'hours',address=coalesce(p_data->>'address',''),phone=p_data->>'phone'
  where id=p_showroom and updated_at=p_version;
  if not found then raise exception 'edit conflict';end if;
