@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { formatBDT } from "@/lib/format";
 import type { Auction } from "@/lib/types";
+import { useLanguage } from "@/context/AppContext";
 
 const CLOSING_WINDOW_MS = 15 * 60 * 1000;
 
@@ -30,6 +31,8 @@ interface ClosingAuction {
  * which is the honest state. (Skill §3B.)
  */
 export function ClosingBell({ auctions }: { auctions: Auction[] }) {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -56,7 +59,7 @@ export function ClosingBell({ auctions }: { auctions: Auction[] }) {
     <div
       role="status"
       className="border-b border-subtle bg-elevated"
-      aria-label={`Closing soon: ${title}`}
+      aria-label={bn ? `শীঘ্রই বন্ধ: ${title}` : `Closing soon: ${title}`}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-6">
         <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-urgent">
@@ -64,7 +67,7 @@ export function ClosingBell({ auctions }: { auctions: Auction[] }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-urgent opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-urgent" />
           </span>
-          Closing soon
+          {bn ? "শীঘ্রই বন্ধ" : "Closing soon"}
         </span>
         <span className="min-w-0 truncate text-sm font-bold text-primary">
           {title}
@@ -74,7 +77,7 @@ export function ClosingBell({ auctions }: { auctions: Auction[] }) {
         </span>
         {bid !== null && (
           <span className="text-sm text-secondary">
-            Current bid{" "}
+            {bn ? "বর্তমান বিড" : "Current bid"}{" "}
             <span className="font-mono font-bold tabular-nums text-primary">
               {formatBDT(bid)}
             </span>
@@ -84,7 +87,7 @@ export function ClosingBell({ auctions }: { auctions: Auction[] }) {
           href="/auctions"
           className="ml-auto rounded-md bg-crimson px-3 py-1.5 text-xs font-extrabold text-white transition hover:bg-crimson-hover"
         >
-          Bid now
+          {bn ? "এখনই বিড করুন" : "Bid now"}
         </Link>
       </div>
     </div>

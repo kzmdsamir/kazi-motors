@@ -5,6 +5,7 @@ import { portalAction } from "@/app/dashboard/showroom/actions";
 import { managePortalAccess } from "@/app/admin/portal/actions";
 import { CONTENT, type Field } from "@/lib/admin-config";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { useLanguage } from "@/context/AppContext";
 export function PortalForm({
   kind,
   showroom,
@@ -20,6 +21,8 @@ export function PortalForm({
     [message, setMessage] = useState(""),
     [pending, setPending] = useState<FormData | null>(null);
   const router = useRouter();
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const run = async (data: FormData) => {
     setBusy(true);
     try {
@@ -33,7 +36,7 @@ export function PortalForm({
           router.replace(`/dashboard/showroom?showroom=${showroom}`);
       }
     } catch {
-      setMessage("Not saved. Please retry.");
+      setMessage(bn ? "সংরক্ষিত হয়নি। আবার চেষ্টা করুন।" : "Not saved. Please retry.");
     } finally {
       setBusy(false);
     }
@@ -47,8 +50,9 @@ export function PortalForm({
             f.key === "location"
               ? {
                   ...f,
-                  label:
-                    "Location — Uttara, Dhaka, Bangladesh only (no street address)",
+                  label: bn
+                    ? "অবস্থান — শুধু উত্তরা, ঢাকা, বাংলাদেশ (কোনো রাস্তার ঠিকানা নয়)"
+                    : "Location — Uttara, Dhaka, Bangladesh only (no street address)",
                 }
               : f.key === "status"
                 ? { ...f, options: ["draft", "published", "sold", "archived"] }
@@ -56,26 +60,26 @@ export function PortalForm({
           )
       : kind === "profile"
         ? [
-            { key: "name", label: "Showroom name", required: true },
-            { key: "hours", label: "Hours" },
-            { key: "phone", label: "Private phone — never public" },
-            { key: "address", label: "Private exact address — never public" },
+            { key: "name", label: bn ? "শোরুমের নাম" : "Showroom name", required: true },
+            { key: "hours", label: bn ? "খোলার সময়" : "Hours" },
+            { key: "phone", label: bn ? "ব্যক্তিগত ফোন — কখনো পাবলিক নয়" : "Private phone — never public" },
+            { key: "address", label: bn ? "ব্যক্তিগত সুনির্দিষ্ট ঠিকানা — কখনো পাবলিক নয়" : "Private exact address — never public" },
           ]
         : kind === "invite"
           ? [
               {
                 key: "showroom",
-                label: "Existing showroom UUID",
+                label: bn ? "বিদ্যমান শোরুম UUID" : "Existing showroom UUID",
                 required: true,
               },
               {
                 key: "profile",
-                label: "Existing account UUID",
+                label: bn ? "বিদ্যমান অ্যাকাউন্ট UUID" : "Existing account UUID",
                 required: true,
               },
               {
                 key: "role",
-                label: "Portal permission",
+                label: bn ? "পোর্টাল অনুমতি" : "Portal permission",
                 type: "select",
                 options: ["staff", "owner"],
               },
@@ -84,14 +88,23 @@ export function PortalForm({
             ? [
                 {
                   key: "status",
-                  label: "Workflow",
+                  label: bn ? "ওয়ার্কফ্লো" : "Workflow",
                   type: "select",
                   options: ["new", "contacted", "viewing", "closed"],
                 },
               ]
             : [];
-  const label =
-    kind === "accept"
+  const label = bn
+    ? kind === "accept"
+      ? "আমন্ত্রণ গ্রহণ"
+      : kind === "revoke-invite"
+        ? "আমন্ত্রণ প্রত্যাহার"
+        : kind === "revoke-member"
+          ? "প্রবেশ প্রত্যাহার"
+          : kind === "invite"
+            ? "আমন্ত্রণ পর্যালোচনা"
+            : "সংরক্ষণ"
+    : kind === "accept"
       ? "Accept invitation"
       : kind === "revoke-invite"
         ? "Revoke invitation"
@@ -117,7 +130,7 @@ export function PortalForm({
               data.get("status") !== "published")
           ) {
             setPending(data);
-            setMessage("Review and confirm below.");
+            setMessage(bn ? "নিচে দেখে নিশ্চিত করুন।" : "Review and confirm below.");
           } else await run(data);
         }}
       >
@@ -141,7 +154,7 @@ export function PortalForm({
               : String(value ?? "");
           return (
             <label key={f.key} className="min-w-0 text-sm">
-              {f.label}
+              {bn && f.labelBn ? f.labelBn : f.label}
               {f.type === "checkbox" ? (
                 <input
                   className="ml-3"
@@ -185,7 +198,7 @@ export function PortalForm({
           disabled={busy}
           className="w-fit rounded bg-red-600 px-4 py-2 text-white disabled:opacity-50"
         >
-          {busy ? "Working…" : label}
+          {busy ? (bn ? "কাজ হচ্ছে…" : "Working…") : label}
         </button>
         <p role="status" className="text-sm sm:col-span-2">
           {message}
@@ -195,7 +208,11 @@ export function PortalForm({
         <div className="mt-4">
           <ConfirmDialog
             label={label}
-            description="Confirm this audited change. No record will be deleted. Invitations grant access only after the named account accepts."
+            description={
+              bn
+                ? "এই অডিটকৃত পরিবর্তন নিশ্চিত করুন। কোনো রেকর্ড মুছে ফেলা হবে না। উল্লিখিত অ্যাকাউন্ট গ্রহণ করলেই আমন্ত্রণ প্রবেশ দেবে।"
+                : "Confirm this audited change. No record will be deleted. Invitations grant access only after the named account accepts."
+            }
             onConfirm={async () => {
               await run(pending);
               setPending(null);

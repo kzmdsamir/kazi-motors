@@ -1,0 +1,17 @@
+{
+  "knownPrivatePatterns": 8,
+  "filesScanned": 494,
+  "matchingFiles": [],
+  "matches": [],
+  "patterns": [
+    "intl-phone (+8801XXXXXXXXX, public line allowlisted; tests/ skipped — phase5 negative fixtures)",
+    "local-phone (01XXXXXXXXX, documented allowlist; tests/ skipped — phase5 negative fixtures)",
+    "exact-address (House N, Road N, full street addresses)",
+    "email (allowlist: public/placeholder/reserved TLDs)",
+    "private-label (chassis/engine/owner/registration/floor-price label:value; tests/ skipped — phase5 scrub fixtures)",
+    "plate (XX00-000000 registration plate text; tests/ skipped; allow: the literal regex example in evidence pattern lists)",
+    "dhaka-metro (registration authority text; tests/ fixtures skipped)",
+    "secrets (sb_secret_/sbp_ tokens, non-anon JWTs, credentialed DB URLs)"
+  ],
+  "note": "Phase 5 scan: git-tracked files + .next production build output. Additions vs Phase 4: tests/ skip for intl-phone/local-phone/private-label (negative scrub fixtures live in tests/) and the synthetic XX00-000000 regex-example allow. Application surface (src, supabase, data, build output) fully scanned."
+}

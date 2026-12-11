@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Inline horizontal filter strip (skill §3D) — no left sidebar.
@@ -20,17 +21,19 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type SortValue = "trending" | "new" | "price-asc" | "price-desc";
 
-const SORTS: { value: SortValue; label: string }[] = [
-  { value: "trending", label: "Trending" },
-  { value: "new", label: "Newly listed" },
-  { value: "price-asc", label: "Price: Low–High" },
-  { value: "price-desc", label: "Price: High–Low" },
+const SORTS: { value: SortValue; en: string; bn: string }[] = [
+  { value: "trending", en: "Trending", bn: "ট্রেন্ডিং" },
+  { value: "new", en: "Newly listed", bn: "নতুন যোগ হওয়া" },
+  { value: "price-asc", en: "Price: Low–High", bn: "দাম: কম–বেশি" },
+  { value: "price-desc", en: "Price: High–Low", bn: "দাম: বেশি–কম" },
 ];
 
 const SELECT_CLASS =
   "shrink-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-2 text-[13px] font-semibold text-[#111827] dark:border-[#262B35] dark:bg-[#1C2028] dark:text-[#F8FAFC]";
 
 export function FilterStrip() {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -111,63 +114,63 @@ export function FilterStrip() {
             setQuery(event.target.value);
             debounceParam("q", event.target.value.trim());
           }}
-          placeholder="Search Toyota Succeed, Probox, Uttara…"
-          aria-label="Search cars"
+          placeholder={bn ? "টোয়োটা সিসিড, প্রোবক্স, উত্তরা খুঁজুন…" : "Search Toyota Succeed, Probox, Uttara…"}
+          aria-label={bn ? "গাড়ি খুঁজুন" : "Search cars"}
           className="min-w-56 flex-1 rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[13px] text-[#111827] placeholder:text-[#6B7280] dark:border-[#262B35] dark:bg-[#1C2028] dark:text-[#F8FAFC]"
         />
         <select
-          aria-label="Make"
+          aria-label={bn ? "ব্র্যান্ড" : "Make"}
           value={searchParams.get("make") ?? ""}
           onChange={(event) => setParam("make", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Make: All</option>
+          <option value="">{bn ? "ব্র্যান্ড: সব" : "Make: All"} </option>
           <option value="Toyota">Toyota</option>
         </select>
         <select
-          aria-label="Model"
+          aria-label={bn ? "মডেল" : "Model"}
           value={searchParams.get("model") ?? ""}
           onChange={(event) => setParam("model", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Model: All</option>
+          <option value="">{bn ? "মডেল: সব" : "Model: All"}</option>
           <option value="Succeed">Succeed</option>
           <option value="Probox">Probox</option>
         </select>
         <select
-          aria-label="Body type"
+          aria-label={bn ? "বডি টাইপ" : "Body type"}
           value={searchParams.get("body") ?? ""}
           onChange={(event) => setParam("body", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Body: All</option>
-          <option value="Wagon">Wagon</option>
+          <option value="">{bn ? "বডি: সব" : "Body: All"}</option>
+          <option value="Wagon">{bn ? "ওয়াগন" : "Wagon"}</option>
         </select>
         <select
-          aria-label="Fuel"
+          aria-label={bn ? "জ্বালানি" : "Fuel"}
           value={searchParams.get("fuel") ?? ""}
           onChange={(event) => setParam("fuel", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Fuel: All</option>
+          <option value="">{bn ? "জ্বালানি: সব" : "Fuel: All"}</option>
           <option value="CNG">CNG</option>
         </select>
         <select
-          aria-label="Condition"
+          aria-label={bn ? "অবস্থা" : "Condition"}
           value={searchParams.get("condition") ?? ""}
           onChange={(event) => setParam("condition", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Condition: All</option>
-          <option value="Used">Used</option>
+          <option value="">{bn ? "অবস্থা: সব" : "Condition: All"}</option>
+          <option value="Used">{bn ? "ব্যবহৃত" : "Used"}</option>
         </select>
         <select
-          aria-label="Area"
+          aria-label={bn ? "এলাকা" : "Area"}
           value={searchParams.get("area") ?? ""}
           onChange={(event) => setParam("area", event.target.value)}
           className={SELECT_CLASS}
         >
-          <option value="">Area: All</option>
+          <option value="">{bn ? "এলাকা: সব" : "Area: All"}</option>
           <option value="Uttara Sector 15">Uttara Sector 15</option>
         </select>
         <input
@@ -179,8 +182,8 @@ export function FilterStrip() {
             setPriceMin(event.target.value);
             debounceParam("priceMin", event.target.value);
           }}
-          placeholder="Min price (৳)"
-          aria-label="Minimum price in BDT"
+          placeholder={bn ? "সর্নিম দাম (৳)" : "Min price (৳)"}
+          aria-label={bn ? "সর্নিম দাম (BDT)" : "Minimum price in BDT"}
           className="w-32 shrink-0 rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[13px] text-[#111827] tabular-nums placeholder:text-[#6B7280] dark:border-[#262B35] dark:bg-[#1C2028] dark:text-[#F8FAFC]"
         />
         <input
@@ -192,8 +195,8 @@ export function FilterStrip() {
             setPriceMax(event.target.value);
             debounceParam("priceMax", event.target.value);
           }}
-          placeholder="Max price (৳)"
-          aria-label="Maximum price in BDT"
+          placeholder={bn ? "সর্বোচ্চ দাম (৳)" : "Max price (৳)"}
+          aria-label={bn ? "সর্বোচ্চ দাম (BDT)" : "Maximum price in BDT"}
           className="w-32 shrink-0 rounded-md border border-[#E5E7EB] bg-white px-3 py-2 text-[13px] text-[#111827] tabular-nums placeholder:text-[#6B7280] dark:border-[#262B35] dark:bg-[#1C2028] dark:text-[#F8FAFC]"
         />
         {hasActiveFilters && (
@@ -202,7 +205,7 @@ export function FilterStrip() {
             onClick={clearAll}
             className="shrink-0 rounded-md border border-[#E61E2A]/40 px-3 py-2 text-[13px] font-bold text-[#E61E2A] transition hover:bg-[#E61E2A]/10"
           >
-            Clear all
+            {bn ? "সব মুছুন" : "Clear all"}
           </button>
         )}
       </div>
@@ -210,7 +213,7 @@ export function FilterStrip() {
       {/* Sort underline tabs */}
       <div
         role="tablist"
-        aria-label="Sort cars"
+        aria-label={bn ? "গাড়ি সাজান" : "Sort cars"}
         className="mt-3 flex gap-1 overflow-x-auto border-t border-[#E5E7EB] pt-2 no-scrollbar dark:border-[#262B35]"
       >
         {SORTS.map((sort) => (
@@ -226,7 +229,7 @@ export function FilterStrip() {
                 : "border-transparent text-[#6B7280] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-[#F8FAFC]"
             }`}
           >
-            {sort.label}
+            {bn ? sort.bn : sort.en}
           </button>
         ))}
       </div>

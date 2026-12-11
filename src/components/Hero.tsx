@@ -5,7 +5,7 @@ import { MODELS, type Model } from "@/data/products";
 import { useCatalog, useLanguage } from "@/context/AppContext";
 
 export function Hero() {
-  const { t } = useLanguage();
+  const { t , lang } = useLanguage();
   const { query, setQuery, setModel, setCategory } = useCatalog();
 
   const jumpToParts = () => {
@@ -117,7 +117,7 @@ export function Hero() {
         {/* Honest trust signals strip */}
         <ul
           className="mt-10 grid grid-cols-1 gap-3 border-t border-obsidian-border/80 pt-7 sm:grid-cols-2 lg:grid-cols-4"
-          aria-label="Trust signals"
+          aria-label={lang === "bn" ? "বিশ্বাসের প্রমাণ" : "Trust signals"}
         >
           {trustSignals.map((signal) => (
             <li

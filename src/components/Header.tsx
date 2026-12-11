@@ -124,7 +124,7 @@ export function Header({ onOpenCart }: { onOpenCart: () => void }) {
             <button
               type="button"
               onClick={() => setSearch("")}
-              aria-label="Clear search"
+              aria-label={lang === "bn" ? "সার্চ মুছুন" : "Clear search"}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-xs text-muted hover:text-primary"
             >
               ✕

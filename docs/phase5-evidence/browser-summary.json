@@ -1,0 +1,100 @@
+{
+  "checks": 332,
+  "routes": 166,
+  "non200": [],
+  "errors": [
+    {
+      "width": 390,
+      "route": "/admin/users",
+      "errors": [
+        "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/showrooms/hyundai-diabari-2s-center-service-spares",
+      "errors": [
+        "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    }
+  ],
+  "overflow": [],
+  "privateMatches": [],
+  "adminDestinations": [
+    {
+      "width": 390,
+      "route": "/admin",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 390,
+      "route": "/dashboard/showroom",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 390,
+      "route": "/admin/auctions",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 1280,
+      "route": "/admin",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 1280,
+      "route": "/dashboard/showroom",
+      "status": 200,
+      "url": "/login"
+    },
+    {
+      "width": 1280,
+      "route": "/admin/auctions",
+      "status": 200,
+      "url": "/login"
+    }
+  ],
+  "externalResourceFailures": [
+    {
+      "width": 390,
+      "route": "/showrooms/syed-trading",
+      "failures": [
+        {
+          "text": "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+          "loc": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6Zi_FyvY2PIsGVbOhs9tcL6mgy-dsCWvJQLwbf__IFYbykyv6I6EA82wTJKeYQsq6cYjR"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/showrooms/syed-trading",
+      "failures": [
+        {
+          "text": "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+          "loc": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6Zi_FyvY2PIsGVbOhs9tcL6mgy-dsCWvJQLwbf__IFYbykyv6I6EA82wTJKeYQsq6cYjR"
+        }
+      ]
+    }
+  ],
+  "sweepErrors": [
+    {
+      "width": 390,
+      "route": "/admin/users",
+      "errors": [
+        "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "/showrooms/hyundai-diabari-2s-center-service-spares",
+      "errors": [
+        "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    }
+  ],
+  "reproducedErrors": []
+}

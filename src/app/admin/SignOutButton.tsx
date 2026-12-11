@@ -2,10 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useLanguage } from "@/context/AppContext";
 
 /** Signs the admin out (Supabase Auth) and returns to the homepage. */
 export function SignOutButton() {
   const router = useRouter();
+  const { lang } = useLanguage();
   return (
     <button
       type="button"
@@ -17,7 +19,7 @@ export function SignOutButton() {
       }}
       className="rounded-lg border border-subtle bg-surface px-4 py-2 text-sm font-bold text-primary transition hover:border-crimson"
     >
-      Sign out
+      {lang === "bn" ? "সাইন আউট" : "Sign out"}
     </button>
   );
 }

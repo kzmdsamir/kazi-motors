@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { LogoMark } from "@/components/Logo";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Sign-in page (Supabase Auth, email + password). No accounts are
@@ -14,6 +15,8 @@ import { LogoMark } from "@/components/Logo";
  * to ?next= (default /admin).
  */
 function LoginForm() {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const router = useRouter();
   const searchParams = useSearchParams();
   const requestedNext = searchParams.get("next") || "/admin";
@@ -21,11 +24,11 @@ function LoginForm() {
   const errorParam = searchParams.get("error");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(
+  const [errorKey, setErrorKey] = useState<string | null>(
     errorParam === "not-admin"
-      ? "That account is signed in but does not have an admin role."
+      ? "not-admin"
       : errorParam === "reset-link"
-        ? "That reset link expired or was already used — request a fresh one below."
+        ? "reset-link"
         : null,
   );
   const [busy, setBusy] = useState(false);
@@ -41,17 +44,18 @@ function LoginForm() {
     return (
       <div className="rounded-lg border border-subtle bg-surface p-6 text-center">
         <p className="text-base font-bold text-primary">
-          Sign-in is not set up yet
+          {bn ? "সাইন-ইন এখনো সেট হয়নি" : "Sign-in is not set up yet"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-secondary">
-          Supabase Auth is not configured on this deployment yet. The admin
-          console unlocks once the project is connected — see the setup doc.
+          {bn
+            ? "এই ডিপ্লয়মেন্টে Supabase Auth এখনো কনফিগার করা হয়নি। প্রজেক্ট সংযুক্ত হলে অ্যাডমিন কনসোল খুলবে — সেটআপ ডক দেখুন।"
+            : "Supabase Auth is not configured on this deployment yet. The admin console unlocks once the project is connected — see the setup doc."}
         </p>
         <Link
           href="/"
           className="mt-5 inline-block rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
         >
-          Back to homepage
+          {bn ? "হোমপেজে ফিরে যান" : "Back to homepage"}
         </Link>
       </div>
     );
@@ -59,11 +63,11 @@ function LoginForm() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
+    setErrorKey(null);
     setBusy(true);
     const supabase = createClient();
     if (!supabase) {
-      setError("Sign-in is not configured on this deployment.");
+      setErrorKey("not-configured");
       setBusy(false);
       return;
     }
@@ -73,7 +77,7 @@ function LoginForm() {
     });
     setBusy(false);
     if (signInError) {
-      setError("Could not sign in — check the email and password and try again.");
+      setErrorKey("signin-failed");
       return;
     }
     router.push(next);
@@ -86,7 +90,7 @@ function LoginForm() {
     setForgotBusy(true);
     const supabase = createClient();
     if (!supabase) {
-      setForgotError("Sign-in is not configured on this deployment.");
+      setForgotError("not-configured");
       setForgotBusy(false);
       return;
     }
@@ -96,9 +100,7 @@ function LoginForm() {
     );
     setForgotBusy(false);
     if (resetError) {
-      setForgotError(
-        "Could not send the reset link — check the email and try again.",
-      );
+      setForgotError("send-failed");
       return;
     }
     setForgotSent(true);
@@ -109,7 +111,7 @@ function LoginForm() {
     <form onSubmit={handleSubmit} className="rounded-lg border border-subtle bg-surface p-6">
       <label className="block">
         <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
-          Email
+          {bn ? "ইমেইল" : "Email"}
         </span>
         <input
           type="email"
@@ -123,7 +125,7 @@ function LoginForm() {
       </label>
       <label className="mt-4 block">
         <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
-          Password
+          {bn ? "পাসওয়ার্ড" : "Password"}
         </span>
         <input
           type="password"
@@ -131,13 +133,27 @@ function LoginForm() {
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Your password"
+          placeholder={bn ? "আপনার পাসওয়ার্ড" : "Your password"}
           className="w-full rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-crimson focus:outline-none"
         />
       </label>
-      {error ? (
+      {errorKey ? (
         <p role="alert" className="mt-4 rounded-lg border border-crimson/40 bg-crimson/10 px-3 py-2.5 text-sm font-semibold text-crimson">
-          {error}
+          {errorKey === "not-admin"
+            ? bn
+              ? "সাইন-ইন করা আছে কিন্তু অ্যাকাউন্টে অ্যাডমিন ভূমিকা নেই।"
+              : "That account is signed in but does not have an admin role."
+            : errorKey === "reset-link"
+              ? bn
+                ? "রিসেট লিংকের মেয়াদ শেষ বা ইতিমধ্যে ব্যবহৃত হয়েছে — নিচে নতুন অনুরোধ করুন।"
+                : "That reset link expired or was already used — request a fresh one below."
+              : errorKey === "not-configured"
+                ? bn
+                  ? "এই ডিপ্লয়মেন্টে সাইন-ইন কনফিগার করা নেই।"
+                  : "Sign-in is not configured on this deployment."
+                : bn
+                  ? "সাইন ইন করা যায়নি — ইমেইল ও পাসওয়ার্ড মিলিয়ে আবার চেষ্টা করুন।"
+                  : "Could not sign in — check the email and password and try again."}
         </p>
       ) : null}
       <button
@@ -145,11 +161,12 @@ function LoginForm() {
         disabled={busy}
         className="mt-5 w-full rounded-lg bg-crimson px-4 py-3 text-sm font-extrabold text-white transition hover:bg-crimson-hover disabled:opacity-60"
       >
-        {busy ? "Signing in…" : "Sign in"}
+        {busy ? (bn ? "সাইন ইন হচ্ছে…" : "Signing in…") : bn ? "সাইন ইন" : "Sign in"}
       </button>
       <p className="mt-4 text-center text-xs leading-relaxed text-muted">
-        Admins and showroom owners only. No account yet? Accounts are created
-        by the KZ MOTORS team — there is no public sign-up.
+        {bn
+          ? "শুধু অ্যাডমিন ও শোরুম মালিকদের জন্য। এখনো অ্যাকাউন্ট নেই? অ্যাকাউন্ট তৈরি করেন KZ MOTORS টিম — কোনো পাবলিক সাইন-আপ নেই।"
+          : "Admins and showroom owners only. No account yet? Accounts are created by the KZ MOTORS team — there is no public sign-up."}
       </p>
     </form>
     <div className="mt-4 text-center">
@@ -159,11 +176,13 @@ function LoginForm() {
           onClick={() => setShowForgot(true)}
           className="text-sm font-semibold text-secondary hover:text-primary hover:underline"
         >
-          Forgot password?
+          {bn ? "পাসওয়ার্ড ভুলে গেছেন?" : "Forgot password?"}
         </button>
       ) : forgotSent ? (
         <p className="rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-secondary">
-          Check your inbox — a reset link is on its way (valid 60 minutes).
+          {bn
+            ? "ইনবক্স দেখুন — রিসেট লিংক আসছে (৬০ মিনিট বৈধ)।"
+            : "Check your inbox — a reset link is on its way (valid 60 minutes)."}
         </p>
       ) : (
         <form
@@ -172,7 +191,7 @@ function LoginForm() {
         >
           <label className="block">
             <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
-              Email for the reset link
+              {bn ? "রিসেট লিংকের জন্য ইমেইল" : "Email for the reset link"}
             </span>
             <input
               type="email"
@@ -189,7 +208,13 @@ function LoginForm() {
               role="alert"
               className="mt-3 rounded-lg border border-crimson/40 bg-crimson/10 px-3 py-2 text-sm font-semibold text-crimson"
             >
-              {forgotError}
+              {forgotError === "not-configured"
+                ? bn
+                  ? "এই ডিপ্লয়মেন্টে সাইন-ইন কনফিগার করা নেই।"
+                  : "Sign-in is not configured on this deployment."
+                : bn
+                  ? "রিসেট লিংক পাঠানো যায়নি — ইমেইল মিলিয়ে আবার চেষ্টা করুন।"
+                  : "Could not send the reset link — check the email and try again."}
             </p>
           ) : null}
           <button
@@ -197,7 +222,7 @@ function LoginForm() {
             disabled={forgotBusy}
             className="mt-3 w-full rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover disabled:opacity-60"
           >
-            {forgotBusy ? "Sending…" : "Send reset link"}
+            {forgotBusy ? (bn ? "পাঠানো হচ্ছে…" : "Sending…") : bn ? "রিসেট লিংক পাঠান" : "Send reset link"}
           </button>
         </form>
       )}
@@ -207,20 +232,22 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   return (
     <main className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col items-center justify-center px-4 py-12">
       <LogoMark size={64} />
       <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-primary">
-        Sign in to KZ MOTORS
+        {bn ? "KZ MOTORS-এ সাইন ইন করুন" : "Sign in to KZ MOTORS"}
       </h1>
       <p className="mt-1 text-center text-sm text-secondary">
-        Admin console and showroom portal
+        {bn ? "অ্যাডমিন কনসোল ও শোরুম পোর্টাল" : "Admin console and showroom portal"}
       </p>
       <div className="mt-6 w-full">
         <Suspense
           fallback={
             <div className="rounded-lg border border-subtle bg-surface p-6 text-sm text-muted">
-              Loading sign-in…
+              {bn ? "সাইন-ইন লোড হচ্ছে…" : "Loading sign-in…"}
             </div>
           }
         >
@@ -228,7 +255,7 @@ export default function LoginPage() {
         </Suspense>
       </div>
       <Link href="/" className="mt-6 text-sm font-semibold text-secondary hover:text-primary hover:underline">
-        ← Back to homepage
+        {bn ? "← হোমপেজে ফিরে যান" : "← Back to homepage"}
       </Link>
     </main>
   );

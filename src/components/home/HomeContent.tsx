@@ -12,9 +12,8 @@ import { useLanguage } from "@/context/AppContext";
 /**
  * Homepage content (client) — translated through the EN/BN string table
  * (useLanguage). The server page (src/app/page.tsx) keeps metadata and
- * passes the real data in as props. Cars / showrooms / auctions / admin
- * / dashboard pages are English-first for now; the homepage + header
- * nav + finder are translated (see handover §20).
+ * passes the real data in as props. Phase 5 extends the same EN/BN
+ * coverage to every public page plus admin/portal.
  */
 export function HomeContent({
   counts,
@@ -195,7 +194,7 @@ function SectionHeader({
       </section>
 
       {/* ------------------------------------------------ Live Auctions */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label="Live auctions">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label={lang === "bn" ? "লাইভ নিলাম" : "Live auctions"}>
         <SectionHeader
           eyebrow={t.mpLiveTitle}
           title={t.mpLiveTitle}
@@ -240,7 +239,7 @@ function SectionHeader({
       </section>
 
       {/* ------------------------------------------------ Trending Cars */}
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-label="Trending cars">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-label={lang === "bn" ? "ট্রেন্ডিং গাড়ি" : "Trending cars"}>
         <SectionHeader
           eyebrow={t.mpTrendingTitle}
           title={t.mpTrendingTitle}
@@ -263,7 +262,7 @@ function SectionHeader({
 
       {/* ------------------------------------------------ Featured Showrooms */}
       <section className="border-y border-subtle bg-surface/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label="Featured showrooms">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label={lang === "bn" ? "নির্বাচিত শোরুম" : "Featured showrooms"}>
           <SectionHeader
             eyebrow={t.mpShowrooms}
             title={t.mpShowroomsTitle}
@@ -326,7 +325,7 @@ function SectionHeader({
       </section>
 
       {/* ------------------------------------------------ Recently Listed */}
-      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-label="Recently listed cars">
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6" aria-label={lang === "bn" ? "সম্প্রতি যোগ হওয়া গাড়ি" : "Recently listed cars"}>
         <SectionHeader
           eyebrow={t.mpRecentTitle}
           title={t.mpRecentTitle}
@@ -336,7 +335,7 @@ function SectionHeader({
               href="/cars?sort=new"
               className="text-sm font-bold text-crimson hover:underline"
             >
-              View all cars →
+              {lang === "bn" ? "সব গাড়ি দেখুন →" : "View all cars →"}
             </Link>
           }
         />
@@ -349,7 +348,7 @@ function SectionHeader({
 
       {/* ------------------------------------------------ Why Choose */}
       <section id="about" className="border-y border-subtle bg-surface/60">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label="Why choose KZ MOTORS">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label={lang === "bn" ? "কেন KZ MOTORS" : "Why choose KZ MOTORS"}>
           <SectionHeader
             eyebrow={t.mpWhyTitle}
             title={t.mpWhyTitle}
@@ -371,7 +370,7 @@ function SectionHeader({
       </section>
 
       {/* ------------------------------------------------ FAQ */}
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6" aria-label="Frequently asked questions">
+      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6" aria-label={lang === "bn" ? "সচরাচর জিজ্ঞাসা" : "Frequently asked questions"}>
         <SectionHeader eyebrow={t.mpFaqTitle} title={t.mpFaqTitle} />
         <div className="space-y-3">
           {FAQS.map((faq) => (
@@ -418,7 +417,9 @@ function SectionHeader({
               +880 1625-222458
             </a>
           </div>
-          <p className="mt-4 text-sm text-muted">Dhaka, Bangladesh</p>
+          <p className="mt-4 text-sm text-muted">
+            {lang === "bn" ? "ঢাকা, বাংলাদেশ" : "Dhaka, Bangladesh"}
+          </p>
         </div>
       </section>
     </div>

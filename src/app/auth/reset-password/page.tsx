@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { LogoMark } from "@/components/Logo";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Set a new password after following a recovery link.
@@ -14,6 +15,8 @@ import { LogoMark } from "@/components/Logo";
  * says so and points back to the login page to request a fresh link.
  */
 function ResetPasswordForm() {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const [sessionChecked, setSessionChecked] = useState(false);
   const [hasSession, setHasSession] = useState(false);
   const [password, setPassword] = useState("");
@@ -38,16 +41,16 @@ function ResetPasswordForm() {
     return (
       <div className="rounded-lg border border-subtle bg-surface p-6 text-center">
         <p className="text-base font-bold text-primary">
-          Sign-in is not set up yet
+          {bn ? "সাইন-ইন এখনো সেট হয়নি" : "Sign-in is not set up yet"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-secondary">
-          Supabase Auth is not configured on this deployment yet.
+          {bn ? "এই ডিপ্লয়মেন্টে Supabase Auth কনফিগার করা নেই।" : "Supabase Auth is not configured on this deployment yet."}
         </p>
         <Link
           href="/"
           className="mt-5 inline-block rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
         >
-          Back to homepage
+          {bn ? "হোমপেজে ফিরে যান" : "Back to homepage"}
         </Link>
       </div>
     );
@@ -56,7 +59,7 @@ function ResetPasswordForm() {
   if (!sessionChecked) {
     return (
       <div className="rounded-lg border border-subtle bg-surface p-6 text-sm text-muted">
-        Checking your reset link…
+        {bn ? "রিসেট লিংক যাচাই হচ্ছে…" : "Checking your reset link…"}
       </div>
     );
   }
@@ -65,17 +68,18 @@ function ResetPasswordForm() {
     return (
       <div className="rounded-lg border border-subtle bg-surface p-6 text-center">
         <p className="text-base font-bold text-primary">
-          This reset link has expired or was already used
+          {bn ? "রিসেট লিংকের মেয়াদ শেষ বা ইতিমধ্যে ব্যবহৃত হয়েছে" : "This reset link has expired or was already used"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-secondary">
-          Reset links work once and last 60 minutes. Request a fresh one from
-          the sign-in page and open it in this browser.
+          {bn
+            ? "রিসেট লিংক একবারই কাজ করে এবং ৬০ মিনিট থাকে। সাইন-ইন পাতা থেকে নতুন লিংক নিন এবং এই ব্রাউজারে খুলুন।"
+            : "Reset links work once and last 60 minutes. Request a fresh one from the sign-in page and open it in this browser."}
         </p>
         <Link
           href="/login"
           className="mt-5 inline-block rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
         >
-          Back to sign-in
+          {bn ? "সাইন-ইনে ফিরে যান" : "Back to sign-in"}
         </Link>
       </div>
     );
@@ -85,17 +89,18 @@ function ResetPasswordForm() {
     return (
       <div className="rounded-lg border border-subtle bg-surface p-6 text-center">
         <p className="text-base font-bold text-primary">
-          Your password is set
+          {bn ? "আপনার পাসওয়ার্ড সেট হয়েছে" : "Your password is set"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-secondary">
-          Sign in with your email and the new password to open the admin
-          console.
+          {bn
+            ? "অ্যাডমিন কনসোল খুলতে ইমেইল ও নতুন পাসওয়ার্ড দিয়ে সাইন ইন করুন।"
+            : "Sign in with your email and the new password to open the admin console."}
         </p>
         <Link
           href="/login"
           className="mt-5 inline-block rounded-lg bg-crimson px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
         >
-          Sign in now
+          {bn ? "এখনই সাইন ইন" : "Sign in now"}
         </Link>
       </div>
     );
@@ -105,11 +110,11 @@ function ResetPasswordForm() {
     e.preventDefault();
     setError(null);
     if (password.length < 8) {
-      setError("Choose a password of at least 8 characters.");
+      setError(bn ? "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড বেছে নিন।" : "Choose a password of at least 8 characters.");
       return;
     }
     if (password !== confirm) {
-      setError("The two passwords do not match.");
+      setError(bn ? "দুটি পাসওয়ার্ড মিলছে না।" : "The two passwords do not match.");
       return;
     }
     setBusy(true);
@@ -125,7 +130,9 @@ function ResetPasswordForm() {
     setBusy(false);
     if (updateError) {
       setError(
-        "Could not set the password — the link may have expired. Request a fresh one from the sign-in page.",
+        bn
+          ? "পাসওয়ার্ড সেট করা যায়নি — লিংকের মেয়াদ শেষ থাকতে পারে। সাইন-ইন পাতা থেকে নতুন লিংক নিন।"
+          : "Could not set the password — the link may have expired. Request a fresh one from the sign-in page.",
       );
       return;
     }
@@ -139,7 +146,7 @@ function ResetPasswordForm() {
     >
       <label className="block">
         <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
-          New password
+          {bn ? "নতুন পাসওয়ার্ড" : "New password"}
         </span>
         <input
           type="password"
@@ -148,13 +155,13 @@ function ResetPasswordForm() {
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="At least 8 characters"
+          placeholder={bn ? "কমপক্ষে ৮ অক্ষর" : "At least 8 characters"}
           className="w-full rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-crimson focus:outline-none"
         />
       </label>
       <label className="mt-4 block">
         <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted">
-          Confirm new password
+          {bn ? "পাসওয়ার্ড নিশ্চিত করুন" : "Confirm new password"}
         </span>
         <input
           type="password"
@@ -163,7 +170,7 @@ function ResetPasswordForm() {
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          placeholder="Type it again"
+          placeholder={bn ? "আবার লিখুন" : "Type it again"}
           className="w-full rounded-lg border border-subtle bg-elevated px-3 py-2.5 text-sm text-primary placeholder:text-muted focus:border-crimson focus:outline-none"
         />
       </label>
@@ -180,27 +187,29 @@ function ResetPasswordForm() {
         disabled={busy}
         className="mt-5 w-full rounded-lg bg-crimson px-4 py-3 text-sm font-extrabold text-white transition hover:bg-crimson-hover disabled:opacity-60"
       >
-        {busy ? "Setting password…" : "Set new password"}
+        {busy ? (bn ? "পাসওয়ার্ড সেট হচ্ছে…" : "Setting password…") : bn ? "নতুন পাসওয়ার্ড সেট করুন" : "Set new password"}
       </button>
     </form>
   );
 }
 
 export default function ResetPasswordPage() {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   return (
     <main className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col items-center justify-center px-4 py-12">
       <LogoMark size={64} />
       <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-primary">
-        Set a new password
+        {bn ? "নতুন পাসওয়ার্ড সেট করুন" : "Set a new password"}
       </h1>
       <p className="mt-1 text-center text-sm text-secondary">
-        For your KZ MOTORS admin account
+        {bn ? "আপনার KZ MOTORS অ্যাডমিন অ্যাকাউন্টের জন্য" : "For your KZ MOTORS admin account"}
       </p>
       <div className="mt-6 w-full">
         <Suspense
           fallback={
             <div className="rounded-lg border border-subtle bg-surface p-6 text-sm text-muted">
-              Loading…
+              {bn ? "লোড হচ্ছে…" : "Loading…"}
             </div>
           }
         >
@@ -211,7 +220,7 @@ export default function ResetPasswordPage() {
         href="/login"
         className="mt-6 text-sm font-semibold text-secondary hover:text-primary hover:underline"
       >
-        ← Back to sign-in
+        {bn ? "← সাইন-ইনে ফিরে যান" : "← Back to sign-in"}
       </Link>
     </main>
   );

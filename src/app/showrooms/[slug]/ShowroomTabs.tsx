@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useLanguage } from "@/context/AppContext";
 
 export type ShowroomTabId = "cars" | "auctions" | "sold";
 
-const TABS: { id: ShowroomTabId; label: string }[] = [
-  { id: "cars", label: "Available Cars" },
-  { id: "auctions", label: "Live Auctions" },
-  { id: "sold", label: "Recently Sold" },
+const TABS: { id: ShowroomTabId; en: string; bn: string }[] = [
+  { id: "cars", en: "Available Cars", bn: "খালি গাড়ি" },
+  { id: "auctions", en: "Live Auctions", bn: "লাইভ নিলাম" },
+  { id: "sold", en: "Recently Sold", bn: "সম্প্রতি বিক্রিত" },
 ];
 
 /**
@@ -23,6 +24,8 @@ export function ShowroomTabs({
   slug: string;
   counts: { cars: number; auctions: number; sold: number };
 }) {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const searchParams = useSearchParams();
   const active = (searchParams.get("tab") as ShowroomTabId | null) ?? "cars";
 
@@ -30,7 +33,7 @@ export function ShowroomTabs({
     <div
       className="no-scrollbar flex gap-1 overflow-x-auto border-b border-subtle"
       role="tablist"
-      aria-label="Showroom inventory"
+      aria-label={bn ? "শোরুমের তালিকা" : "Showroom inventory"}
     >
       {TABS.map((tab) => {
         const isActive = active === tab.id;
@@ -53,7 +56,7 @@ export function ShowroomTabs({
                 : "shrink-0 border-b-2 border-transparent px-4 py-3 text-sm font-semibold text-secondary transition hover:text-primary"
             }
           >
-            {tab.label}{" "}
+            {bn ? tab.bn : tab.en}{" "}
             <span className="tabular-nums text-muted">({count})</span>
           </Link>
         );
