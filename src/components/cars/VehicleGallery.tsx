@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import type { VehiclePhoto } from "@/lib/types";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Categorised photo gallery (skill §3H: 1 large hero + mosaic grid
@@ -23,6 +24,8 @@ export function VehicleGallery({
   photos: VehiclePhoto[];
   title: string;
 }) {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const [tab, setTab] = useState<"all" | "exterior" | "interior">("all");
   const [index, setIndex] = useState(0);
 
@@ -40,15 +43,15 @@ export function VehicleGallery({
   };
 
   const tabs: { id: "all" | "exterior" | "interior"; label: string }[] = [
-    { id: "all", label: `All (${counts.all})` },
-    { id: "exterior", label: `Exterior (${counts.exterior})` },
-    { id: "interior", label: `Interior (${counts.interior})` },
+    { id: "all", label: `${bn ? "সব" : "All"} (${counts.all})` },
+    { id: "exterior", label: `${bn ? "বাইরের অংশ" : "Exterior"} (${counts.exterior})` },
+    { id: "interior", label: `${bn ? "ভেতরের অংশ" : "Interior"} (${counts.interior})` },
   ];
 
   return (
     <div>
       {/* Tabs */}
-      <div className="flex gap-2" role="tablist" aria-label="Photo categories">
+      <div className="flex gap-2" role="tablist" aria-label={bn ? "ছবির ধরন" : "Photo categories"}>
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -82,10 +85,10 @@ export function VehicleGallery({
           priority
         />
         <span className="absolute left-3 top-3 rounded bg-[#10B981] px-2 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-          Available
+          {bn ? "খালি আছে" : "Available"}
         </span>
         <span className="absolute bottom-3 left-3 rounded bg-[rgba(11,13,16,0.85)] px-2.5 py-1.5 text-[13px] font-bold text-[#F8FAFC] backdrop-blur-md">
-          {current.view} · {currentIndex + 1} of {photos.length}
+          {current.view} · {bn ? `${currentIndex + 1}/${photos.length}` : `${currentIndex + 1} of ${photos.length}`}
         </span>
       </div>
 
@@ -99,7 +102,7 @@ export function VehicleGallery({
               key={photo.src}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show photo ${i + 1}: ${photo.view}`}
+              aria-label={bn ? `ছবি দেখুন ${i + 1}: ${photo.view}` : `Show photo ${i + 1}: ${photo.view}`}
               aria-pressed={active}
               className={`relative aspect-[4/3] overflow-hidden rounded-md transition ${
                 active
@@ -119,7 +122,7 @@ export function VehicleGallery({
         })}
       </div>
       <p className="mt-2 text-xs text-muted">
-        {current.view} — photo {currentIndex + 1} of {photos.length}.
+        {current.view} — {bn ? `ছবি ${currentIndex + 1}/${photos.length}` : `photo ${currentIndex + 1} of ${photos.length}`}.
       </p>
     </div>
   );

@@ -5,9 +5,11 @@ import { Catalog } from "@/components/Catalog";
 import { ChassisFinder } from "@/components/ChassisFinder";
 import { HowToOrder } from "@/components/HowToOrder";
 import { Dholaikhal, WhyUs } from "@/components/InfoSections";
+import { T } from "@/components/T";
 
 export const metadata: Metadata = {
   title: "Car Parts | KZ MOTORS",
+  alternates: { canonical: "/parts" },
   description:
     "Genuine Japanese reconditioned car parts in Dhaka, Bangladesh — engines, gearboxes, suspension, brakes, electrical, AC, body parts, lights, and hybrid parts for Axio, Premio, Allion, Corolla, Noah, and Hiace. Prices confirmed on enquiry.",
 };
@@ -23,7 +25,7 @@ export default function PartsPage() {
       <Hero />
       <Catalog />
       <ChassisFinder />
-      <div className="mx-auto max-w-3xl px-4"><InquiryForm kind="general" label="Parts enquiry / যন্ত্রাংশের অনুরোধ"/></div>
+      <div className="mx-auto max-w-3xl px-4"><InquiryForm kind="general" label={<T en="Parts enquiry" bn="যন্ত্রাংশের অনুরোধ" />}/></div>
       <HowToOrder />
       <Dholaikhal />
       <WhyUs />

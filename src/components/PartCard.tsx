@@ -91,7 +91,7 @@ export function PartCard({ part }: { part: Part }) {
           </button>
         </div>
       </div>
-    <Link className="mx-4 mb-4 text-sm text-red-500 underline" href={`/enquire/part/${encodeURIComponent(part.id)}`}>Send private enquiry / যোগাযোগ</Link>
+    <Link className="mx-4 mb-4 text-sm text-red-500 underline" href={`/enquire/part/${encodeURIComponent(part.id)}`}>{lang === "bn" ? "ব্যক্তিগত যোগাযোগ পাঠান" : "Send private enquiry"}</Link>
 </article>
   );
 }

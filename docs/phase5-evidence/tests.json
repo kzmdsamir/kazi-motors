@@ -1,0 +1,18 @@
+{
+  "npmTest": {
+    "testFiles": 13,
+    "testsPassed": 91,
+    "testsFailed": 0,
+    "note": "Phase 5 adds tests/phase5-sheet-sync.test.ts (10 tests): Suite A mocked-fetch sync units + Suite B PGlite migration 0008 (applied twice, idempotent)."
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exitCode": 0
+  },
+  "build": {
+    "command": "npm run build (NEXT_FONT_GOOGLE_MOCKED_RESPONSES sandbox-only font mock)",
+    "exitCode": 0,
+    "pages": 158,
+    "note": "Same 158 routes as Phase 4; next/font google mock used only in this sandbox, never in production/CI."
+  }
+}

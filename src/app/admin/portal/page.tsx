@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/server/authorization";
 import { PortalForm } from "@/components/portal/PortalForm";
 import { formatTimestampDhaka } from "@/lib/format";
 import Link from "next/link";
+import { T } from "@/components/T";
 export default async function PortalAccess({
   searchParams,
 }: {
@@ -28,25 +29,27 @@ export default async function PortalAccess({
   ]);
   return (
     <>
-      <h1 className="text-3xl font-bold">Showroom portal access</h1>
+      <h1 className="text-3xl font-bold"><T en="Showroom portal access" bn="শোরুম পোর্টাল প্রবেশ" /></h1>
       <p className="mt-3">
-        Administrator and Super Administrator invitation management. Global
-        Users permissions are unchanged.
+        <T
+          en="Administrator and Super Administrator invitation management. Global Users permissions are unchanged."
+          bn="প্রশাসক ও সুপার-প্রশাসক আমন্ত্রণ ব্যবস্থাপনা। গ্লোবাল ইউজার অনুমতি অপরিবর্তিত।"
+        />
       </p>
       <p className="mt-3 text-secondary">
-        Use an existing account UUID and showroom UUID. New auth accounts must
-        be provisioned by the owner in Supabase Auth; no account is created or
-        email sent here. Share the portal URL with the intended account through
-        an approved private channel. No public claiming or self-registration.
+        <T
+          en="Use an existing account UUID and showroom UUID. New auth accounts must be provisioned by the owner in Supabase Auth; no account is created or email sent here. Share the portal URL with the intended account through an approved private channel. No public claiming or self-registration."
+          bn="বিদ্যমান অ্যাকাউন্ট UUID ও শোরুম UUID ব্যবহার করুন। নতুন অ্যাকাউন্ট মালিককে Supabase Auth-এ তৈরি করতে হবে; এখানে কোনো অ্যাকাউন্ট তৈরি বা ইমেইল পাঠানো হয় না। অনুমোদিত ব্যক্তিগত চ্যানেলে ইচ্ছুক অ্যাকাউন্টের সাথে পোর্টাল URL শেয়ার করুন। কোনো পাবলিক দাবি বা সেলফ-রেজিস্ট্রেশন নেই।"
+        />
       </p>
       <PortalForm kind="invite" admin />
-      <h2 className="mt-8 text-xl font-bold">Invitations</h2>
+      <h2 className="mt-8 text-xl font-bold"><T en="Invitations" bn="আমন্ত্রণ" /></h2>
       {invites.error ? (
         <p role="alert">
-          Invitations unavailable. Review migration 0006 and permissions.
+          <T en="Invitations unavailable. Review migration 0006 and permissions." bn="আমন্ত্রণ অনুপলব্ধ। মাইগ্রেশন 0006 ও অনুমতি পর্যালোচনা করুন।" />
         </p>
       ) : !invites.data?.length ? (
-        <p>No invitations.</p>
+        <p><T en="No invitations." bn="কোনো আমন্ত্রণ নেই।" /></p>
       ) : (
         invites.data.map((i) => (
           <article
@@ -54,11 +57,11 @@ export default async function PortalAccess({
             className="mt-4 break-words rounded border border-subtle p-4"
           >
             <p>
-              Showroom: {i.showroom_id}
+              <T en="Showroom:" bn="শোরুম:" /> {i.showroom_id}
               <br />
-              Account: {i.profile_id}
+              <T en="Account:" bn="অ্যাকাউন্ট:" /> {i.profile_id}
               <br />
-              {i.member_role} · {i.state} · expiry{" "}
+              {i.member_role} · {i.state} · <T en="expiry" bn="মেয়াদ" />{" "}
               {formatTimestampDhaka(i.expires_at)} BST
             </p>
             {i.state === "pending" && (
@@ -67,11 +70,11 @@ export default async function PortalAccess({
           </article>
         ))
       )}
-      <h2 className="mt-8 text-xl font-bold">Memberships</h2>
+      <h2 className="mt-8 text-xl font-bold"><T en="Memberships" bn="সদস্যপদ" /></h2>
       {members.error ? (
-        <p role="alert">Memberships unavailable.</p>
+        <p role="alert"><T en="Memberships unavailable." bn="সদস্যপদ অনুপলব্ধ।" /></p>
       ) : !members.data?.length ? (
-        <p>No portal accounts or memberships.</p>
+        <p><T en="No portal accounts or memberships." bn="কোনো পোর্টাল অ্যাকাউন্ট বা সদস্যপদ নেই।" /></p>
       ) : (
         members.data.map((m) => (
           <article
@@ -79,20 +82,20 @@ export default async function PortalAccess({
             className="mt-4 break-words rounded border border-subtle p-4"
           >
             <p>
-              Showroom: {m.showroom_id}
+              <T en="Showroom:" bn="শোরুম:" /> {m.showroom_id}
               <br />
-              Account: {m.profile_id}
+              <T en="Account:" bn="অ্যাকাউন্ট:" /> {m.profile_id}
               <br />
-              {m.member_role} · {m.active ? "active" : "revoked"}
+              {m.member_role} · {m.active ? <T en="active" bn="সক্রিয়" /> : <T en="revoked" bn="প্রত্যাহৃত" />}
             </p>
             {m.active && <PortalForm kind="revoke-member" admin record={m} />}
           </article>
         ))
       )}
       <nav className="mt-6 flex gap-4">
-        {page > 1 && <Link href={`?page=${page - 1}`}>Previous</Link>}
+        {page > 1 && <Link href={`?page=${page - 1}`}><T en="Previous" bn="আগের" /></Link>}
         {Math.max(invites.count || 0, members.count || 0) > page * 20 && (
-          <Link href={`?page=${page + 1}`}>Next</Link>
+          <Link href={`?page=${page + 1}`}><T en="Next" bn="পরের" /></Link>
         )}
       </nav>
     </>

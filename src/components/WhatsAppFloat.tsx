@@ -2,6 +2,7 @@
 
 import { WHATSAPP_LINK } from "@/lib/config/contact";
 import { useCompareIds } from "@/lib/compare";
+import { useLanguage } from "@/context/AppContext";
 
 function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
@@ -16,6 +17,8 @@ function WhatsAppIcon({ className = "h-6 w-6" }: { className?: string }) {
  * it never overlaps it.
  */
 export function WhatsAppFloat({ hidden = false }: { hidden?: boolean }) {
+  const { lang } = useLanguage();
+  const waLabel = lang === "bn" ? "WhatsApp-এ কথা বলুন" : "Chat on WhatsApp";
   const compareIds = useCompareIds();
   if (hidden || compareIds.length > 0) return null;
 
@@ -24,8 +27,8 @@ export function WhatsAppFloat({ hidden = false }: { hidden?: boolean }) {
       href={WHATSAPP_LINK}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
-      title="Chat on WhatsApp"
+      aria-label={waLabel}
+      title={waLabel}
       className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-live text-white shadow-lg transition hover:brightness-110 sm:h-14 sm:w-14"
     >
       <WhatsAppIcon />

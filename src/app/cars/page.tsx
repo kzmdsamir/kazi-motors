@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getVehiclesAsync } from "@/lib/data";
 import type { Vehicle } from "@/lib/types";
+import { T } from "@/components/T";
 import { FilterStrip } from "@/components/cars/FilterStrip";
 import { VehicleCard } from "@/components/cars/VehicleCard";
 import { WatchlistCars } from "@/components/cars/WatchlistCars";
@@ -68,6 +69,8 @@ function matches(vehicle: Vehicle, sp: CarsSearchParams): boolean {
   return true;
 }
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kazi-motors-app.vercel.app";
+
 function sortVehicles(vehicles: Vehicle[], sort: string | undefined): Vehicle[] {
   const sorted = [...vehicles];
   switch (sort) {
@@ -99,20 +102,49 @@ export default async function CarsPage({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Cars for sale in Dhaka",
+            numberOfItems: vehicles.length,
+            itemListElement: vehicles.map((v, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: `${SITE}/cars/${v.slug}`,
+              name: `${v.year} ${v.make} ${v.model}`,
+            })),
+          }),
+        }}
+      />
       <header className="mb-5">
         <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC] sm:text-3xl">
-          Explore Cars
+          <T en="Explore Cars" bn="গাড়ি ঘুরে দেখুন" />
         </h1>
         <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
-          Cars for sale in Dhaka from KZ Motors — honest specs, real prices,
-          WhatsApp inquiry.
+          <T
+            en={
+              <>
+                Cars for sale in Dhaka from KZ Motors — honest specs, real
+                prices, WhatsApp inquiry.
+              </>
+            }
+            bn={
+              <>
+                KZ Motors-এর ঢাকায় বিক্রয়ের গাড়ি — সৎ স্পেক, বাস্তব দাম,
+                WhatsApp-এ জিজ্ঞাসা।
+              </>
+            }
+          />
         </p>
       </header>
 
       <Suspense
         fallback={
           <div className="rounded-lg border border-[#E5E7EB] bg-white p-3 text-sm text-[#6B7280] dark:border-[#262B35] dark:bg-[#13161B]">
-            Loading filters…
+            <T en="Loading filters…" bn="ফিল্টার লোড হচ্ছে…" />
           </div>
         }
       >
@@ -127,23 +159,35 @@ export default async function CarsPage({
             aria-live="polite"
             className="mt-4 text-sm font-semibold text-[#4B5563] tabular-nums dark:text-[#9CA3AF]"
           >
-            {count} {count === 1 ? "car" : "cars"}
+            {count} <T en={count === 1 ? "car" : "cars"} bn={count === 1 ? "টি গাড়ি" : "টি গাড়ি"} />
           </p>
 
           {count === 0 ? (
             <div className="mt-4 rounded-lg border border-[#E5E7EB] bg-white px-6 py-12 text-center dark:border-[#262B35] dark:bg-[#13161B]">
               <h2 className="text-lg font-bold text-[#111827] dark:text-[#F8FAFC]">
-                No cars match these filters
+                <T en="No cars match these filters" bn="এই ফিল্টারে কোনো গাড়ি মেলেনি" />
               </h2>
               <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9CA3AF]">
-                Try widening the price range or clearing a filter — only two cars
-                are listed right now.
+                <T
+                  en={
+                    <>
+                      Try widening the price range or clearing a filter — only
+                      two cars are listed right now.
+                    </>
+                  }
+                  bn={
+                    <>
+                      দামের পরিসর বড় করুন বা ফিল্টার মুছে দেখুন — এখন মাত্র দুটি
+                      গাড়ি তালিকাভুক্ত আছে।
+                    </>
+                  }
+                />
               </p>
               <Link
                 href="/cars"
                 className="mt-5 inline-block rounded-lg bg-[#E61E2A] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#FF2E3B]"
               >
-                Clear filters
+                <T en="Clear filters" bn="ফিল্টার মুছুন" />
               </Link>
             </div>
           ) : (

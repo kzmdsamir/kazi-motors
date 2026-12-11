@@ -34,7 +34,7 @@ export function QuickFinderBar({
   bodyTypes: string[];
 }) {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t , lang } = useLanguage();
   const PRICE_RANGES = usePriceRanges(t);
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
@@ -58,7 +58,7 @@ export function QuickFinderBar({
       onSubmit={handleSearch}
       className="mt-8 grid grid-cols-1 gap-3 rounded-lg border border-subtle bg-surface p-4 shadow-xl sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto]"
       role="search"
-      aria-label="Find a car"
+      aria-label={lang === "bn" ? "গাড়ি খুঁজুন" : "Find a car"}
     >
       <label className="block">
         <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-muted">
@@ -67,7 +67,7 @@ export function QuickFinderBar({
         <select
           value={brand}
           onChange={(e) => setBrand(e.target.value)}
-          aria-label="Brand"
+          aria-label={lang === "bn" ? "ব্র্যান্ড" : "Brand"}
           className={SELECT_CLASS}
         >
           <option value="">{t.mpFinderAllBrands}</option>
@@ -86,7 +86,7 @@ export function QuickFinderBar({
         <select
           value={model}
           onChange={(e) => setModel(e.target.value)}
-          aria-label="Model"
+          aria-label={lang === "bn" ? "মডেল" : "Model"}
           className={SELECT_CLASS}
         >
           <option value="">{t.mpFinderAllModels}</option>
@@ -105,7 +105,7 @@ export function QuickFinderBar({
         <select
           value={priceRange}
           onChange={(e) => setPriceRange(e.target.value as PriceRange)}
-          aria-label="Price range in BDT"
+          aria-label={lang === "bn" ? "দামের পরিসর (BDT)" : "Price range in BDT"}
           className={SELECT_CLASS}
         >
           {PRICE_RANGES.map((r) => (
@@ -123,7 +123,7 @@ export function QuickFinderBar({
         <select
           value={bodyType}
           onChange={(e) => setBodyType(e.target.value)}
-          aria-label="Body type"
+          aria-label={lang === "bn" ? "বডি টাইপ" : "Body type"}
           className={SELECT_CLASS}
         >
           <option value="">{t.mpFinderAllBodies}</option>

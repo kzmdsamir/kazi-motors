@@ -1,0 +1,24 @@
+{
+  "checked": 13,
+  "failed": 0,
+  "minBnChars": 528,
+  "maxBnChars": 8761,
+  "method": "puppeteer: for each public route click Header 'বাংলা' toggle, count Bengali codepoints in body.innerText (MIN_BN=25)",
+  "routes": {
+    "/": 2739,
+    "/cars": 596,
+    "/cars/2003-toyota-succeed": 1077,
+    "/showrooms": 8321,
+    "/showrooms/ab-car-showroom": 876,
+    "/parts": 6314,
+    "/auctions": 1364,
+    "/auctions/live": 528,
+    "/privacy": 2370,
+    "/terms": 2731,
+    "/sell-your-car": 637,
+    "/login": 531,
+    "/enquire/car/1": 528
+  },
+  "pageErrors": 0,
+  "note": "Admin/portal Bangla verified by typecheck + code review only: browser verification would require an owner login, which the agent never asks for."
+}

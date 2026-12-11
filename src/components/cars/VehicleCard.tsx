@@ -8,6 +8,7 @@ import { formatCC, formatBDT } from "@/lib/format";
 import { vehicleInquiryLink } from "@/lib/whatsapp";
 import { toggleCompare, useCompareIds } from "@/lib/compare";
 import { toggleWatchlist, useWatchlistIds } from "@/lib/watchlist";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Vehicle card — skill §3E: a 3:2 photo frame when verified photos exist
@@ -18,6 +19,8 @@ import { toggleWatchlist, useWatchlistIds } from "@/lib/watchlist";
  * compare checkbox stop propagation so they never trigger navigation.
  */
 export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const compareIds = useCompareIds();
   const watchlistIds = useWatchlistIds();
   const compared = compareIds.includes(vehicle.slug);
@@ -26,7 +29,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
   // of `papers`, amber); Probox -> "Papers all updated".
   const papersLine = vehicle.taxTokenExpired
     ? vehicle.papers.split("—")[0].trim()
-    : `Papers ${vehicle.papers.toLowerCase()}`;
+    : `${bn ? "কাগজপত্র" : "Papers"} ${vehicle.papers.toLowerCase()}`;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-white transition hover:border-[#E61E2A]/50 hover:shadow-lg dark:border-[#262B35] dark:bg-[#13161B] dark:hover:border-[#E61E2A]/60">
@@ -57,14 +60,14 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
                 {vehicle.make} {vehicle.model}
               </span>
               <span className="mt-1 rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#F8FAFC]">
-                Photos coming soon
+                {bn ? "ছবি শীঘ্রই আসবে" : "Photos coming soon"}
               </span>
             </>
           )}
 
           {/* Top-left status pill */}
           <span className="absolute left-3 top-3 rounded bg-[#10B981] px-2 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
-            Available
+            {bn ? "খালি আছে" : "Available"}
           </span>
 
           {/* Top-right compare checkbox */}
@@ -77,10 +80,10 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
               checked={compared}
               onChange={() => toggleCompare(vehicle.slug)}
               onClick={(event) => event.stopPropagation()}
-              aria-label={`Compare ${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+              aria-label={bn ? `তুলনা করুন ${vehicle.year} ${vehicle.make} ${vehicle.model}` : `Compare ${vehicle.year} ${vehicle.make} ${vehicle.model}`}
               className="h-3.5 w-3.5 accent-[#E61E2A]"
             />
-            Compare
+            {bn ? "তুলনা" : "Compare"}
           </label>
 
           {/* Bottom-left HUD pill */}
@@ -108,8 +111,12 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
             aria-pressed={watchlisted}
             aria-label={
               watchlisted
-                ? `Remove ${vehicle.year} ${vehicle.make} ${vehicle.model} from watchlist`
-                : `Save ${vehicle.year} ${vehicle.make} ${vehicle.model} to watchlist`
+                ? bn
+                  ? `${vehicle.year} ${vehicle.make} ${vehicle.model} ওয়াচলিস্ট থেকে সরান`
+                  : `Remove ${vehicle.year} ${vehicle.make} ${vehicle.model} from watchlist`
+                : bn
+                  ? `${vehicle.year} ${vehicle.make} ${vehicle.model} ওয়াচলিস্টে সংরক্ষণ করুন`
+                  : `Save ${vehicle.year} ${vehicle.make} ${vehicle.model} to watchlist`
             }
             className="shrink-0 rounded-md p-1 text-xl leading-none transition hover:bg-black/5 dark:hover:bg-white/10"
           >
@@ -137,7 +144,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
 
         {/* 2-line spec summary */}
         <p className="mt-2 text-[13px] leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
-          {vehicle.colour} · Reg {vehicle.regYear ?? 'Not stated'} · {vehicle.location}
+          {vehicle.colour} · {bn ? "নিবন্ধন" : "Reg"} {vehicle.regYear ?? (bn ? "উল্লেখ নেই" : "Not stated")} · {vehicle.location}
         </p>
         <p
           className={`mt-0.5 text-[13px] leading-relaxed ${
@@ -173,6 +180,8 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
  * Exported from this file so the detail page needs no extra module.
  */
 export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
+  const { lang } = useLanguage();
+  const bn = lang === "bn";
   const watchlistIds = useWatchlistIds();
   const watchlisted = watchlistIds.includes(vehicle.slug);
   const [shareState, setShareState] = useState<"idle" | "shared" | "copied">(
@@ -181,7 +190,9 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
 
   const handleShare = async () => {
     const url = window.location.href;
-    const title = `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Dhaka`;
+    const title = bn
+      ? `${vehicle.year} ${vehicle.make} ${vehicle.model} — ঢাকায় বিক্রয়ের জন্য`
+      : `${vehicle.year} ${vehicle.make} ${vehicle.model} for sale in Dhaka`;
     const text = `${title} — ${formatBDT(vehicle.askingPrice)}`;
     try {
       if (navigator.share) {
@@ -212,7 +223,7 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
           <p className="text-lg font-extrabold text-[#111827] tabular-nums dark:text-[#F8FAFC]">
             {formatBDT(vehicle.askingPrice)}
             <span className="ml-2 text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">
-              Asking price
+              {bn ? "চাওয়া দাম" : "Asking price"}
             </span>
           </p>
         </div>
@@ -222,7 +233,7 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
           rel="noopener noreferrer"
           className="rounded-lg bg-[#10B981] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#059669]"
         >
-          WhatsApp Inquiry
+          {bn ? "WhatsApp-এ জিজ্ঞাসা" : "WhatsApp Inquiry"}
         </a>
         <button
           type="button"
@@ -230,8 +241,8 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
           aria-pressed={watchlisted}
           aria-label={
             watchlisted
-              ? "Remove from watchlist"
-              : "Save to watchlist"
+              ? bn ? "ওয়াচলিস্ট থেকে সরান" : "Remove from watchlist"
+              : bn ? "ওয়াচলিস্টে সংরক্ষণ করুন" : "Save to watchlist"
           }
           className="rounded-lg border border-[#E5E7EB] px-3 py-2.5 text-lg leading-none transition hover:border-[#E61E2A] dark:border-[#262B35]"
         >
@@ -248,10 +259,10 @@ export function VehicleActionBar({ vehicle }: { vehicle: Vehicle }) {
           className="rounded-lg border border-[#E5E7EB] px-3 py-2.5 text-sm font-bold text-[#4B5563] transition hover:border-[#E61E2A] hover:text-[#E61E2A] dark:border-[#262B35] dark:text-[#9CA3AF]"
         >
           {shareState === "copied"
-            ? "Link copied"
+            ? bn ? "লিংক কপি হয়েছে" : "Link copied"
             : shareState === "shared"
-              ? "Shared"
-              : "Share"}
+              ? bn ? "শেয়ার হয়েছে" : "Shared"
+              : bn ? "শেয়ার" : "Share"}
         </button>
       </div>
     </div>

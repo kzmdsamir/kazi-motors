@@ -4,6 +4,7 @@ import { AuctionCreateForm } from "@/components/admin/AuctionCreateForm";
 import { AuctionRowActions } from "@/components/admin/AuctionRowActions";
 import { formatBDT, formatTimestampDhaka } from "@/lib/format";
 import Link from "next/link";
+import { T } from "@/components/T";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,7 @@ export default async function AdminAuctions({
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Auctions</h1>
+      <h1 className="text-3xl font-bold"><T en="Auctions" bn="নিলাম" /></h1>
       <p className="mt-3 text-secondary">
         Administrator and Super Administrator management. Every create,
         reschedule, cancel and close writes an audit entry. Nothing is ever
@@ -72,7 +73,7 @@ export default async function AdminAuctions({
         <AuctionCloser />
       </div>
 
-      <h2 className="mt-8 text-xl font-bold">Schedule an auction</h2>
+      <h2 className="mt-8 text-xl font-bold"><T en="Schedule an auction" bn="নিলাম নির্ধারণ করুন" /></h2>
       {vehicles.error || !vehicles.data?.length ? (
         <p role="alert" className="mt-3 text-sm text-secondary">
           {vehicles.error
@@ -91,19 +92,21 @@ export default async function AdminAuctions({
       )}
 
       <div className="mt-8 flex items-center justify-between gap-4">
-        <h2 className="text-xl font-bold">All auctions</h2>
+        <h2 className="text-xl font-bold"><T en="All auctions" bn="সব নিলাম" /></h2>
         <p className="text-sm text-secondary tabular-nums">
-          {total} total · page {page} of {pages}
+          <T en={`${total} total · page ${page} of ${pages}`} bn={`মোট ${total} · পাতা ${page} / ${pages}`} />
         </p>
       </div>
       {list.error ? (
         <p role="alert" className="mt-4">
-          Auctions unavailable — review migration 0007 and permissions.
+          <T en="Auctions unavailable — review migration 0007 and permissions." bn="নিলাম অনুপলব্ধ — মাইগ্রেশন 0007 ও অনুমতি পর্যালোচনা করুন।" />
         </p>
       ) : rows.length === 0 ? (
         <p className="mt-4 text-secondary">
-          No auctions yet. Nothing is scheduled — create the first real
-          auction above; no sample data exists.
+          <T
+            en="No auctions yet. Nothing is scheduled — create the first real auction above; no sample data exists."
+            bn="এখনো কোনো নিলাম নেই। কিছুই নির্ধারিত হয়নি — উপরে প্রথম বাস্তব নিলাম তৈরি করুন; কোনো নমুনা ডেটা নেই।"
+          />
         </p>
       ) : (
         <div className="mt-4 space-y-4">
@@ -128,35 +131,35 @@ export default async function AdminAuctions({
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
                   <div>
-                    <dt className="text-xs text-muted">Starts</dt>
+                    <dt className="text-xs text-muted"><T en="Starts" bn="শুরু" /></dt>
                     <dd>{formatTimestampDhaka(a.starts_at)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted">Ends</dt>
+                    <dt className="text-xs text-muted"><T en="Ends" bn="শেষ" /></dt>
                     <dd>{formatTimestampDhaka(a.ends_at)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted">Starting</dt>
+                    <dt className="text-xs text-muted"><T en="Starting" bn="শুরুর দাম" /></dt>
                     <dd className="font-mono">{formatBDT(a.starting_price)}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted">Reserve (private)</dt>
+                    <dt className="text-xs text-muted"><T en="Reserve (private)" bn="রিজার্ভ (ব্যক্তিগত)" /></dt>
                     <dd className="font-mono">
                       {a.reserve_price != null
                         ? formatBDT(a.reserve_price)
-                        : "No reserve"}
+                        : <T en="No reserve" bn="রিজার্ভ নেই" />}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted">Highest bid</dt>
+                    <dt className="text-xs text-muted"><T en="Highest bid" bn="সর্বোচ্চ বিড" /></dt>
                     <dd className="font-mono">
                       {a.current_highest_bid != null
                         ? formatBDT(a.current_highest_bid)
-                        : "No bids"}
+                        : <T en="No bids" bn="কোনো বিড নেই" />}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-muted">Bids</dt>
+                    <dt className="text-xs text-muted"><T en="Bids" bn="বিড" /></dt>
                     <dd className="font-mono tabular-nums">{a.bid_count}</dd>
                   </div>
                 </dl>
@@ -172,11 +175,11 @@ export default async function AdminAuctions({
             <nav className="flex gap-3 text-sm">
               {page > 1 ? (
                 <Link href={`/admin/auctions?page=${page - 1}`}>
-                  ← Previous
+                  <T en="← Previous" bn="← আগের" />
                 </Link>
               ) : null}
               {page < pages ? (
-                <Link href={`/admin/auctions?page=${page + 1}`}>Next →</Link>
+                <Link href={`/admin/auctions?page=${page + 1}`}><T en="Next →" bn="পরের →" /></Link>
               ) : null}
             </nav>
           ) : null}

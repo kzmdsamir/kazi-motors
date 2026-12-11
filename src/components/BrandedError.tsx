@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/Logo";
+import { T } from "@/components/T";
 
 /**
  * Shared branded error / 404 / loading shell (Garage HUD). Used by
@@ -13,9 +14,9 @@ export function BrandedError({
   copy,
   action,
 }: {
-  code: string;
-  title: string;
-  copy: string;
+  code: React.ReactNode;
+  title: React.ReactNode;
+  copy: React.ReactNode;
   action?: React.ReactNode;
 }) {
   return (
@@ -39,13 +40,13 @@ export function BrandedError({
             href="/"
             className="rounded-lg bg-crimson px-5 py-3 text-sm font-extrabold text-white transition hover:bg-crimson-hover"
           >
-            Back to homepage
+            <T en="Back to homepage" bn="হোমপেজে ফিরে যান" />
           </Link>
           <Link
             href="/cars"
             className="rounded-lg border border-subtle bg-surface px-5 py-3 text-sm font-bold text-primary transition hover:border-crimson"
           >
-            Browse cars
+            <T en="Browse cars" bn="গাড়ি দেখুন" />
           </Link>
         </div>
       </div>
@@ -67,7 +68,7 @@ export function PageSkeleton({ lines = 3 }: { lines?: number }) {
           />
         ))}
       </div>
-      <p className="sr-only">Loading…</p>
+      <p className="sr-only"><T en="Loading…" bn="লোড হচ্ছে…" /></p>
     </main>
   );
 }

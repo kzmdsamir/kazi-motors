@@ -29,6 +29,7 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://kazi-motors-app.vercel.app";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "KZ MOTORS — Buy, Sell & Upgrade Cars in Bangladesh | Dhaka",
   description:
     "KZ MOTORS is Dhaka's car marketplace: buy genuine reconditioned cars, browse 140 Uttara showrooms, follow live auctions, and order genuine Japanese reconditioned car parts — all with honest papers and WhatsApp support.",
@@ -141,6 +142,23 @@ export default async function RootLayout({
                 url: WHATSAPP_LINK,
                 areaServed: "BD",
                 availableLanguage: ["en", "bn"],
+              },
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "KZ MOTORS",
+              url: SITE_URL,
+              inLanguage: ["en", "bn"],
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/cars?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
               },
             }),
           }}

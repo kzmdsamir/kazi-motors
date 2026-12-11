@@ -9,6 +9,9 @@ import { showroomInquiryLink } from "@/lib/whatsapp";
 import { formatRating } from "@/lib/format";
 import { showroomInitials } from "@/components/showrooms/ShowroomCard";
 import { ShowroomTabs, type ShowroomTabId } from "./ShowroomTabs";
+import { T } from "@/components/T";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kazi-motors-app.vercel.app";
 
 export async function generateStaticParams() {
   return (await getShowroomsAsync()).map((s) => ({ slug: s.slug }));
@@ -33,6 +36,12 @@ const TAB_LABELS: Record<ShowroomTabId, string> = {
   cars: "Available Cars",
   auctions: "Live Auctions",
   sold: "Recently Sold",
+};
+
+const TAB_LABELS_BN: Record<ShowroomTabId, string> = {
+  cars: "খালি গাড়ি",
+  auctions: "লাইভ নিলাম",
+  sold: "সম্প্রতি বিক্রিত",
 };
 
 export default async function ShowroomPage({
@@ -78,6 +87,14 @@ export default async function ShowroomPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Showrooms", item: `${SITE}/showrooms` },
+        { "@type": "ListItem", position: 3, name: showroom.name, item: `${SITE}/showrooms/${showroom.slug}` },
+      ],
+    },
     name: showroom.name,
     address: {
       "@type": "PostalAddress",
@@ -117,7 +134,7 @@ export default async function ShowroomPage({
                   {showroom.name}
                 </h1>
                 <p className="mt-2 text-sm text-white/85">
-                  {showroom.sector} · Uttara, Dhaka
+                  {showroom.sector} · <T en="Uttara, Dhaka" bn="উত্তরা, ঢাকা" />
                 </p>
               </div>
             </div>
@@ -137,7 +154,7 @@ export default async function ShowroomPage({
                   {showroom.name}
                 </h1>
                 <p className="mt-2 text-sm text-secondary">
-                  {showroom.sector} · Uttara, Dhaka
+                  {showroom.sector} · <T en="Uttara, Dhaka" bn="উত্তরা, ঢাকা" />
                 </p>
               </div>
             </div>
@@ -159,31 +176,31 @@ export default async function ShowroomPage({
                 {showroom.type} · {showroom.sector}
               </p>
               <p className="mt-2 text-sm font-medium text-amber-400 tabular-nums">
-                {rating === "Not rated" ? "Not rated" : `★ ${rating}`}
+                {rating === "Not rated" ? <T en="Not rated" bn="রেটিং নেই" /> : `★ ${rating}`}
               </p>
             </div>
 
             <dl className="mt-6 space-y-4 border-t border-subtle pt-5 text-sm">
               <div className="text-center">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Area
+                  <T en="Area" bn="এলাকা" />
                 </dt>
                 <dd className="mt-1 leading-relaxed text-primary">
-                  {showroom.sector} · Uttara, Dhaka
+                  {showroom.sector} · <T en="Uttara, Dhaka" bn="উত্তরা, ঢাকা" />
                 </dd>
               </div>
               {showroom.hours ? (
                 <div className="text-center">
                   <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                    Business hours
+                    <T en="Business hours" bn="খোলার সময়" />
                   </dt>
                   <dd className="mt-1 text-primary">{showroom.hours}</dd>
                 </div>
               ) : null}
               <div className="text-center">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  Phone
-                </dt>
+                  <T en="Phone" bn="ফোন" />
+                  </dt>
                 <dd className="mt-1">
                   <a
                     href="tel:+8801625222458"
@@ -201,12 +218,25 @@ export default async function ShowroomPage({
               rel="noopener noreferrer"
               className="mt-6 flex items-center justify-center gap-2 rounded-md bg-live px-4 py-3 text-sm font-bold text-white transition hover:bg-[#059669]"
             >
-              WhatsApp Inquiry
+              <T en="WhatsApp Inquiry" bn="WhatsApp-এ জিজ্ঞাসা" />
             </a>
             <p className="mt-3 text-center text-xs leading-relaxed text-muted">
-              The showroom&rsquo;s own phone number and street address are
-              not published — contact KZ MOTORS on WhatsApp and we will
-              help you reach this showroom.
+              <T
+                en={
+                  <>
+                    The showroom&rsquo;s own phone number and street address are
+                    not published — contact KZ MOTORS on WhatsApp and we will
+                    help you reach this showroom.
+                  </>
+                }
+                bn={
+                  <>
+                    শোরুমের নিজস্ব ফোন নম্বর ও ঠিকানা প্রকাশ করা হয় না — WhatsApp-এ
+                    KZ MOTORS-এর সাথে যোগাযোগ করুন, আমরা এই শোরুমে পৌঁছাতে
+                    সাহায্য করব।
+                  </>
+                }
+              />
             </p>
             <iframe
               title={`Map of ${mapArea}`}
@@ -231,55 +261,97 @@ export default async function ShowroomPage({
           {tab === "cars" && vehicles.length > 0 && <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{vehicles.map(v=><VehicleCard key={v.slug} vehicle={v}/>)}</div>}
           {tab === "cars" && !vehicles.length && (
             <div className="rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
-              <p className="text-lg font-bold">No cars listed yet</p>
+              <p className="text-lg font-bold"><T en="No cars listed yet" bn="এখনো কোনো গাড়ি তালিকাভুক্ত নেই" /></p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
-                {showroom.name} has no vehicles listed on KZ MOTORS yet.
-                Listings appear here as soon as the showroom lists a car with
-                us.
+                <T
+                  en={
+                    <>
+                      {showroom.name} has no vehicles listed on KZ MOTORS yet.
+                      Listings appear here as soon as the showroom lists a car
+                      with us.
+                    </>
+                  }
+                  bn={
+                    <>
+                      {showroom.name}-এর KZ MOTORS-এ এখনো কোনো গাড়ি তালিকাভুক্ত
+                      হয়নি। শোরুম যখন আমাদের সাথে গাড়ি তালিকাভুক্ত করবে, তখনই
+                      এখানে দেখা যাবে।
+                    </>
+                  }
+                />
               </p>
               <Link
                 href="/cars"
                 className="mt-6 inline-flex rounded-md bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
               >
-                Browse all cars
+                <T en="Browse all cars" bn="সব গাড়ি দেখুন" />
               </Link>
             </div>
           )}
           {tab === "auctions" && (
             <div className="rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
               <p className="text-lg font-bold">
-                No live auctions at this showroom
+                <T en="No live auctions at this showroom" bn="এই শোরুমে কোনো লাইভ নিলাম নেই" />
               </p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
-                {showroom.name} has no live auctions running right now. Live
-                auctions will appear here once the auction system opens.
+                <T
+                  en={
+                    <>
+                      {showroom.name} has no live auctions running right now.
+                      Live auctions will appear here once the auction system
+                      opens.
+                    </>
+                  }
+                  bn={
+                    <>
+                      {showroom.name}-এ এখনো কোনো লাইভ নিলাম চলছে না। নিলাম ব্যবস্থা
+                      চালু হলে লাইভ নিলাম এখানে দেখা যাবে।
+                    </>
+                  }
+                />
               </p>
               <Link
                 href="/auctions"
                 className="mt-6 inline-flex rounded-md bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
               >
-                View live auctions
+                <T en="View live auctions" bn="লাইভ নিলাম দেখুন" />
               </Link>
             </div>
           )}
           {tab === "sold" && (
             <div className="rounded-lg border border-subtle bg-surface px-6 py-14 text-center">
-              <p className="text-lg font-bold">No recently sold cars listed</p>
+              <p className="text-lg font-bold"><T en="No recently sold cars listed" bn="সম্প্রতি বিক্রি হওয়া গাড়ি তালিকাভুক্ত নেই" /></p>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-secondary">
-                {showroom.name} has no completed sales recorded on KZ MOTORS
-                yet. Sold cars will be listed here once sales are completed
-                through the platform.
+                <T
+                  en={
+                    <>
+                      {showroom.name} has no completed sales recorded on KZ
+                      MOTORS yet. Sold cars will be listed here once sales are
+                      completed through the platform.
+                    </>
+                  }
+                  bn={
+                    <>
+                      {showroom.name}-এর KZ MOTORS-এ কোনো বিক্রয় সম্পন্ন হয়নি।
+                      প্ল্যাটফর্মের মাধ্যমে বিক্রয় সম্পন্ন হলে বিক্রি হওয়া গাড়ি
+                      এখানে তালিকাভুক্ত হবে।
+                    </>
+                  }
+                />
               </p>
               <Link
                 href="/cars"
                 className="mt-6 inline-flex rounded-md bg-crimson px-5 py-2.5 text-sm font-bold text-white transition hover:bg-crimson-hover"
               >
-                Browse available cars
+                <T en="Browse available cars" bn="খালি গাড়িগুলো দেখুন" />
               </Link>
             </div>
           )}
           <p className="sr-only">
-            Showing tab: {TAB_LABELS[tab]} for {showroom.name}.
+            <T
+              en={`Showing tab: ${TAB_LABELS[tab]} for ${showroom.name}.`}
+              bn={`ট্যাব দেখানো হচ্ছে: ${TAB_LABELS_BN[tab]} — ${showroom.name}।`}
+            />
           </p>
         </div>
 
@@ -288,7 +360,7 @@ export default async function ShowroomPage({
             href="/showrooms"
             className="text-sm font-semibold text-secondary hover:text-primary hover:underline"
           >
-            ← Back to all showrooms
+            <T en="← Back to all showrooms" bn="← সব শোরুমে ফিরে যান" />
           </Link>
         </p>
       </section>

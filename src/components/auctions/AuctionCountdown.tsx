@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/AppContext";
 
 /**
  * Countdown synced to the server clock: `serverNow` is the render-time
@@ -10,15 +11,17 @@ export function AuctionCountdown({
   target,
   serverNow,
   label,
-  pastText = "Ended",
+  pastText,
   className = "",
 }: {
   target: string;
   serverNow: string;
-  label: string;
-  pastText?: string;
+  label: React.ReactNode;
+  pastText?: React.ReactNode;
   className?: string;
 }) {
+  const { lang } = useLanguage();
+  const past = pastText ?? (lang === "bn" ? "শেষ" : "Ended");
   const [now, setNow] = useState(() => new Date(serverNow).getTime());
   useEffect(() => {
     const base = new Date(serverNow).getTime();
@@ -33,7 +36,7 @@ export function AuctionCountdown({
   if (ms <= 0)
     return (
       <span className={`font-mono font-bold tabular-nums ${className}`}>
-        {pastText}
+        {past}
       </span>
     );
   const total = Math.floor(ms / 1000);
