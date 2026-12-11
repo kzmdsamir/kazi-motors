@@ -323,7 +323,7 @@ describe("A. sheet sync units (mocked fetch)", () => {
     const showroomInserts = ops.filter((o) => o.table === "showrooms" && o.mode === "insert");
     expect(showroomInserts).toHaveLength(3);
     for (const ins of showroomInserts) {
-      expect(ins.obj).toMatchObject({ status: "pending", address: "" });
+      expect(ins.obj).toMatchObject({ status: "pending", address: null });
       expect(ins.obj).toHaveProperty("source_spreadsheet_id", "SHEET-SHOW");
       expect(ins.obj).toHaveProperty("source_row_hash");
       expect(ins.obj).toHaveProperty("last_synced_at");
