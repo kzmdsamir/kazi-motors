@@ -1,6 +1,6 @@
 # Phase 5 — Server Sheet Sync, SEO and Full Bangla
 
-Branch: `arena/ab444929-kazi-motors` · PR: #4 · Migration delivered as file only: `supabase/migrations/0008_sheet_sync.sql`
+Branch: `arena/ab444929-kazi-motors` · PR: #5 · Migration delivered as file only: `supabase/migrations/0008_sheet_sync.sql`
 
 ## 1. Server-side sheet sync
 
@@ -42,7 +42,7 @@ Columns 4, 7, 8, 13, 18, 19, 20 are never read (personal/financial columns).
 
 - The sandbox cannot reach `docs.google.com`, so an end-to-end run here fails
   closed (verified by test with mocked fetch; live run is for the owner's
-  environment after sharing the sheets with the service account).
+  environment after making the sheets link-readable).
 - Sheet service-account credentials are **not** configured and are never asked
   for in chat; the sync reports a clear failure until the owner wires the
   secret (Vercel env) themselves.

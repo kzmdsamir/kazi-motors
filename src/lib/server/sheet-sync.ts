@@ -763,7 +763,7 @@ export async function runSheetSync(
           source: s.source,
           image: s.image || null,
           // Never write phone/address — the sheet columns were discarded.
-          address: "",
+          address: null,
           status: "pending", // owner moderation — never silent publish
           ...provenance,
         });
@@ -991,8 +991,8 @@ export async function runSheetSync(
       "failed",
       {
         fetched: outcome.showrooms.fetched,
-        written: 0,
-        skipped: 0,
+        written: outcome.showrooms.created + outcome.showrooms.updated,
+        skipped: outcome.showrooms.skipped + outcome.showrooms.locked,
         overrides: 0,
       },
       message,
@@ -1003,14 +1003,18 @@ export async function runSheetSync(
       "failed",
       {
         fetched: outcome.vehicles.fetched,
-        written: 0,
-        skipped: 0,
+        written: outcome.vehicles.created + outcome.vehicles.updated,
+        skipped: outcome.vehicles.skipped + outcome.vehicles.locked,
         overrides: 0,
       },
       message,
     );
     outcome.ok = false;
-    outcome.message = `Sheet sync failed — nothing was changed. ${message}`;
+    const sw = outcome.showrooms.created + outcome.showrooms.updated;
+    const vw = outcome.vehicles.created + outcome.vehicles.updated;
+    outcome.message = sw + vw > 0
+      ? `Sheet sync failed part-way — ${sw} showroom row(s) and ${vw} vehicle row(s) were written before the failure; check run history. ${message}`
+      : `Sheet sync failed — nothing was changed. ${message}`;
     return outcome;
   }
 }
